@@ -87,9 +87,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .pagenav a:hover{border-color:var(--accent)}
 .pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .pagenav .next{text-align:right}
-.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
-  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
-.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
 .footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
   color:var(--muted);font-size:.85rem;text-align:center}
 .catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
@@ -97,7 +94,7 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
   padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
 @media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
-@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+@media print{ .apphead,.pagenav{display:none} }
 </style>
 </head>
 <body data-lang="both">
@@ -169,12 +166,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 <h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
 <div class="lang-en"><div class="trans-label">English</div><p>Commentators stress the deliberate pairing of ovis 24 and 25: the unattainable is at once given a means, and the means is the humblest of all — listening. Shravana is the first limb of navavidha bhakti and the first of the sadhana-chatustaya&#x27;s hearing; it asks nothing of the seeker but attention. The guru&#x27;s answer is thus both honest about the goal&#x27;s height and generous about the path&#x27;s ease.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>टीकाकार २४ आणि २५ या ओव्यांची जाणीवपूर्वक जोडी दाखवतात: दुर्गम साध्याला लगेच साधन दिले आहे आणि ते साधन सर्वांत नम्र आहे — श्रवण. श्रवण हेच नवविधा भक्तीचे पहिले अंग आणि साधनचतुष्टयातील श्रवण आहे; त्यासाठी साधकाकडे लक्षाशिवाय काहीच मागितले जात नाही. गुरूंचे उत्तर साध्याच्या उंचीबद्दल प्रामाणिक आणि मार्गाच्या सोपेपणाबद्दल उदार आहे, असे निरूपण सांगते.</p></div>
 
-<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
-<div>
-<textarea class="notes-box" data-notes="dasbodh-dashak-06|2-25" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
-<div class="notes-saved"></div>
-</div>
-
 <div class="pagenav"><a href="ovi-2-24.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 24 (Samas 2)</div></a><a class="next" href="ovi-2-26.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 26 (Samas 2)</div></a></div>
 
 <div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
@@ -197,17 +188,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
     var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
     if(b) applyLang(b.getAttribute('data-setlang'));
   });
-  var ta = document.querySelector('textarea[data-notes]');
-  if(ta){
-    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
-    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
-    var saved = ta.parentElement.querySelector('.notes-saved');
-    ta.addEventListener('input', function(){
-      try { localStorage.setItem(key, ta.value); } catch(e) {}
-      if(saved){ saved.textContent = 'Saved \u2713';
-        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
-    });
-  }
 })();
 </script>
 

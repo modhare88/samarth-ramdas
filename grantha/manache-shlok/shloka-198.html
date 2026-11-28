@@ -87,9 +87,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .pagenav a:hover{border-color:var(--accent)}
 .pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .pagenav .next{text-align:right}
-.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
-  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
-.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
 .footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
   color:var(--muted);font-size:.85rem;text-align:center}
 .catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
@@ -97,7 +94,7 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
   padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
 @media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
-@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+@media print{ .apphead,.pagenav{display:none} }
 </style>
 </head>
 <body data-lang="both">
@@ -197,12 +194,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 <h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
 <div class="lang-en"><div class="trans-label">English</div><p>Traditional commentators read this as the advaitic climax of the argument: the sky is the stock Vedantic image of the all-pervading, yet even it &#x27;cannot bear&#x27; comparison with Rama — the comparison breaks down because the Self is secondless (दुजेवीण), beyond all similes. &#x27;How could the all-pervader be called vain?&#x27; is thus not rhetoric but ontology: to call Him all-pervading is simply to state what He is. The verse quietly answers the previous shloka&#x27;s ache: the longing persists only while a &#x27;second&#x27; — a beholder apart from the beheld — survives.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पारंपरिक टीकाकार हा श्लोक अद्वैत तर्काचा कळस मानतात. आकाश हे सर्वव्यापकाचे प्रसिद्ध वेदान्तिक दृष्टान्त आहे; पण रामाशी तुलना करायलाही ते समर्थ नाही, कारण आत्मा दुजेवीण आहे, सर्व उपमांच्या पलीकडे आहे. &#x27;त्या व्यापकाला व्यर्थ कसे म्हणावे&#x27; हे केवळ आलंकारिक विधान नसून तत्त्वज्ञान आहे: त्याला सर्वव्यापक म्हणणे म्हणजे तो आहे तसेच सांगणे होय. मागच्या श्लोकातील आर्ततेचे उत्तरही येथे दडले आहे: पाहणारा वेगळा असेपर्यंतच तृष्णा उरते.</p></div>
 
-<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
-<div>
-<textarea class="notes-box" data-notes="manache-shlok|198" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
-<div class="notes-saved"></div>
-</div>
-
 <div class="pagenav"><a href="shloka-197.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 197</div></a><a class="next" href="shloka-199.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 199</div></a></div>
 
 <div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
@@ -225,17 +216,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
     var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
     if(b) applyLang(b.getAttribute('data-setlang'));
   });
-  var ta = document.querySelector('textarea[data-notes]');
-  if(ta){
-    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
-    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
-    var saved = ta.parentElement.querySelector('.notes-saved');
-    ta.addEventListener('input', function(){
-      try { localStorage.setItem(key, ta.value); } catch(e) {}
-      if(saved){ saved.textContent = 'Saved \u2713';
-        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
-    });
-  }
 })();
 </script>
 

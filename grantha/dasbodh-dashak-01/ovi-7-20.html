@@ -87,9 +87,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .pagenav a:hover{border-color:var(--accent)}
 .pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .pagenav .next{text-align:right}
-.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
-  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
-.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
 .footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
   color:var(--muted);font-size:.85rem;text-align:center}
 .catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
@@ -97,7 +94,7 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
   padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
 @media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
-@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+@media print{ .apphead,.pagenav{display:none} }
 </style>
 </head>
 <body data-lang="both">
@@ -169,12 +166,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 <h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
 <div class="lang-en"><div class="trans-label">English</div><p>&#x27;Rupakarte&#x27; carries a daring theology: the gods&#x27; rupa — their very forms as we know them — are fashioned by poets. Nirupan is untroubled: the formless takes form in dhyana, and dhyana needs the poet&#x27;s word-pictures. From Valmiki&#x27;s Rama to Tulsidas&#x27;s, it is kavis who gave the world its gods in visible form — which is why murti-puja and kavya are allies, not rivals.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>&#x27;रूपकर्ते&#x27;मध्ये धाडसी तत्त्वज्ञान आहे: देवांचे रूप — आपल्याला जसे माहीत आहे तसे — कवींनी घडवले आहे. टीकाकारांना यात अडचण वाटत नाही: निराकार ध्यानात साकार होतो, आणि ध्यानाला कवीच्या शब्दचित्रांची गरज असते. वाल्मीकींच्या रामापासून तुलसीदासांच्या रामापर्यंत कवींनीच जगाला देव दृश्य रूपात दिले — म्हणून मूर्तिपूजा आणि काव्य हे मित्र आहेत, प्रतिस्पर्धी नाहीत.</p></div>
 
-<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
-<div>
-<textarea class="notes-box" data-notes="dasbodh-dashak-01|7-20" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
-<div class="notes-saved"></div>
-</div>
-
 <div class="pagenav"><a href="ovi-7-19.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 19 (Samas 7)</div></a><a class="next" href="ovi-7-21.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 21 (Samas 7)</div></a></div>
 
 <div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
@@ -197,17 +188,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
     var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
     if(b) applyLang(b.getAttribute('data-setlang'));
   });
-  var ta = document.querySelector('textarea[data-notes]');
-  if(ta){
-    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
-    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
-    var saved = ta.parentElement.querySelector('.notes-saved');
-    ta.addEventListener('input', function(){
-      try { localStorage.setItem(key, ta.value); } catch(e) {}
-      if(saved){ saved.textContent = 'Saved \u2713';
-        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
-    });
-  }
 })();
 </script>
 

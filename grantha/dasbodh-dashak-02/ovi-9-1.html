@@ -87,9 +87,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .pagenav a:hover{border-color:var(--accent)}
 .pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .pagenav .next{text-align:right}
-.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
-  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
-.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
 .footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
   color:var(--muted);font-size:.85rem;text-align:center}
 .catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
@@ -97,7 +94,7 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
   padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
 @media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
-@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+@media print{ .apphead,.pagenav{display:none} }
 </style>
 </head>
 <body data-lang="both">
@@ -183,12 +180,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 <h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
 <div class="lang-en"><div class="trans-label">English</div><p>Traditional Ramdasi nirupan reads this opening as the guru&#x27;s invitation: vairagya is described not as escape from the world but as the positive equipment of the saint. &#x27;The yogi&#x27;s strength&#x27; is glossed as the combined power of jnana, vairagya, shanti and dhairya taking root in the body-mind — not mere book-learning. The question form follows the Dasbodh&#x27;s dialogue method: the shishya&#x27;s curiosity is awakened before the teaching begins.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पारंपरिक निरूपणात ही ओवी गुरूंचे निमंत्रण मानली जाते. वैराग्य म्हणजे जगातून पळून जाणे नव्हे, तर संताची सकारात्मक सज्जता आहे. &#x27;योगियाचे सामर्थ्य&#x27; म्हणजे ज्ञान, वैराग्य, शांती, धैर्य या शक्तींचा देह-मनात स्थिर झालेला संचय, केवळ पोथीतील ज्ञान नव्हे. प्रश्नरूप आरंभ ही दासबोधाची संवादपद्धती आहे; आधी शिष्याची जिज्ञासा जागवली जाते, मग उपदेश येतो, असे टीकाकार सांगतात.</p></div>
 
-<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
-<div>
-<textarea class="notes-box" data-notes="dasbodh-dashak-02|9-1" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
-<div class="notes-saved"></div>
-</div>
-
 <div class="pagenav"><a href="ovi-8-32.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 32 (Samas 8)</div></a><a class="next" href="ovi-9-2.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 2 (Samas 9)</div></a></div>
 
 <div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
@@ -211,17 +202,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
     var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
     if(b) applyLang(b.getAttribute('data-setlang'));
   });
-  var ta = document.querySelector('textarea[data-notes]');
-  if(ta){
-    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
-    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
-    var saved = ta.parentElement.querySelector('.notes-saved');
-    ta.addEventListener('input', function(){
-      try { localStorage.setItem(key, ta.value); } catch(e) {}
-      if(saved){ saved.textContent = 'Saved \u2713';
-        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
-    });
-  }
 })();
 </script>
 

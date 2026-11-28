@@ -87,9 +87,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .pagenav a:hover{border-color:var(--accent)}
 .pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .pagenav .next{text-align:right}
-.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
-  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
-.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
 .footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
   color:var(--muted);font-size:.85rem;text-align:center}
 .catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
@@ -97,7 +94,7 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 .recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
   padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
 @media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
-@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+@media print{ .apphead,.pagenav{display:none} }
 </style>
 </head>
 <body data-lang="both">
@@ -197,12 +194,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 <h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
 <div class="lang-en"><div class="trans-label">English</div><p>Commentators dwell on the last line as the final letting-go: तेथे संग निःसंग दोन्ही न साहे. Attachment must be dropped — the whole series has said so — but at the summit even detachment, nihsanga, cannot stand, for it too is a stance taken by an &#x27;I&#x27;. What remains is neither clinging nor the pride of not clinging. हीन दृष्टांत is read with it: no example from the seen world can illustrate That, because every illustration drags the secondless back into duality.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>टीकाकार शेवटच्या ओळीवर, अंतिम सोडण्यावर लक्ष केंद्रित करतात: तेथे संग निःसंग दोन्ही न साहे. आसक्ती सोडावीच लागते, हे संपूर्ण मालिकेने सांगितले; पण कळसावर निःसंगही टिकत नाही, कारण तोही मीने घेतलेली भूमिकाच असते. उरते ते चिकटणेही नाही आणि न चिकटण्याचा अभिमानही नाही. हीन दृष्टांत याच्याशी जोडून वाचला जातो: दृश्य जगातला कोणताही दाखला त्याचे स्पष्टीकरण करू शकत नाही, कारण प्रत्येक दाखला अद्वितीयाला पुन्हा द्वैतात ओढतो.</p></div>
 
-<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
-<div>
-<textarea class="notes-box" data-notes="manache-shlok|192" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
-<div class="notes-saved"></div>
-</div>
-
 <div class="pagenav"><a href="shloka-191.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 191</div></a><a class="next" href="shloka-193.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 193</div></a></div>
 
 <div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
@@ -225,17 +216,6 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
     var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
     if(b) applyLang(b.getAttribute('data-setlang'));
   });
-  var ta = document.querySelector('textarea[data-notes]');
-  if(ta){
-    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
-    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
-    var saved = ta.parentElement.querySelector('.notes-saved');
-    ta.addEventListener('input', function(){
-      try { localStorage.setItem(key, ta.value); } catch(e) {}
-      if(saved){ saved.textContent = 'Saved \u2713';
-        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
-    });
-  }
 })();
 </script>
 
