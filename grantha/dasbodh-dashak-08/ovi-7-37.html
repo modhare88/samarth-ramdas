@@ -38,6 +38,12 @@ a{color:var(--accent)}
 body[data-lang="en"] .lang-mr{display:none}
 body[data-lang="mr"] .lang-en{display:none}
 body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}
+body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+body[data-lang="both"] .samasa-head .meta{display:block;font-size:.85rem}
 .langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
 .langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
   font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
