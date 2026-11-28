@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karunashtake 12 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Karunashtake</a><span>&rsaquo;</span><span class="here">Shloka 12 (Ashtak 2)</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 12 (Ashtak 2)</span><span class="bl-mr lang-mr">श्लोक 12 (अष्टक 2)</span></h1>
+<p class="meta">Karunashtake &middot; <span class="deva">करुणाष्टके</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात, अनुष्टुभ्</span> (bhujaṅgaprayāta, anuṣṭubh)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">सकळ जन भवाचे आथिले वैभवाचे ।<br>जिवलग मग कैंचे चालतें हेंचि साचें ॥<br>विलग विषमकाळीं सांडिती सर्व माळीं ।<br>रघुविर सुखदाता सोडवी अंतकाळीं ॥१२॥</div>
+  <div class="verse-iast">sakaḷa jana bhavāce āthile vaibhavāce । jivalaga maga kaiṃce cālateṃ heṃci sāceṃ ॥ vilaga viṣamakāḷīṃ sāṃḍitī sarva māḷīṃ । raghuvira sukhadātā soḍavī aṃtakāḷīṃ ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>All people belong to this world of becoming, and to its wealth; where then are the dear ones? Only this is true and enduring. In the hard time of separation they all abandon you. Raghuvira, giver of joy, rescues at the hour of death.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>सर्व लोक भवाचे आणि वैभवाचे आहेत; मग जिवलग कोठे आहेत? हेच खरे आणि टिकणारे आहे. वियोगाच्या विषम काळात ते सर्व सोडून जातात. हे रघुवीरा, सुखदाता, तू अंतकाळी सोडवतोस. जगाचे लोक वैभवाशी बांधलेले आहेत; संकटकाळी ते सोडून जातात. मृत्यूच्या वेळी मात्र रामच सोडवतो, हा भक्ताचा विश्वास आहे.</p></div></div>
+</div>
+
+<div class="recnote"><b>Textual note.</b> &#x27;सांडिती सर्व माळीं&#x27; — &#x27;माळीं&#x27; is unclear; possibly &#x27;in a heap, altogether&#x27; (from माळ, a row or heap) or a misprint. Kept as printed.</div>
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">आथिले</span>
+    <span class="word-iast">āthile</span>
+  </div>
+  <div><span class="word-grammar">विशेषण; भवाशी बांधलेले, संसाराचे — जुने रूप</span></div>
+  <div class="word-form">In this shloka: आथिले</div>
+  <p class="word-meaning lang-en">belonging to worldly existence</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>भवाशी बांधलेले, संसाराचे</p>
+  <div class="word-usage">
+    <div class="deva">आथिले लोक वैभवातच गुंतलेले असतात.</div>
+    <div class="usage-iast">āthile loka vaibhavātaca guṃtalele asatāta.</div>
+    <div class="usage-meaning lang-en">Worldly people remain entangled in wealth.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>संसाराशी बांधलेले लोक वैभवातच गुंतलेले असतात.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">कैंचे</span>
+    <span class="word-iast">kaiṃce</span>
+  </div>
+  <div><span class="word-grammar">सर्वनाम, प्रश्नार्थक; कोठे आहेत — जुने रूप</span></div>
+  <div class="word-form">In this shloka: कैंचे</div>
+  <p class="word-meaning lang-en">where are they?</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>कोठे आहेत</p>
+  <div class="word-usage">
+    <div class="deva">कैंचे गेले ते दिवस सुखाचे?</div>
+    <div class="usage-iast">kaiṃce gele te divasa sukhāce?</div>
+    <div class="usage-meaning lang-en">Where have those happy days gone?</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सुखाचे ते दिवस कोठे गेले?</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">अंतकाळीं</span>
+    <span class="word-iast">aṃtakāḷīṃ</span>
+  </div>
+  <div><span class="word-grammar">नाम, सप्तमी; अंत + काळ, मृत्यूच्या वेळी</span></div>
+  <div class="word-form">In this shloka: अंतकाळीं</div>
+  <p class="word-meaning lang-en">at the hour of death</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मृत्यूच्या वेळी</p>
+  <div class="word-usage">
+    <div class="deva">अंतकाळीं रामाचे नाव मुखात असावे.</div>
+    <div class="usage-iast">aṃtakāḷīṃ rāmāce nāva mukhāta asāve.</div>
+    <div class="usage-meaning lang-en">At the hour of death, Rama&#x27;s name should be on one&#x27;s lips.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मृत्यूच्या वेळी रामाचे नाव मुखात असावे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सोडवी</span>
+    <span class="word-iast">soḍavī</span>
+  </div>
+  <div><span class="word-grammar">क्रियापद, वर्तमानकाळ; सोडवणे ह्याचे जुने रूप, सोडवतो</span></div>
+  <div class="word-form">In this shloka: सोडवी</div>
+  <p class="word-meaning lang-en">rescues, delivers</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सोडवतो</p>
+  <div class="word-usage">
+    <div class="deva">राम भक्ताला संकटातून सोडवी.</div>
+    <div class="usage-iast">rāma bhaktālā saṃkaṭātūna soḍavī.</div>
+    <div class="usage-meaning lang-en">Rama delivers the devotee from trouble.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>राम भक्ताला संकटातून सोडवतो.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The verse contrasts two rescues: the world&#x27;s people, who abandon one at the hard hour, and Raghuvira, who rescues at the last hour. The claim &#x27;only this endures&#x27; marks the turn from complaint to trust.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>दोन सोडवणुकींचा विरोध येथे आहे — संकटकाळी सोडून जाणारे लोक आणि अंतकाळी सोडवणारा रघुवीर. &#x27;हेंचि साचें&#x27; ही ओळ तक्रारीतून विश्वासाकडे वळते.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="karunashtake|12" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-11.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 11 (Ashtak 2)</div></a><a class="next" href="shloka-13.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 13 (Ashtak 3)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

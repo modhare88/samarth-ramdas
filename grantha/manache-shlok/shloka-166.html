@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 166 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 166</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 166</span><span class="bl-mr lang-mr">श्लोक 166</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">अहंकार विस्तारला या देहाचा ।<br>स्त्रियापुत्रमित्रादिके मोह त्यांचा ॥<br>बळे भ्रांति हे जन्मचिंता हरावी ।<br>सदा संगती सज्जनाची धरावी ॥१६६॥</div>
+  <div class="verse-iast">ahaṃkāra vistāralā yā dehācā । striyāputramitrādike moha tyāṃcā ॥ baḷe bhrāṃti he janmaciṃtā harāvī । sadā saṃgatī sajjanācī dharāvī ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>The ego of this body has spread wide; the delusion of wife, son, friends and the rest is theirs. With strenuous effort this delusion — the anxiety of birth — must be removed. Always keep the company of the good.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>अहंकार विस्तारला या देहाचा; या देहाचा अहंकार फार पसरला आहे; मी आणि माझे याचा विस्तार झाला आहे. स्त्रियापुत्रमित्रादिके मोह त्यांचा; स्त्री, पुत्र, मित्र इत्यादींचा मोह; हे माझे असे म्हणत मोह वाढतो. बळे भ्रांति हे जन्मचिंता हरावी; प्रयत्नपूर्वक, बळाने ही भ्रांती, हा जन्ममरणाच्या चिंतेचा फेरा दूर करावा. मोह हा जन्मचिंतेचे, पुनर्जन्माच्या दुःखाचे मूळ आहे. आणि सदा संगती सज्जनाची धरावी.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">विस्तारला</span>
+    <span class="word-iast">vistāralā</span>
+  </div>
+  <div><span class="word-grammar">past, masculine singular of विस्तारणे (to spread, expand)</span></div>
+  <div class="word-form">In this shloka: विस्तारला</div>
+  <p class="word-meaning lang-en">has spread, has expanded</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पसरला</p>
+  <div class="word-usage">
+    <div class="deva">शहराभोवती वस्ती विस्तारला आहे.</div>
+    <div class="usage-iast">śaharābhovatī vastī vistāralā āhe.</div>
+    <div class="usage-meaning lang-en">Settlement has spread around the city.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>शहराभोवती वस्ती पसरली आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">स्त्रियापुत्रमित्रादिके</span>
+    <span class="word-iast">striyāputramitrādike</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit-Marathi compound (स्त्री + पुत्र + मित्र + आदिके)</span></div>
+  
+  <p class="word-meaning lang-en">wife, son, friends and the rest</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>स्त्री, पुत्र, मित्र इत्यादी</p>
+  <div class="word-usage">
+    <div class="deva">स्त्रियापुत्रमित्रादिके मोह माणसाला बांधतो.</div>
+    <div class="usage-iast">striyāputramitrādike moha māṇasālā bāṃdhato.</div>
+    <div class="usage-meaning lang-en">Attachment to wife, son, friends and the rest binds a person.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>स्त्री, पुत्र, मित्र इत्यादींचा मोह माणसाला बांधतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">भ्रांति</span>
+    <span class="word-iast">bhrāṃti</span>
+  </div>
+  <div><span class="word-grammar">archaic spelling of modern भ्रांती; feminine noun</span></div>
+  
+  <p class="word-meaning lang-en">delusion, error, false notion</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>भ्रम; चुकीची समजूत</p>
+  <div class="word-usage">
+    <div class="deva">ही भ्रांति दूर झाली की सत्य दिसते.</div>
+    <div class="usage-iast">hī bhrāṃti dūra jhālī kī satya disate.</div>
+    <div class="usage-meaning lang-en">When this delusion goes, truth is seen.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>ही भ्रांती दूर झाली की सत्य दिसते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">जन्मचिंता</span>
+    <span class="word-iast">janmaciṃtā</span>
+  </div>
+  <div><span class="word-grammar">compound (जन्म + चिंता); feminine noun</span></div>
+  
+  <p class="word-meaning lang-en">the anxiety of birth; the sorrow of the birth-death round</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>जन्ममरणाची चिंता</p>
+  <div class="word-usage">
+    <div class="deva">मोहामुळेच जन्मचिंता वाढते.</div>
+    <div class="usage-iast">mohāmuḷeca janmaciṃtā vāḍhate.</div>
+    <div class="usage-meaning lang-en">It is through delusion that the anxiety of birth grows.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मोहामुळेच जन्ममरणाची चिंता वाढते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">बळे</span>
+    <span class="word-iast">baḷe</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi instrumental singular of बळ (strength); adverbial</span></div>
+  
+  <p class="word-meaning lang-en">forcibly, strenuously, with effort</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>बळाने; प्रयत्नपूर्वक</p>
+  <div class="word-usage">
+    <div class="deva">बळे प्रयत्न केला तर यश मिळते.</div>
+    <div class="usage-iast">baḷe prayatna kelā tara yaśa miḷate.</div>
+    <div class="usage-meaning lang-en">If effort is made strenuously, success comes.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>प्रयत्नपूर्वक प्रयत्न केला तर यश मिळते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">हरावी</span>
+    <span class="word-iast">harāvī</span>
+  </div>
+  <div><span class="word-grammar">optative, 3rd singular of हरणे (to remove, take away)</span></div>
+  <div class="word-form">In this shloka: हरावी</div>
+  <p class="word-meaning lang-en">should be removed, should be dispelled</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दूर करावी</p>
+  <div class="word-usage">
+    <div class="deva">अज्ञानरूपी अंधार ज्ञानाने हरावी.</div>
+    <div class="usage-iast">ajñānarūpī aṃdhāra jñānāne harāvī.</div>
+    <div class="usage-meaning lang-en">The darkness of ignorance should be dispelled by knowledge.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अज्ञानरूपी अंधार ज्ञानाने दूर करावा.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Traditional commentators note the sequence: ego first (अहंकार विस्तारला), then its field of expansion — wife, son, friends, the &#x27;mine&#x27; that spreads from &#x27;I&#x27;. जन्मचिंता is glossed not as worry about one birth but the whole anxious round of birth and death, whose root is मोह. The word बळे is stressed in nirupan: delusion does not leave by itself; it must be actively removed, and satsang is the force prescribed.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पारंपरिक टीकाकार क्रमाकडे लक्ष वेधतात: आधी अहंकार, अहंकार विस्तारला; मग त्याचे विस्तारक्षेत्र, स्त्री, पुत्र, मित्र; &#x27;मी&#x27;पासून पसरणारे &#x27;माझे&#x27;. जन्मचिंता म्हणजे एका जन्माची काळजी नव्हे, तर जन्ममरणाचा सगळा चिंताग्रस्त फेरा, ज्याचे मूळ मोह आहे. निरूपणात बळे या शब्दावर भर दिला जातो: भ्रांती आपोआप जात नाही; तिला प्रयत्नपूर्वक दूर करावे लागते, आणि सत्संग हेच ते बळ म्हणून सांगितले आहे.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|166" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-165.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 165</div></a><a class="next" href="shloka-167.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 167</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

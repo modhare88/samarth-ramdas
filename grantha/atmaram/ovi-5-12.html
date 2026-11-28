@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atmaram 12 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Atmaram</a><span>&rsaquo;</span><span class="here">Ovi 12 (Samas 5)</span>
+</div>
+<h1><span class="bl-en lang-en">Ovi 12 (Samas 5)</span><span class="bl-mr lang-mr">ओवी 12 (समास 5)</span></h1>
+<p class="meta">Atmaram &middot; <span class="deva">आत्माराम</span></p>
+<div class="metre">Chandas &middot; <span class="deva">ओवी</span> (ovī)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">जो वेदशास्त्रांचा गर्भ<br>निर्गुण परमात्मा स्वयंभ<br>तयाचा येकसरां लाभ<br>जाला सद्भावें</div>
+  <div class="verse-iast">jo vedaśāstrāṃcā garbha nirguṇa paramātmā svayaṃbha tayācā yekasarāṃ lābha jālā sadbhāveṃ</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>He who is the innermost essence of the Vedas and scriptures, the attributeless, self-existent Supreme Self — I gained Him all at once, through true devotion.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>जो वेदशास्त्रांचा गर्भ आहे — वेद आणि शास्त्रे यांचे गूढ सार आहे — तो निर्गुण परमात्मा स्वयंभ आहे; तो स्वतःच अस्तित्वात आहे, त्याला कोणतेही कारण नाही. तयाचा येकसरां लाभ जाला — त्याची प्राप्ती एकाएकी, एकाच झटक्यात झाली. ही प्राप्ती सद्भावें झाली — खऱ्या भावाने, श्रद्धेने झाली. शास्त्रांचा अभ्यास बुद्धीला कळतो, पण परब्रह्माची प्राप्ती सद्भावानेच होते; म्हणून ज्ञान आणि भक्ती यांचा संगम येथे दिसतो.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">गर्भ</span>
+    <span class="word-iast">garbha</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit noun, masculine; womb, innermost essence, hidden core</span></div>
+  
+  <p class="word-meaning lang-en">innermost essence; hidden core</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गूढ सार; अंतर्भाग</p>
+  <div class="word-usage">
+    <div class="deva">वेदशास्त्रांचा गर्भ म्हणजे निर्गुण परब्रह्म होय.</div>
+    <div class="usage-iast">vedaśāstrāṃcā garbha mhaṇaje nirguṇa parabrahma hoya.</div>
+    <div class="usage-meaning lang-en">The innermost essence of the Vedas and scriptures is the attributeless Supreme.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वेदशास्त्रांचे गूढ सार म्हणजे निर्गुण परब्रह्म होय.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">स्वयंभ</span>
+    <span class="word-iast">svayaṃbha</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound (svayam + bhū), masculine; self-existent, self-born</span></div>
+  
+  <p class="word-meaning lang-en">self-existent; self-born</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>स्वतःच अस्तित्वात असलेला</p>
+  <div class="word-usage">
+    <div class="deva">परमात्मा स्वयंभ आहे, त्याला कोणी निर्माण केले नाही.</div>
+    <div class="usage-iast">paramātmā svayaṃbha āhe, tyālā koṇī nirmāṇa keleṃ nāhī.</div>
+    <div class="usage-meaning lang-en">The Supreme Self is self-existent; no one created Him.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>परमात्मा स्वतःच अस्तित्वात आहे, त्याला कोणी निर्माण केले नाही.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">येकसरां</span>
+    <span class="word-iast">yekasarāṃ</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi adverb (yeka + sarāṃ); all at once, in one stroke</span></div>
+  <div class="word-form">In this shloka: येकसरां</div>
+  <p class="word-meaning lang-en">all at once; in one stroke</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>एकाच वेळी; एकाएकी</p>
+  <div class="word-usage">
+    <div class="deva">येकसरां त्याला परब्रह्माचा लाभ झाला.</div>
+    <div class="usage-iast">yekasarāṃ tyālā parabrahmācā lābha jhālā.</div>
+    <div class="usage-meaning lang-en">All at once he gained the Supreme Brahman.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>एकाएकी त्याला परब्रह्माची प्राप्ती झाली.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सद्भावें</span>
+    <span class="word-iast">sadbhāveṃ</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound (sat + bhāva) in old-Marathi instrumental with -एं; by true devotion, with sincere faith</span></div>
+  <div class="word-form">In this shloka: सद्भावें</div>
+  <p class="word-meaning lang-en">by true devotion; with sincere faith</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>खऱ्या भावाने; श्रद्धेने</p>
+  <div class="word-usage">
+    <div class="deva">सद्भावें केलेली सेवा फळ देते.</div>
+    <div class="usage-iast">sadbhāveṃ kelelī sevā phaḷa dete.</div>
+    <div class="usage-meaning lang-en">Service done with sincere faith bears fruit.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>खऱ्या भावाने केलेली सेवा फळ देते.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Traditional readers note the paradox of garbha: the Supreme is hidden inside the scriptures yet beyond them — the Vedas point to Him but do not contain Him. &#x27;Yekasaram&#x27; repeats the suddenness of ovis 3 and 8: realisation is not assembled piece by piece. And sadbhavem quietly crowns bhakti as the means even of jnana&#x27;s fruit.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>टीकाकार गर्भ या शब्दातील विरोधाभासाकडे लक्ष वेधतात: परमात्मा शास्त्रांच्या आत लपलेला आहे, तरी शास्त्रांच्या पलीकडे आहे — वेद त्याच्याकडे बोट दाखवतात, पण त्याला आपल्यात सामावून घेत नाहीत. &#x27;येकसरां&#x27; हा शब्द तिसऱ्या आणि आठव्या ओवीतील अचानकपणाची पुनरावृत्ती करतो: साक्षात्कार तुकड्यातुकड्याने जमत नाही. आणि सद्भावें हा शब्द ज्ञानाच्या फळाचे साधन म्हणून भक्तीचाच गौरव करतो, असे निरूपण सांगते.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="atmaram|5-12" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="ovi-5-11.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 11 (Samas 5)</div></a><a class="next" href="ovi-5-13.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 13 (Samas 5)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

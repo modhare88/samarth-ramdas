@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbodh — Dashak 1: Stavan 8 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Dasbodh — Dashak 1: Stavan</a><span>&rsaquo;</span><span class="here">Ovi 8 (Samas 4)</span>
+</div>
+<h1><span class="bl-en lang-en">Ovi 8 (Samas 4)</span><span class="bl-mr lang-mr">ओवी 8 (समास 4)</span></h1>
+<p class="meta">Dasbodh — Dashak 1: Stavan &middot; <span class="deva">दासबोध — दशक १ : स्तवननाम</span></p>
+<div class="metre">Chandas &middot; <span class="deva">ओवी</span> (ovī)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">जय जया जि सद्गुरुराजा<br>विश्वंभरा बिश्वबीजा<br>परमपुरुषा मोक्षध्वजा<br>दीनबंधु</div>
+  <div class="verse-iast">jaya jayā ji sadgururājā viśvaṃbharā biśvabījā paramapuruṣā mokṣadhvajā dīnabaṃdhu</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Victory, victory to the king of Sadgurus! O sustainer of the universe, seed of the universe, supreme Person, banner of liberation, friend of the wretched!</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>या ओवीपासून प्रत्यक्ष स्तवन सुरू होते. जय जया जि सद्गुरुराजा — सद्गुरूराजांचा जयजयकार असो. पुढे विशेषणे येतात: विश्वंभरा — विश्वाचे भरणपोषण करणारा; बिश्वबीजा — विश्वाचे बीज, कारण; परमपुरुषा — श्रेष्ठ पुरुष; मोक्षध्वजा — मोक्षाची पताका फडकवणारा; दीनबंधु — दीनांचा, अनाथांचा बंधु. ही विशेषणे सद्गुरूंना परब्रह्माशी एकरूप मानतात — जो विश्वाचा आधार, बीज आणि मोक्षदाता आहे, तोच सद्गुरू. रामदासी परंपरेत सद्गुरू म्हणजे साक्षात परब्रह्म, हीच भावना येथे व्यक्त झाली आहे.</p></div></div>
+</div>
+
+<div class="recnote"><b>Textual note.</b> The source prints बिश्वबीजा; standard editions read विश्वबीजा (&#x27;seed of the universe&#x27;). The ब/व interchange is a common manuscript and print variant. Ovi text left unchanged; the IAST &#x27;biśvabījā&#x27; correctly reflects the printed form.</div>
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">विश्वंभरा</span>
+    <span class="word-iast">viśvaṃbharā</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit vocative singular of विश्वंभर (viśva + bhara, he who bears the universe), masculine</span></div>
+  <div class="word-form">In this shloka: विश्वंभरा</div>
+  <p class="word-meaning lang-en">O sustainer of the universe</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे विश्वाचे भरणपोषण करणाऱ्या</p>
+  <div class="word-usage">
+    <div class="deva">विश्वंभरा परमात्म्याला नमस्कार असो.</div>
+    <div class="usage-iast">viśvaṃbharā paramātmyālā namaskāra aso.</div>
+    <div class="usage-meaning lang-en">Salutation to the Supreme who sustains the universe.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>विश्वाचे भरणपोषण करणाऱ्या परमात्म्याला नमस्कार असो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">बीजा</span>
+    <span class="word-iast">bījā</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit vocative singular of बीज (seed, source-cause), neuter used as epithet</span></div>
+  <div class="word-form">In this shloka: बीजा</div>
+  <p class="word-meaning lang-en">O seed, O source-cause (of the universe)</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे (विश्वाचे) बीजा; कारणरूपा</p>
+  <div class="word-usage">
+    <div class="deva">सर्व सृष्टीचा बीजा तो परमात्मा आहे.</div>
+    <div class="usage-iast">sarva sṛṣṭīcā bījā to paramātmā āhe.</div>
+    <div class="usage-meaning lang-en">The Supreme is the seed of all creation.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सर्व सृष्टीचे बीज तो परमात्मा आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">मोक्षध्वजा</span>
+    <span class="word-iast">mokṣadhvajā</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound vocative (मोक्ष + ध्वज); he who hoists the banner of liberation</span></div>
+  <div class="word-form">In this shloka: मोक्षध्वजा</div>
+  <p class="word-meaning lang-en">O banner of liberation</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे मोक्षाची पताका फडकवणाऱ्या</p>
+  <div class="word-usage">
+    <div class="deva">सद्गुरू हेच भक्तांचे मोक्षध्वजा आहेत.</div>
+    <div class="usage-iast">sadgurū heca bhaktāṃce mokṣadhvajā āheta.</div>
+    <div class="usage-meaning lang-en">The Sadguru himself is the banner of liberation for devotees.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सद्गुरू हेच भक्तांची मोक्षपताका आहेत.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">दीनबंधु</span>
+    <span class="word-iast">dīnabaṃdhu</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound vocative (दीन + बंधु); kinsman of the wretched</span></div>
+  <div class="word-form">In this shloka: दीनबंधु</div>
+  <p class="word-meaning lang-en">O friend of the lowly and helpless</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे दीनांचा बंधु</p>
+  <div class="word-usage">
+    <div class="deva">दीनबंधु प्रभु अनाथांचा सांभाळ करतो.</div>
+    <div class="usage-iast">dīnabaṃdhu prabhu anāthāṃcā sāṃbhāḷa karato.</div>
+    <div class="usage-meaning lang-en">The Lord, friend of the lowly, protects the helpless.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दीनांचा बंधु असलेला प्रभु अनाथांचा सांभाळ करतो.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>This is the samasa&#x27;s first direct invocation, and traditional singers render it as the dhruva-pada, the refrain of the whole stavan. Each epithet is unpacked in nirupan: Vishvambhara (he who feeds the world), Vishvabija (its seed-cause), Mokshadhvaja (he who hoists liberation&#x27;s banner), Dinabandhu (kinsman of the wretched) — the Guru as Purna-Brahman.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>ही या समासाची पहिली प्रत्यक्ष आळवणी आहे; पारंपरिक गायक तिला संपूर्ण स्तवनाचे ध्रुवपद मानतात. निरूपणात प्रत्येक विशेषण उलगडले जाते: विश्वंभर (जगाचे भरणपोषण करणारा), विश्वबीज (त्याचे कारण), मोक्षध्वज (मोक्षाची पताका फडकवणारा), दीनबंधु (दीनांचा आप्त) — सद्गुरू म्हणजे पूर्णब्रह्म, असा भाव येथे आहे.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="dasbodh-dashak-01|4-8" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="ovi-4-7.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 7 (Samas 4)</div></a><a class="next" href="ovi-4-9.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 9 (Samas 4)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

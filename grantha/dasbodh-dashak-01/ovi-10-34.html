@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbodh — Dashak 1: Stavan 34 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Dasbodh — Dashak 1: Stavan</a><span>&rsaquo;</span><span class="here">Ovi 34 (Samas 10)</span>
+</div>
+<h1><span class="bl-en lang-en">Ovi 34 (Samas 10)</span><span class="bl-mr lang-mr">ओवी 34 (समास 10)</span></h1>
+<p class="meta">Dasbodh — Dashak 1: Stavan &middot; <span class="deva">दासबोध — दशक १ : स्तवननाम</span></p>
+<div class="metre">Chandas &middot; <span class="deva">ओवी</span> (ovī)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">मृत्तिका खाणोन घर केलें<br>तें माझें ऐसें दृढ कल्पिलें<br>परी तें बहुतांचें हें कळलें<br>नाहींच तयासी</div>
+  <div class="verse-iast">mṛttikā khāṇona ghara keleṃ teṃ mājheṃ aiseṃ dṛḍha kalpileṃ parī teṃ bahutāṃceṃ heṃ kaḷaleṃ nāhīṃca tayāsī</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Having dug the earth, he built a house, and firmly imagined, &#x27;This is mine&#x27;; but that it belongs to many — this he never understood at all.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>येथून &#x27;माझे घर&#x27; या दीर्घ उपमेचा आरंभ होतो. माणूस माती खणून घर बांधतो आणि &#x27;हे माझे&#x27; अशी दृढ कल्पना करतो. पण तेच घर अनेकांचे आहे, हे त्याला कळतच नाही. घर येथे देहाचे आणि संपत्तीचे प्रतीक आहे. अहंकार &#x27;माझे&#x27;पणाचा भ्रम निर्माण करतो; वस्तुस्थिती वेगळी असते. ही ओवी पुढील प्रदीर्घ यादीची प्रस्तावना आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">मृत्तिका</span>
+    <span class="word-iast">mṛttikā</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit tatsama, feminine; earth, clay, soil</span></div>
+  <div class="word-form">In this shloka: मृत्तिका</div>
+  <p class="word-meaning lang-en">earth; clay</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>माती</p>
+  <div class="word-usage">
+    <div class="deva">मृत्तिका खणून शेतकरी शेत तयार करतो.</div>
+    <div class="usage-iast">mṛttikā khaṇūna śetakaraī śeta tayāra karato.</div>
+    <div class="usage-meaning lang-en">The farmer digs the earth to prepare the field.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>माती खणून शेतकरी शेत तयार करतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">खाणोन</span>
+    <span class="word-iast">khāṇona</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi absolutive of खणणे (to dig); having dug</span></div>
+  <div class="word-form">In this shloka: खाणोन</div>
+  <p class="word-meaning lang-en">having dug</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>खणून</p>
+  <div class="word-usage">
+    <div class="deva">खाणोन काढलेली माती त्याने घरासाठी वापरली.</div>
+    <div class="usage-iast">khāṇona kāḍhalelī mātī tyāne gharāsāṭhī vāparalī.</div>
+    <div class="usage-meaning lang-en">The earth he dug out he used for the house.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>खणून काढलेली माती त्याने घरासाठी वापरली.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">कल्पिलें</span>
+    <span class="word-iast">kalpileṃ</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi past of कल्पणे (to imagine, conceive); imagined, fancied</span></div>
+  <div class="word-form">In this shloka: कल्पिलें</div>
+  <p class="word-meaning lang-en">imagined; conceived in the mind</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>कल्पना केली</p>
+  <div class="word-usage">
+    <div class="deva">त्याने मनात सुखाचे कल्पिलें चित्र रंगविले.</div>
+    <div class="usage-iast">tyāne manāta sukhāce kalpileṃ citra raṃgavile.</div>
+    <div class="usage-meaning lang-en">He painted an imagined picture of happiness in his mind.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्याने मनात सुखाचे कल्पिलेले चित्र रंगवले.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">बहुतांचें</span>
+    <span class="word-iast">bahutāṃceṃ</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi genitive plural of बहुत; of many, belonging to many</span></div>
+  <div class="word-form">In this shloka: बहुतांचें</div>
+  <p class="word-meaning lang-en">of many; belonging to many</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अनेकांचे</p>
+  <div class="word-usage">
+    <div class="deva">हे धन बहुतांचें आहे, एकट्याचे नव्हे.</div>
+    <div class="usage-iast">he dhana bahutāṃceṃ āhe, ekaṭyāce navhe.</div>
+    <div class="usage-meaning lang-en">This wealth belongs to many, not to one alone.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे धन अनेकांचे आहे, एकट्याचे नव्हे.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Nirupan treats the house as a double symbol: the literal dwelling and the body itself, both built of earth (mṛttikā) and both claimed as &#x27;mine&#x27;. The key word is dṛḍha kalpileṃ — &#x27;firmly imagined&#x27;: ownership is not a fact but a firm imagination. What follows is Ramdas&#x27;s celebrated catalogue proving, creature by creature, that the &#x27;mine&#x27; is shared.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>निरूपणात घर हे दुहेरी प्रतीक मानले आहे: प्रत्यक्ष राहते घर आणि मातीचाच बनलेला देह — दोन्हींवर &#x27;माझे&#x27;पणाचा दावा. महत्त्वाचा शब्द दृढ कल्पिलें — मालकी ही वस्तुस्थिती नसून दृढ झालेली कल्पनाच आहे. पुढे येणारी प्रदीर्घ यादी याचाच पुरावा आहे: एकेक प्राणी सांगतो की हे &#x27;माझे&#x27; किती जणांचे आहे, असे टीकाकार स्पष्ट करतात.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="dasbodh-dashak-01|10-34" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="ovi-10-33.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 33 (Samas 10)</div></a><a class="next" href="ovi-10-35.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 35 (Samas 10)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

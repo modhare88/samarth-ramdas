@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Manache Shlok</span>
+</div>
+<h1><span class="bl-en lang-en">Manache Shlok</span><span class="bl-mr lang-mr">मनाचे श्लोक</span></h1>
+<p class="meta">205 verses of counsel to the mind — in the bhujangaprayat meter &middot; <span class="bl-en lang-en">205 shlokas</span><span class="bl-mr lang-mr">205 श्लोक</span></p>
+<p>Shri Samarth Ramdas Swami&#x27;s beloved 205-verse counsel to the mind (also called Manobodh), composed in the bhujangaprayat meter and traditionally recorded with his disciple Kalyan Swami. Recited daily across Maharashtra, it trains the mind in discrimination, devotion to Shri Rama, and detachment — the practical companion to the Dasbodh.</p>
+<h2><span class="bl-en lang-en">About this work</span><span class="bl-mr lang-mr">या ग्रंथाविषयी</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Manache Shlok — &quot;verses addressed to the mind&quot; — is Shri Samarth Ramdas Swami&#x27;s beloved 205-verse counsel to the human mind: how it should think, what it should desire, whom it should serve, and what it must abandon. Nearly every verse speaks to the manas directly — &quot;मना …&quot; — in the vigorous bhujangaprayat meter (twelve syllables to the pāda), which is why the verses are so easily memorized and have lived in Maharashtra&#x27;s homes and schools for some three and a half centuries. The work is also printed under the alternate title Manobodh (&quot;instruction to the mind&quot;); it is one work, not two.</p><p>No dated colophon survives in the text, and scholarship assigns no firm year of composition. Tradition places it at Chafal during the Ram Navami festival years — after the matha&#x27;s founding in 1648 and before the Dasbodh of 1654 — but any exact date is inference, not fact. The popular account holds that when Raja Shivaji&#x27;s festival grant once failed to arrive, Ramdas dictated all 205 verses in a single night to his disciple Kalyan Swami, beginning &quot;गणाधीश जो ईश&quot;, and the disciples then sang them from door to door to gather grain for the festival. Even the English preface that records this story cautions the reader that it is a &quot;popular legend&quot; — it testifies to the work&#x27;s perceived spontaneity rather than to documented fact.</p><p>Our text follows the Shri Samarth Seva Mandal (Sajjangad) &quot;shuddha pathavritti&quot; recension. The count of 205 and their order are stable across editions; one known variant reading (in shloka 205) is noted on its page.</p><p>The commentary tradition is rich. The Sajjangad edition&#x27;s own verse-by-verse Marathi arth is by Swami Rakanand; among printed expositions are L. R. Pangarkar&#x27;s 1924 study, the editions of K. V. Belsare and Dr. R. R. Gosavi, A. D. Athawale&#x27;s Manobodh Vivaran, and R. D. Pranee&#x27;s Svadhyaya Manobodh. English renderings include Suryanarayana&#x27;s (together with the Atmaram), Swami Vipashananda&#x27;s, and Balakrishna Rudre&#x27;s for the Bharatiya Vidya Bhavan; as early as 1758 the Sufi preacher Shah Turab made a Dakkhani (Urdu) rendering at Tanjavur. In this library the translations and bhavarthas are newly written for these pages; the commentators&#x27; readings are summarized in the notes, never copied.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>मनाचे श्लोक — मनाला उद्देशून केलेली श्रीसमर्थ रामदासस्वामींची २०५ श्लोकांची उपदेशपर रचना. मनाने कसे चिंतावे, काय इच्छावे, कोणाची सेवा करावी आणि कशाचा त्याग करावा, हे जवळजवळ प्रत्येक श्लोक मनाशी थेट संवाद साधून सांगतो — &quot;मना …&quot; — आणि भुजंगप्रयात वृत्तातील (प्रत्येक पाद बारा अक्षरांचा) जोशपूर्ण रचनेमुळे हे श्लोक सहज पाठ होतात; त्यामुळेच साडेतीन शतके ते महाराष्ट्राच्या घराघरांत आणि शाळांत जिवंत आहेत. &quot;मनोबोध&quot; (&quot;मनाला बोध&quot;) हे याच ग्रंथाचे पर्यायी नाव आहे; दोन वेगळे ग्रंथ नव्हेत.</p><p>या ग्रंथात दिनांकित पुष्पिका नाही आणि संशोधनाने रचनेचे निश्चित वर्ष दिलेले नाही. परंपरेनुसार त्याची रचना चाफळच्या रामनवमी उत्सवाच्या काळातील — १६४८ मधील मठस्थापनेनंतर आणि १६५४ च्या दासबोधापूर्वी — मानली जाते, पण नेमके वर्ष अनुमानच आहे, तथ्य नव्हे. लोकप्रिय आख्यायिका अशी की, एकदा शिवाजीमहाराजांचे उत्सवानुदान न आल्याने समर्थांनी एका रात्रीत सर्व २०५ श्लोक शिष्य कल्याणस्वामींना सांगितले (&quot;गणाधीश जो ईश&quot; पासून सुरुवात) आणि शिष्यांनी घरोघरी गाऊन उत्सवासाठी धान्य गोळा केले. ही कथा नोंदवणारी इंग्रजी प्रस्तावनाच तिला &quot;popular legend&quot; म्हणते — ती ऐतिहासिक पुराव्यापेक्षा या काव्याच्या स्फूर्त स्वरूपाची साक्ष देते.</p><p>आपला पाठ श्रीसमर्थ सेवामंडळ (सज्जनगड) यांच्या &quot;शुद्ध पाठवृत्ती&quot;नुसार आहे. २०५ ही संख्या आणि श्लोकांचा क्रम सर्व आवृत्त्यांत स्थिर आहे; २०५ व्या श्लोकातील एका ज्ञात पाठभेदाची नोंद त्या पानावर केली आहे.</p><p>टीकापरंपरा समृद्ध आहे. सज्जनगड आवृत्तीचा श्लोकशः मराठी अर्थ स्वामी राकानंद यांचा आहे; छापील विवेचनांत ल. रा. पांगारकर यांचा १९२४ चा अभ्यास, के. वि. बेलसरे आणि डॉ. रा. रा. गोसावी यांच्या आवृत्त्या, अ. द. अठवले यांचे &quot;मनोबोध विवरण&quot; आणि रा. द. प्रणे यांचा &quot;स्वाध्याय मनोबोध&quot; यांचा समावेश होतो. इंग्रजी रूपांतरांत सूर्यनारायण (आत्मारामासह), स्वामी विपशानंद आणि भारतीय विद्या भवनासाठी बाळकृष्ण रुद्रे यांची रूपांतरे आहेत; १७५८ मध्येच सुफी प्रचारक शाह तुराब यांनी तंजावरात दखनी (उर्दू) रूपांतर केले होते. या ग्रंथालयातील अनुवाद व भावार्थ या पानांसाठी नव्याने लिहिलेले आहेत; टीकाकारांची मते नोंदींत थोडक्यात सारांशित केली आहेत, उतरवलेली नाहीत.</p></div>
+<div class="recnote"><b>On the text.</b> 205 shlokas; text follows the Sajjangad &#x27;shuddha pathavritti&#x27; (marathi.sanskritdocuments.org, Saartha Manache Shlok).</div>
+<ul class="themes"><li>Counsel to the mind (manas-upadesha)</li><li>Nama-smarana and devotion to Shri Rama</li><li>Viveka and vairagya in daily life</li><li>The company of the good (satsang)</li></ul>
+<h2><span class="bl-en lang-en">Shlokas</span><span class="bl-mr lang-mr">श्लोक</span></h2>
+
+<a class="verse-link" href="shloka-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 1</span><span class="bl-mr lang-mr">श्लोक 1</span></span>
+  <span><span class="deva verse-first">गणाधीश जो ईश सर्वा गुणांचा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 2</span><span class="bl-mr lang-mr">श्लोक 2</span></span>
+  <span><span class="deva verse-first">मना सज्जना भक्तिपंथेंचि जावें ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 3</span><span class="bl-mr lang-mr">श्लोक 3</span></span>
+  <span><span class="deva verse-first">प्रभाते मनीं राम चिंतीत जावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 4</span><span class="bl-mr lang-mr">श्लोक 4</span></span>
+  <span><span class="deva verse-first">मना वासना दुष्ट कामा न ये रे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 5</span><span class="bl-mr lang-mr">श्लोक 5</span></span>
+  <span><span class="deva verse-first">मना पापसंकल्प सोडूनि द्यावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 6</span><span class="bl-mr lang-mr">श्लोक 6</span></span>
+  <span><span class="deva verse-first">नको रे मना क्रोध हा खेदकारी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 7</span><span class="bl-mr lang-mr">श्लोक 7</span></span>
+  <span><span class="deva verse-first">मना श्रेष्ठ धारिष्ट जीवी धरावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 8</span><span class="bl-mr lang-mr">श्लोक 8</span></span>
+  <span><span class="deva verse-first">देहे त्यागिता कीर्ति मागे उरावी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 9</span><span class="bl-mr lang-mr">श्लोक 9</span></span>
+  <span><span class="deva verse-first">नको रे मना द्रव्य ते पूढिलांचे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 10</span><span class="bl-mr lang-mr">श्लोक 10</span></span>
+  <span><span class="deva verse-first">सदा सर्वदा प्रीति रामीं धरावी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 11</span><span class="bl-mr lang-mr">श्लोक 11</span></span>
+  <span><span class="deva verse-first">जनीं सर्वसूखी असा कोण आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 12</span><span class="bl-mr lang-mr">श्लोक 12</span></span>
+  <span><span class="deva verse-first">मना मानसी दुःख आणूं नको रे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 13</span><span class="bl-mr lang-mr">श्लोक 13</span></span>
+  <span><span class="deva verse-first">मना सांग पां रावणा काय जालें ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 14</span><span class="bl-mr lang-mr">श्लोक 14</span></span>
+  <span><span class="deva verse-first">जिवा कर्मयोगें जनीं जन्म जाला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 15</span><span class="bl-mr lang-mr">श्लोक 15</span></span>
+  <span><span class="deva verse-first">मना पाहतां सत्य हे मृत्युभूमी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 16</span><span class="bl-mr lang-mr">श्लोक 16</span></span>
+  <span><span class="deva verse-first">मरे एक त्याचा दुजा शोक वाहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 17</span><span class="bl-mr lang-mr">श्लोक 17</span></span>
+  <span><span class="deva verse-first">मनीं मानवी व्यर्थ चिंता वहातें ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 18</span><span class="bl-mr lang-mr">श्लोक 18</span></span>
+  <span><span class="deva verse-first">मना राघवेंवीण आशा नको रे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 19</span><span class="bl-mr lang-mr">श्लोक 19</span></span>
+  <span><span class="deva verse-first">मना सर्वथा सत्य सांडूं नको रे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 20</span><span class="bl-mr lang-mr">श्लोक 20</span></span>
+  <span><span class="deva verse-first">बहू हिंपुटी होईजे मायपोटीं ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 21</span><span class="bl-mr lang-mr">श्लोक 21</span></span>
+  <span><span class="deva verse-first">मना वासना चूकवी येरझारा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 22</span><span class="bl-mr lang-mr">श्लोक 22</span></span>
+  <span><span class="deva verse-first">मना सज्जना हीत माझे करावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 23</span><span class="bl-mr lang-mr">श्लोक 23</span></span>
+  <span><span class="deva verse-first">न बोले मना राघवेवीण काही ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 24</span><span class="bl-mr lang-mr">श्लोक 24</span></span>
+  <span><span class="deva verse-first">रघूनायकावीण वाया शिणावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 25</span><span class="bl-mr lang-mr">श्लोक 25</span></span>
+  <span><span class="deva verse-first">मना वीट मानू नको बोलण्याचा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-26.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 26</span><span class="bl-mr lang-mr">श्लोक 26</span></span>
+  <span><span class="deva verse-first">देहेरक्षणाकारणे यत्न केला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-27.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 27</span><span class="bl-mr lang-mr">श्लोक 27</span></span>
+  <span><span class="deva verse-first">भवाच्या भये काय भीतोस लंडी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-28.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 28</span><span class="bl-mr lang-mr">श्लोक 28</span></span>
+  <span><span class="deva verse-first">दिनानाथ हा राम कोदंडधारी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-29.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 29</span><span class="bl-mr lang-mr">श्लोक 29</span></span>
+  <span><span class="deva verse-first">पदी राघवाचे सदा ब्रीद गाजे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-30.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 30</span><span class="bl-mr lang-mr">श्लोक 30</span></span>
+  <span><span class="deva verse-first">समर्थाचिया सेवका वक्र पाहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-31.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 31</span><span class="bl-mr lang-mr">श्लोक 31</span></span>
+  <span><span class="deva verse-first">महासंकटी सोडिले देव जेणे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-32.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 32</span><span class="bl-mr lang-mr">श्लोक 32</span></span>
+  <span><span class="deva verse-first">अहल्या शिळा राघवे मुक्त केली ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-33.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 33</span><span class="bl-mr lang-mr">श्लोक 33</span></span>
+  <span><span class="deva verse-first">वसे मेरुमांदार हे सृष्टिलीला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-34.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 34</span><span class="bl-mr lang-mr">श्लोक 34</span></span>
+  <span><span class="deva verse-first">उपेक्षा कदा रामरूपी असेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-35.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 35</span><span class="bl-mr lang-mr">श्लोक 35</span></span>
+  <span><span class="deva verse-first">असे हो जया अंतरी भाव जैसा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-36.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 36</span><span class="bl-mr lang-mr">श्लोक 36</span></span>
+  <span><span class="deva verse-first">सदा सर्वदा देव सन्नीध आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-37.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 37</span><span class="bl-mr lang-mr">श्लोक 37</span></span>
+  <span><span class="deva verse-first">सदा चक्रवाकासि मार्तंड जैसा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-38.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 38</span><span class="bl-mr lang-mr">श्लोक 38</span></span>
+  <span><span class="deva verse-first">मना प्रार्थना तूजला एक आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-39.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 39</span><span class="bl-mr lang-mr">श्लोक 39</span></span>
+  <span><span class="deva verse-first">जया वर्णिती वेद शास्त्रे पुराणे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-40.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 40</span><span class="bl-mr lang-mr">श्लोक 40</span></span>
+  <span><span class="deva verse-first">मना पाविजे सर्वही सूख जेथे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-41.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 41</span><span class="bl-mr lang-mr">श्लोक 41</span></span>
+  <span><span class="deva verse-first">बहू हिंडता सौख्य होणार नाही ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-42.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 42</span><span class="bl-mr lang-mr">श्लोक 42</span></span>
+  <span><span class="deva verse-first">बहुतांपरी हेचि आता धरावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-43.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 43</span><span class="bl-mr lang-mr">श्लोक 43</span></span>
+  <span><span class="deva verse-first">मना सज्जना एक जीवी धरावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-44.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 44</span><span class="bl-mr lang-mr">श्लोक 44</span></span>
+  <span><span class="deva verse-first">मना रे जनीं मौनमुद्रा धरावी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-45.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 45</span><span class="bl-mr lang-mr">श्लोक 45</span></span>
+  <span><span class="deva verse-first">जयाचेनि संगे समाधान भंगे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-46.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 46</span><span class="bl-mr lang-mr">श्लोक 46</span></span>
+  <span><span class="deva verse-first">मना जे घडी राघवेवीण गेली ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-47.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 47</span><span class="bl-mr lang-mr">श्लोक 47</span></span>
+  <span><span class="deva verse-first">मनीं लोचनी श्रीहरी तोचि पाहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-48.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 48</span><span class="bl-mr lang-mr">श्लोक 48</span></span>
+  <span><span class="deva verse-first">सदा देवकाजी झिजे देह ज्याचा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-49.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 49</span><span class="bl-mr lang-mr">श्लोक 49</span></span>
+  <span><span class="deva verse-first">सदा बोलण्यासारिखे चालताहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-50.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 50</span><span class="bl-mr lang-mr">श्लोक 50</span></span>
+  <span><span class="deva verse-first">नसे अंतरी काम नानाविकारी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-51.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 51</span><span class="bl-mr lang-mr">श्लोक 51</span></span>
+  <span><span class="deva verse-first">मदे मत्सरे सांडिली स्वार्थबुद्धी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-52.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 52</span><span class="bl-mr lang-mr">श्लोक 52</span></span>
+  <span><span class="deva verse-first">क्रमी वेळ जो तत्त्वचिंतानुवादे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-53.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 53</span><span class="bl-mr lang-mr">श्लोक 53</span></span>
+  <span><span class="deva verse-first">सदा आर्जवी प्रीय जो सर्व लोकी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-54.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 54</span><span class="bl-mr lang-mr">श्लोक 54</span></span>
+  <span><span class="deva verse-first">सदा सेवि आरण्य तारुण्यकाळी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-55.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 55</span><span class="bl-mr lang-mr">श्लोक 55</span></span>
+  <span><span class="deva verse-first">नसे मानसी नष्ट आशा दुराशा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-56.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 56</span><span class="bl-mr lang-mr">श्लोक 56</span></span>
+  <span><span class="deva verse-first">दिनाचा दयाळू मनाचा मवाळू ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-57.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 57</span><span class="bl-mr lang-mr">श्लोक 57</span></span>
+  <span><span class="deva verse-first">जगी होइजे धन्य या रामनामे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-58.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 58</span><span class="bl-mr lang-mr">श्लोक 58</span></span>
+  <span><span class="deva verse-first">नको वासना वीषयी वृत्तिरूपे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-59.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 59</span><span class="bl-mr lang-mr">श्लोक 59</span></span>
+  <span><span class="deva verse-first">मना कल्पना कल्पिता कल्पकोटी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-60.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 60</span><span class="bl-mr lang-mr">श्लोक 60</span></span>
+  <span><span class="deva verse-first">मना राम कल्पतरू कामधेनू ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-61.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 61</span><span class="bl-mr lang-mr">श्लोक 61</span></span>
+  <span><span class="deva verse-first">उभा कल्पवृक्षातळी दुःख वाहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-62.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 62</span><span class="bl-mr lang-mr">श्लोक 62</span></span>
+  <span><span class="deva verse-first">निजध्यास तो सर्व तूटोनी गेला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-63.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 63</span><span class="bl-mr lang-mr">श्लोक 63</span></span>
+  <span><span class="deva verse-first">घरी कामधेनू पुढे ताक मागे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-64.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 64</span><span class="bl-mr lang-mr">श्लोक 64</span></span>
+  <span><span class="deva verse-first">अती मूढ त्या दृढ बुद्धी असेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-65.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 65</span><span class="bl-mr lang-mr">श्लोक 65</span></span>
+  <span><span class="deva verse-first">नको दैन्यवाणे जिणे भक्तिऊणे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-66.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 66</span><span class="bl-mr lang-mr">श्लोक 66</span></span>
+  <span><span class="deva verse-first">नव्हे सार संसार हा घोर आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-67.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 67</span><span class="bl-mr lang-mr">श्लोक 67</span></span>
+  <span><span class="deva verse-first">घनश्याम हा राम लावण्यरूपी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-68.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 68</span><span class="bl-mr lang-mr">श्लोक 68</span></span>
+  <span><span class="deva verse-first">बळे आगळा राम कोदंडधारी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-69.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 69</span><span class="bl-mr lang-mr">श्लोक 69</span></span>
+  <span><span class="deva verse-first">सुखानंदकारी निवारी भयाते ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-70.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 70</span><span class="bl-mr lang-mr">श्लोक 70</span></span>
+  <span><span class="deva verse-first">सदा रामनामे वदा पूर्णकामे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-71.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 71</span><span class="bl-mr lang-mr">श्लोक 71</span></span>
+  <span><span class="deva verse-first">जयाचेनि नामे महादोष जाती ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-72.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 72</span><span class="bl-mr lang-mr">श्लोक 72</span></span>
+  <span><span class="deva verse-first">न वेचे कदा ग्रंथिचे अर्थ काही ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-73.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 73</span><span class="bl-mr lang-mr">श्लोक 73</span></span>
+  <span><span class="deva verse-first">देहेदंडणेचे महादुःख आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-74.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 74</span><span class="bl-mr lang-mr">श्लोक 74</span></span>
+  <span><span class="deva verse-first">बहुतांपरी संकटे साधनांची ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-75.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 75</span><span class="bl-mr lang-mr">श्लोक 75</span></span>
+  <span><span class="deva verse-first">समस्तांमधे सार साचार आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-76.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 76</span><span class="bl-mr lang-mr">श्लोक 76</span></span>
+  <span><span class="deva verse-first">नव्हे कर्म ना धर्म ना योग काही ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-77.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 77</span><span class="bl-mr lang-mr">श्लोक 77</span></span>
+  <span><span class="deva verse-first">करी काम निष्काम या राघवाचे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-78.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 78</span><span class="bl-mr lang-mr">श्लोक 78</span></span>
+  <span><span class="deva verse-first">अहो ज्या नरा रामविश्वास नाही ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-79.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 79</span><span class="bl-mr lang-mr">श्लोक 79</span></span>
+  <span><span class="deva verse-first">मना पावना भावना राघवाची ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-80.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 80</span><span class="bl-mr lang-mr">श्लोक 80</span></span>
+  <span><span class="deva verse-first">धरा श्रीवरा त्या हरा अंतराते ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-81.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 81</span><span class="bl-mr lang-mr">श्लोक 81</span></span>
+  <span><span class="deva verse-first">मना मत्सरे नाम सांडू नको हो ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-82.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 82</span><span class="bl-mr lang-mr">श्लोक 82</span></span>
+  <span><span class="deva verse-first">बहू नाम या रामनामी तुळेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-83.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 83</span><span class="bl-mr lang-mr">श्लोक 83</span></span>
+  <span><span class="deva verse-first">जेणे जाळिला काम तो राम ध्यातो ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-84.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 84</span><span class="bl-mr lang-mr">श्लोक 84</span></span>
+  <span><span class="deva verse-first">विठोने शिरी वाहिला देवराणा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-85.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 85</span><span class="bl-mr lang-mr">श्लोक 85</span></span>
+  <span><span class="deva verse-first">भजा राम विश्राम योगेश्वरांचा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-86.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 86</span><span class="bl-mr lang-mr">श्लोक 86</span></span>
+  <span><span class="deva verse-first">मुखी राम विश्राम तेथेचि आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-87.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 87</span><span class="bl-mr lang-mr">श्लोक 87</span></span>
+  <span><span class="deva verse-first">मुखी राम त्या काम बाधू शकेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-88.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 88</span><span class="bl-mr lang-mr">श्लोक 88</span></span>
+  <span><span class="deva verse-first">बहू चांगले नाम या राघवाचे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-89.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 89</span><span class="bl-mr lang-mr">श्लोक 89</span></span>
+  <span><span class="deva verse-first">जनीं भोजनीं नाम वाचे वदावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-90.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 90</span><span class="bl-mr lang-mr">श्लोक 90</span></span>
+  <span><span class="deva verse-first">न ये राम वाणी तया थोर हाणी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-91.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 91</span><span class="bl-mr lang-mr">श्लोक 91</span></span>
+  <span><span class="deva verse-first">नको वीट मानू रघूनायकाचा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-92.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 92</span><span class="bl-mr lang-mr">श्लोक 92</span></span>
+  <span><span class="deva verse-first">अती आदरे सर्वही नामघोषे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-93.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 93</span><span class="bl-mr lang-mr">श्लोक 93</span></span>
+  <span><span class="deva verse-first">जगी पाहता देव हा अन्नदाता ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-94.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 94</span><span class="bl-mr lang-mr">श्लोक 94</span></span>
+  <span><span class="deva verse-first">तिन्ही लोक जाळू शके कोप येता ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-95.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 95</span><span class="bl-mr lang-mr">श्लोक 95</span></span>
+  <span><span class="deva verse-first">अजामेळ पापी वदे पुत्रकामे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-96.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 96</span><span class="bl-mr lang-mr">श्लोक 96</span></span>
+  <span><span class="deva verse-first">महाभक्त प्रल्हाद हा दैत्यकूळी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-97.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 97</span><span class="bl-mr lang-mr">श्लोक 97</span></span>
+  <span><span class="deva verse-first">मुखी नाम नाही तया मुक्ति कैची ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-98.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 98</span><span class="bl-mr lang-mr">श्लोक 98</span></span>
+  <span><span class="deva verse-first">हरीनाम नेमस्त पाषाण तारी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-99.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 99</span><span class="bl-mr lang-mr">श्लोक 99</span></span>
+  <span><span class="deva verse-first">जगी धन्य वाराणसी पुण्यराशी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-100.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 100</span><span class="bl-mr lang-mr">श्लोक 100</span></span>
+  <span><span class="deva verse-first">यथासांग रे कर्म तेही घडेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-101.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 101</span><span class="bl-mr lang-mr">श्लोक 101</span></span>
+  <span><span class="deva verse-first">जया नावडे नाम त्या येम जाची ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-102.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 102</span><span class="bl-mr lang-mr">श्लोक 102</span></span>
+  <span><span class="deva verse-first">अती लीनता सर्वभावे स्वभावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-103.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 103</span><span class="bl-mr lang-mr">श्लोक 103</span></span>
+  <span><span class="deva verse-first">हरीकीर्तनी प्रीति रामी धरावी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-104.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 104</span><span class="bl-mr lang-mr">श्लोक 104</span></span>
+  <span><span class="deva verse-first">क्रियेवीण नानापरी बोलिजेते ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-105.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 105</span><span class="bl-mr lang-mr">श्लोक 105</span></span>
+  <span><span class="deva verse-first">विवेके क्रिया आपुली पालटावी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-106.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 106</span><span class="bl-mr lang-mr">श्लोक 106</span></span>
+  <span><span class="deva verse-first">बरी स्नानसंध्या करी एकनिष्ठा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-107.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 107</span><span class="bl-mr lang-mr">श्लोक 107</span></span>
+  <span><span class="deva verse-first">मना कोप आरोपणा ते नसावी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-108.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 108</span><span class="bl-mr lang-mr">श्लोक 108</span></span>
+  <span><span class="deva verse-first">मना सर्वदा सज्जनाचेनि योगे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-109.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 109</span><span class="bl-mr lang-mr">श्लोक 109</span></span>
+  <span><span class="deva verse-first">जनीं वादवेवाद सोडूनि द्यावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-110.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 110</span><span class="bl-mr lang-mr">श्लोक 110</span></span>
+  <span><span class="deva verse-first">तुटे वाद संवाद त्याते म्हणावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-111.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 111</span><span class="bl-mr lang-mr">श्लोक 111</span></span>
+  <span><span class="deva verse-first">हिताकारणे बोलणे सत्य आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-112.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 112</span><span class="bl-mr lang-mr">श्लोक 112</span></span>
+  <span><span class="deva verse-first">जनीं सांगता ऐकता जन्म गेला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-113.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 113</span><span class="bl-mr lang-mr">श्लोक 113</span></span>
+  <span><span class="deva verse-first">जनीं हीत पंडीत सांडीत गेले ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-114.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 114</span><span class="bl-mr lang-mr">श्लोक 114</span></span>
+  <span><span class="deva verse-first">फुकाचे मुखी बोलता काय वेचे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-115.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 115</span><span class="bl-mr lang-mr">श्लोक 115</span></span>
+  <span><span class="deva verse-first">तुटे वाद संवाद तेथे करावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-116.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 116</span><span class="bl-mr lang-mr">श्लोक 116</span></span>
+  <span><span class="deva verse-first">बहू श्रापिता कष्टला अंबऋषी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-117.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 117</span><span class="bl-mr lang-mr">श्लोक 117</span></span>
+  <span><span class="deva verse-first">धुरू लेंकरु बापुडे दैन्यवाणे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-118.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 118</span><span class="bl-mr lang-mr">श्लोक 118</span></span>
+  <span><span class="deva verse-first">गजेंद्रू महासंकटी वाट पाहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-119.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 119</span><span class="bl-mr lang-mr">श्लोक 119</span></span>
+  <span><span class="deva verse-first">अजामेळ पापी तया अंत आला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-120.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 120</span><span class="bl-mr lang-mr">श्लोक 120</span></span>
+  <span><span class="deva verse-first">विधीकारणे जाहला मत्स्य वेगी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-121.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 121</span><span class="bl-mr lang-mr">श्लोक 121</span></span>
+  <span><span class="deva verse-first">महाभक्त प्रल्हाद हा कष्टवीला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-122.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 122</span><span class="bl-mr lang-mr">श्लोक 122</span></span>
+  <span><span class="deva verse-first">कृपा भाकिता जाहला वज्रपाणी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-123.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 123</span><span class="bl-mr lang-mr">श्लोक 123</span></span>
+  <span><span class="deva verse-first">अहल्येसतीलागी आरण्यपंथे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-124.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 124</span><span class="bl-mr lang-mr">श्लोक 124</span></span>
+  <span><span class="deva verse-first">तये द्रौपदीकारणे लागवेगे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-125.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 125</span><span class="bl-mr lang-mr">श्लोक 125</span></span>
+  <span><span class="deva verse-first">अनाथां दिनांकारणे जन्मताहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-126.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 126</span><span class="bl-mr lang-mr">श्लोक 126</span></span>
+  <span><span class="deva verse-first">जनांकारणे देव लीलावतारी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-127.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 127</span><span class="bl-mr lang-mr">श्लोक 127</span></span>
+  <span><span class="deva verse-first">जगी धन्य तो राममूखे निवाला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-128.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 128</span><span class="bl-mr lang-mr">श्लोक 128</span></span>
+  <span><span class="deva verse-first">मना वासना वासुदेवी वसो दे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-129.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 129</span><span class="bl-mr lang-mr">श्लोक 129</span></span>
+  <span><span class="deva verse-first">गतीकारणे संगती सज्जनाची ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-130.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 130</span><span class="bl-mr lang-mr">श्लोक 130</span></span>
+  <span><span class="deva verse-first">मना अल्प संकल्प तोही नसावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-131.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 131</span><span class="bl-mr lang-mr">श्लोक 131</span></span>
+  <span><span class="deva verse-first">भजावा जनीं पाहता राम एकू ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-132.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 132</span><span class="bl-mr lang-mr">श्लोक 132</span></span>
+  <span><span class="deva verse-first">विचारूनि बोले विवंचूनि चाले ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-133.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 133</span><span class="bl-mr lang-mr">श्लोक 133</span></span>
+  <span><span class="deva verse-first">हरीभक्त वीरक्त विज्ञान राशी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-134.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 134</span><span class="bl-mr lang-mr">श्लोक 134</span></span>
+  <span><span class="deva verse-first">नसे गर्व आंगी सदा वीतरागी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-135.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 135</span><span class="bl-mr lang-mr">श्लोक 135</span></span>
+  <span><span class="deva verse-first">धरी रे मना संगती सज्जनाची ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-136.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 136</span><span class="bl-mr lang-mr">श्लोक 136</span></span>
+  <span><span class="deva verse-first">भये व्यापिले सर्व ब्रह्मांड आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-137.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 137</span><span class="bl-mr lang-mr">श्लोक 137</span></span>
+  <span><span class="deva verse-first">जिवा श्रेष्ठ ते स्पष्ट सांगोनि गेले ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-138.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 138</span><span class="bl-mr lang-mr">श्लोक 138</span></span>
+  <span><span class="deva verse-first">भ्रमे नाढळे वित्त ते गुप्त जाले ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-139.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 139</span><span class="bl-mr lang-mr">श्लोक 139</span></span>
+  <span><span class="deva verse-first">पुढे पाहता सर्वही कोंदलेसे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-140.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 140</span><span class="bl-mr lang-mr">श्लोक 140</span></span>
+  <span><span class="deva verse-first">जयाचे तया चूकले प्राप्त नाही ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-141.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 141</span><span class="bl-mr lang-mr">श्लोक 141</span></span>
+  <span><span class="deva verse-first">म्हणे दास सायास त्याचे करावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-142.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 142</span><span class="bl-mr lang-mr">श्लोक 142</span></span>
+  <span><span class="deva verse-first">कळेना कळेना कळेना ढळेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-143.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 143</span><span class="bl-mr lang-mr">श्लोक 143</span></span>
+  <span><span class="deva verse-first">अविद्यागुणे मानवा ऊमजेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-144.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 144</span><span class="bl-mr lang-mr">श्लोक 144</span></span>
+  <span><span class="deva verse-first">जगी पाहता साच ते काय आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-145.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 145</span><span class="bl-mr lang-mr">श्लोक 145</span></span>
+  <span><span class="deva verse-first">सदा वीषयो चिंतिता जीव जाला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-146.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 146</span><span class="bl-mr lang-mr">श्लोक 146</span></span>
+  <span><span class="deva verse-first">दिसे लोचनी ते नसे कल्पकोडी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-147.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 147</span><span class="bl-mr lang-mr">श्लोक 147</span></span>
+  <span><span class="deva verse-first">फुटेना तुटेना चळेना ढळेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-148.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 148</span><span class="bl-mr lang-mr">श्लोक 148</span></span>
+  <span><span class="deva verse-first">निराकार आधार ब्रह्मादिकांचा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-149.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 149</span><span class="bl-mr lang-mr">श्लोक 149</span></span>
+  <span><span class="deva verse-first">जगी पाहता चर्मचक्षी न लक्षे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-150.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 150</span><span class="bl-mr lang-mr">श्लोक 150</span></span>
+  <span><span class="deva verse-first">नसे पीत ना श्वेत ना श्याम काही ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-151.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 151</span><span class="bl-mr lang-mr">श्लोक 151</span></span>
+  <span><span class="deva verse-first">खरे शोधिता शोधिता शोधिताहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-152.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 152</span><span class="bl-mr lang-mr">श्लोक 152</span></span>
+  <span><span class="deva verse-first">बहूतांपरी कूसरी तत्त्वझाडा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-153.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 153</span><span class="bl-mr lang-mr">श्लोक 153</span></span>
+  <span><span class="deva verse-first">नव्हे पिंडज्ञाने नव्हे तत्त्वज्ञाने ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-154.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 154</span><span class="bl-mr lang-mr">श्लोक 154</span></span>
+  <span><span class="deva verse-first">महावाक्य तत्त्वादिके पंचकर्णे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-155.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 155</span><span class="bl-mr lang-mr">श्लोक 155</span></span>
+  <span><span class="deva verse-first">दिसेना जनीं तेची शोधूनि पाहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-156.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 156</span><span class="bl-mr lang-mr">श्लोक 156</span></span>
+  <span><span class="deva verse-first">म्हणे जाणता तो जनीं मूर्ख पाहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-157.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 157</span><span class="bl-mr lang-mr">श्लोक 157</span></span>
+  <span><span class="deva verse-first">बहू शास्त्र धुंडाळिता वाड आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-158.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 158</span><span class="bl-mr lang-mr">श्लोक 158</span></span>
+  <span><span class="deva verse-first">श्रुती न्याय मीमांसके तर्कशास्त्रे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-159.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 159</span><span class="bl-mr lang-mr">श्लोक 159</span></span>
+  <span><span class="deva verse-first">जेणे मक्षिका भक्षिली जाणिवेची ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-160.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 160</span><span class="bl-mr lang-mr">श्लोक 160</span></span>
+  <span><span class="deva verse-first">नको रे मना वाद हा खेदकारी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-161.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 161</span><span class="bl-mr lang-mr">श्लोक 161</span></span>
+  <span><span class="deva verse-first">अहंतागुणे सर्वही दुःख होते ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-162.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 162</span><span class="bl-mr lang-mr">श्लोक 162</span></span>
+  <span><span class="deva verse-first">अहंतागुणे नीति सांडी विवेकी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-163.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 163</span><span class="bl-mr lang-mr">श्लोक 163</span></span>
+  <span><span class="deva verse-first">देहेबुद्धिचा निश्चयो दृढ जाला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-164.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 164</span><span class="bl-mr lang-mr">श्लोक 164</span></span>
+  <span><span class="deva verse-first">मने कल्पिला वीषयो सोडवावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-165.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 165</span><span class="bl-mr lang-mr">श्लोक 165</span></span>
+  <span><span class="deva verse-first">देहादीक प्रपंच हा चिंतियेला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-166.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 166</span><span class="bl-mr lang-mr">श्लोक 166</span></span>
+  <span><span class="deva verse-first">अहंकार विस्तारला या देहाचा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-167.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 167</span><span class="bl-mr lang-mr">श्लोक 167</span></span>
+  <span><span class="deva verse-first">बरा निश्चयो शाश्वताचा करावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-168.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 168</span><span class="bl-mr lang-mr">श्लोक 168</span></span>
+  <span><span class="deva verse-first">करी वृत्ती जो संत तो संत जाणा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-169.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 169</span><span class="bl-mr lang-mr">श्लोक 169</span></span>
+  <span><span class="deva verse-first">नसे अंत आनंत संता पुसावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-170.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 170</span><span class="bl-mr lang-mr">श्लोक 170</span></span>
+  <span><span class="deva verse-first">देहेबुद्धि हे ज्ञानबोधे त्यजावी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-171.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 171</span><span class="bl-mr lang-mr">श्लोक 171</span></span>
+  <span><span class="deva verse-first">असे सार साचार ते चोरलेसे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-172.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 172</span><span class="bl-mr lang-mr">श्लोक 172</span></span>
+  <span><span class="deva verse-first">स्फुरे वीषयी कल्पना ते अविद्या ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-173.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 173</span><span class="bl-mr lang-mr">श्लोक 173</span></span>
+  <span><span class="deva verse-first">स्वरूपी उदेला अहंकार राहो ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-174.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 174</span><span class="bl-mr lang-mr">श्लोक 174</span></span>
+  <span><span class="deva verse-first">जया चक्षुने लक्षिता लक्षवेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-175.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 175</span><span class="bl-mr lang-mr">श्लोक 175</span></span>
+  <span><span class="deva verse-first">विधी निर्मिता लीहितो सर्व भाळी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-176.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 176</span><span class="bl-mr lang-mr">श्लोक 176</span></span>
+  <span><span class="deva verse-first">जगी द्वादशादित्य हे रुद्र अक्रा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-177.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 177</span><span class="bl-mr lang-mr">श्लोक 177</span></span>
+  <span><span class="deva verse-first">तुटेना फुटेना कदा देवराणा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-178.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 178</span><span class="bl-mr lang-mr">श्लोक 178</span></span>
+  <span><span class="deva verse-first">जया मानला देव तो पूजिताहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-179.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 179</span><span class="bl-mr lang-mr">श्लोक 179</span></span>
+  <span><span class="deva verse-first">तिन्ही लोक जेथूनि निर्माण झाले ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-180.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 180</span><span class="bl-mr lang-mr">श्लोक 180</span></span>
+  <span><span class="deva verse-first">गुरु पाहता पाहता लक्ष कोटी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-181.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 181</span><span class="bl-mr lang-mr">श्लोक 181</span></span>
+  <span><span class="deva verse-first">नव्हे चेटकी चाळकू द्रव्यभोंदू ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-182.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 182</span><span class="bl-mr lang-mr">श्लोक 182</span></span>
+  <span><span class="deva verse-first">नव्हे वाउगी चाहुटी काम पोटी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-183.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 183</span><span class="bl-mr lang-mr">श्लोक 183</span></span>
+  <span><span class="deva verse-first">जनीं भक्त ज्ञानी विवेकी विरागी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-184.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 184</span><span class="bl-mr lang-mr">श्लोक 184</span></span>
+  <span><span class="deva verse-first">नव्हे तेचि जाले नसे तेचि आले ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-185.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 185</span><span class="bl-mr lang-mr">श्लोक 185</span></span>
+  <span><span class="deva verse-first">लपावे अती आदरे रामरूपी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-186.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 186</span><span class="bl-mr lang-mr">श्लोक 186</span></span>
+  <span><span class="deva verse-first">सदा सर्वदा राम सन्नीध आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-187.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 187</span><span class="bl-mr lang-mr">श्लोक 187</span></span>
+  <span><span class="deva verse-first">भुते पिंड ब्रह्मांड हे ऐक्य आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-188.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 188</span><span class="bl-mr lang-mr">श्लोक 188</span></span>
+  <span><span class="deva verse-first">देहेभान हे ज्ञानशस्त्रे खुडावे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-189.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 189</span><span class="bl-mr lang-mr">श्लोक 189</span></span>
+  <span><span class="deva verse-first">मही निर्मिली देव तो ओळखावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-190.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 190</span><span class="bl-mr lang-mr">श्लोक 190</span></span>
+  <span><span class="deva verse-first">नव्हे कार्यकर्ता नव्हे सृष्टिभर्ता ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-191.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 191</span><span class="bl-mr lang-mr">श्लोक 191</span></span>
+  <span><span class="deva verse-first">देहेबुद्धिचा निश्चयो ज्या ढळेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-192.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 192</span><span class="bl-mr lang-mr">श्लोक 192</span></span>
+  <span><span class="deva verse-first">मना ना कळे ना ढळे रूप ज्याचे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-193.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 193</span><span class="bl-mr lang-mr">श्लोक 193</span></span>
+  <span><span class="deva verse-first">नव्हे जाणता नेणता देवराणा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-194.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 194</span><span class="bl-mr lang-mr">श्लोक 194</span></span>
+  <span><span class="deva verse-first">वसे हृदयी देव तो कोण कैसा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-195.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 195</span><span class="bl-mr lang-mr">श्लोक 195</span></span>
+  <span><span class="deva verse-first">वसे हृदयी देव तो जाण ऐसा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-196.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 196</span><span class="bl-mr lang-mr">श्लोक 196</span></span>
+  <span><span class="deva verse-first">नभी वावरे जो अणूरेणु काही ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-197.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 197</span><span class="bl-mr lang-mr">श्लोक 197</span></span>
+  <span><span class="deva verse-first">नभासारिखे रूप या राघवाचे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-198.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 198</span><span class="bl-mr lang-mr">श्लोक 198</span></span>
+  <span><span class="deva verse-first">नभे व्यापिले सर्व सृष्टीस आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-199.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 199</span><span class="bl-mr lang-mr">श्लोक 199</span></span>
+  <span><span class="deva verse-first">अती जीर्ण विस्तीर्ण ते रूप आहे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-200.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 200</span><span class="bl-mr lang-mr">श्लोक 200</span></span>
+  <span><span class="deva verse-first">कळे आकळे रूप ते ज्ञान होता ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-201.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 201</span><span class="bl-mr lang-mr">श्लोक 201</span></span>
+  <span><span class="deva verse-first">कदा ओळखीमाजि दूजे दिसेना ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-202.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 202</span><span class="bl-mr lang-mr">श्लोक 202</span></span>
+  <span><span class="deva verse-first">मना गूज रे तूज हे प्राप्त झाले ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-203.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 203</span><span class="bl-mr lang-mr">श्लोक 203</span></span>
+  <span><span class="deva verse-first">मना सर्वही संग सोडूनि द्यावा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-204.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 204</span><span class="bl-mr lang-mr">श्लोक 204</span></span>
+  <span><span class="deva verse-first">मना संग हा सर्वसंगास तोडी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-205.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 205</span><span class="bl-mr lang-mr">श्लोक 205</span></span>
+  <span><span class="deva verse-first">मनाची शते ऐकता दोष जाती ।</span></span>
+</a>
+<div class="pagenav"><a href="../../grantha/karunashtake/index.html"><div class="lbl"><span class="bl-en lang-en">← Previous work</span><span class="bl-mr lang-mr">← मागील ग्रंथ</span></div><div>Karunashtake</div></a><a class="next" href="../../index.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div><span class="bl-en lang-en">Library</span><span class="bl-mr lang-mr">ग्रंथालय</span></div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

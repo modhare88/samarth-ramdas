@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbodh — Dashak 4: Navavidha Bhakti — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Dasbodh — Dashak 4: Navavidha Bhakti</a><span>&rsaquo;</span><span class="here">Dasbodh — Dashak 4: Navavidha Bhakti</span>
+</div>
+<h1><span class="bl-en lang-en">Dasbodh — Dashak 4: Navavidha Bhakti</span><span class="bl-mr lang-mr">दासबोध — दशक ४ : नवविधा भक्तिनाम</span></h1>
+<p class="meta">Dashak 4 of Samarth Ramdas Swami&#x27;s Dasbodh &middot; <span class="bl-en lang-en">295 ovis</span><span class="bl-mr lang-mr">295 ओवी</span></p>
+
+
+<div class="recnote"><b>On the text.</b> 295 ovis in 10 samasas</div>
+
+<h2><span class="bl-en lang-en">Ovis</span><span class="bl-mr lang-mr">ओवी</span></h2>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 1: श्रवणभक्ती</span><span class="bl-mr lang-mr">समास १: श्रवणभक्ती</span> <span class="meta">· <span class="bl-en lang-en">34 ovis</span><span class="bl-mr lang-mr">34 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-1-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">जयजय जी गणनाथा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">नमूं शारदा वेदजननी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">आतां आठऊं सद्गुरु</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">श्रोतेन पुसिलें बरवें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">सावध होऊन श्रोतेजन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">श्लोक</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">प्रथम भजन ऐसें जाण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">कर्ममार्ग उपासनामार्ग</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">नाना व्रतांचे महिमे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">नाना माहात्म्यें नाना स्थानें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">दुग्धाहारी निराहारी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">उष्णवास जळवास</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">जपी तपी तामस योगी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">नाना मुद्रा नाना आसनें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">नाना पिंडांची रचना</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">चंद्र सूर्य तारामंडळें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">ब्रह्माविष्णुमहेशस्थानें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">नव खंडे चौदा भुवनें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">गण गंधर्व विद्याधर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">रागज्ञान ताळज्ञान</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">चौदा विद्या चौसष्टी कळा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">मंत्र मोहरे तोटके सिद्धी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">कोण्या दोषें कोण रोग</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">रवरवादि कुंभपाक</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">कैशा नवविधा भक्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-26.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 26</span><span class="bl-mr lang-mr">ओवी 26</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">पिंडब्रह्मांडाची रचना</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-27.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 27</span><span class="bl-mr lang-mr">ओवी 27</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">सायोज्यता मुक्ती कैसी होते</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-28.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 28</span><span class="bl-mr lang-mr">ओवी 28</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">वेद शास्त्रें आणी पुराणें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-29.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 29</span><span class="bl-mr lang-mr">ओवी 29</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">ऐसें हें अवघेंचि ऐकावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-30.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 30</span><span class="bl-mr lang-mr">ओवी 30</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">सगुणाचीं चरित्रें ऐकावीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-31.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 31</span><span class="bl-mr lang-mr">ओवी 31</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">सगुण देवांचीं चरित्रें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-32.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 32</span><span class="bl-mr lang-mr">ओवी 32</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">जयंत्या उपोषणें नाना साधनें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-33.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 33</span><span class="bl-mr lang-mr">ओवी 33</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">ऐसें श्रवण सगुणाचें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-1-34.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 34</span><span class="bl-mr lang-mr">ओवी 34</span> · <span class="bl-en lang-en">Samas 1</span><span class="bl-mr lang-mr">समास 1</span></span>
+  <span><span class="deva verse-first">श्रवणभक्तीचें निरूपण</span></span>
+</a>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 2: किर्तन भक्ति</span><span class="bl-mr lang-mr">समास २: किर्तन भक्ति</span> <span class="meta">· <span class="bl-en lang-en">31 ovis</span><span class="bl-mr lang-mr">31 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-2-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">श्रोतीं भगवद्भजन पुसिलें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">सगुण हरिकथा करावी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">बहुत करावें पाठांतर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">अपुलिया सुखस्वार्था</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">नित्य नवा हव्यास धरावा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">मनापासून आवडी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">भगवंतास कीर्तन प्रिये</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">विविध विचित्रें ध्यानें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">येश कीर्ति प्रताप महिमा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">कथा अन्वय लापणिका</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">ताळ मृदांग हरिकीर्तन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">करुणा कीर्तनाच्या लोटें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">कंप रोमांच स्फुराणें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">पदें दोहडें श्लोक प्रबंद</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">नाना नवरसिक शृंघारिक</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">भक्तिज्ञान वैराग्य लक्षण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">प्रसंगें हरिकथा करावी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">पूर्वपक्ष त्यागून, सिद्धांत-</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">करावें वेदपारायेण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">ब्राह्मण्य रक्षावें आदरें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">करावें वैराग्यरक्षण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">कीर्तन ऐकतां संदेह पडे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">सगुणकथा या नांव कीर्तन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">असो वग्त्रृत्वाचा अधिकार</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">सकळ रक्षून ज्ञान सांगे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-26.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 26</span><span class="bl-mr lang-mr">ओवी 26</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">असो हें सकळ सांडून</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-27.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 27</span><span class="bl-mr lang-mr">ओवी 27</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">कीर्तनें माहादोष जाती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-28.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 28</span><span class="bl-mr lang-mr">ओवी 28</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">कीर्तनें वाचा पवित्र</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-29.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 29</span><span class="bl-mr lang-mr">ओवी 29</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">कीर्तनें अवेग्रता घडे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-30.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 30</span><span class="bl-mr lang-mr">ओवी 30</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">सदा सर्वदा हरिकीर्तन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-2-31.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 31</span><span class="bl-mr lang-mr">ओवी 31</span> · <span class="bl-en lang-en">Samas 2</span><span class="bl-mr lang-mr">समास 2</span></span>
+  <span><span class="deva verse-first">म्हणोनि कीर्तनाचा अगाध महिमा</span></span>
+</a>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 3: नामस्मरणभक्ति</span><span class="bl-mr lang-mr">समास ३: नामस्मरणभक्ति</span> <span class="meta">· <span class="bl-en lang-en">25 ovis</span><span class="bl-mr lang-mr">25 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-3-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">मागां निरोपिलें कीर्तन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">स्मरण देवाचें करावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">नित्य नेम प्रातःकाळीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">सुख दुःख उद्वेग चिंता</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">हरुषकाळीं विषमकाळीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">कोडें सांकडें संकट</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">चालतां बोलतां धंदा करितां</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">संपत्ती अथवा विपत्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">वैभव सामर्थ्य आणी सत्ता</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">आधीं आवदसा मग दसा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">नामें संकटें नासतीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">भूत पिशाच्च नाना छंद</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">नामें विषबाधा हरती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">बाळपणीं तारुण्यकाळीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">नामाचा महिमा जाणे शंकर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">उफराट्या नामासाठीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">हरिनामें प्रल्हाद तरला</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">नामें पाषाण तरले</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">परमेश्वराचीं अनंत नामें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">सहस्रा नामामधें कोणी येक</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">कांहींच न करूनि प्राणी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">नाम स्मरे निरंतर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">अगाध महिमा न वचे वदला</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">चहुं वर्णां नामाधिकार</span></span>
+</a>
+
+<a class="verse-link" href="ovi-3-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 3</span><span class="bl-mr lang-mr">समास 3</span></span>
+  <span><span class="deva verse-first">म्हणौन नाम अखंड स्मरावें</span></span>
+</a>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 4: पादसेवन भक्ति</span><span class="bl-mr lang-mr">समास ४: पादसेवन भक्ति</span> <span class="meta">· <span class="bl-en lang-en">26 ovis</span><span class="bl-mr lang-mr">26 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-4-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">मागां जालें निरूपण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">पादसेवन तेंचि जाणावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">या नांव पादसेवन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">सद्गुरुकृपेविण कांहीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">सद्वस्तु दाखवी सद्गुरु</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">जे वस्तु दृष्टीस दिसेना</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">अनुभव घेतां संगत्याग नसे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">संगत्याग आणी निवेदन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">याहिवेगळीं नामाभिधानें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">वेद वेदगर्भ वेदांत</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">बहुधा अनुभवाचीं आंगें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">प्रगट वसोनि नसे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">मार्ग होये परी अंतरिक्ष</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">लक्षें जयासी लक्षावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">असो हीं अनुभवाचीं द्वारें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">सत्य पाहातां नाहीं असत्य</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">पाहाणार पाहाणें जया लागलें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">नाना समाधानें पाहातां</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">प्रयोग साधनें सायास</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">जें अभ्यासें अभ्यासितां न ये</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">याकारणें ज्ञानमार्ग-</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">सेवावे सद्गुरूचे चरण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">देव ब्राह्मण माहानुभाव</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">हें प्रवृत्तीचें बोलणें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">पादसेवन चौथी भक्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-4-26.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 26</span><span class="bl-mr lang-mr">ओवी 26</span> · <span class="bl-en lang-en">Samas 4</span><span class="bl-mr lang-mr">समास 4</span></span>
+  <span><span class="deva verse-first">म्हणौनि थोराहून थोर</span></span>
+</a>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 5: अर्चनभक्ति</span><span class="bl-mr lang-mr">समास ५: अर्चनभक्ति</span> <span class="meta">· <span class="bl-en lang-en">33 ovis</span><span class="bl-mr lang-mr">33 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-5-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">मागां जालें निरूपण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">पांचवी भक्ती तें आर्चन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">नाना आसनें उपकर्णें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">देवब्राह्मणाग्नीपूजन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">धातुपाषाणमृत्तिकापूजन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">सीळा सप्तांकित नवांकित</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">भैरव भगवती मल्लारी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">गणेशशारदाविठलमूर्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">मत्छकूर्मवऱ्हावमूर्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">केशवनारायणमाधवमूर्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">दामोदरसंकर्षणवासुदेवमूर्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">हरिहरांच्या अनंत मूर्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">अश्वत्थनारायेण सूर्यनारायेण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">ऐश्या परमेश्वराच्या मूर्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">याहि वेगळे कुळधर्म</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">जाखमाता मायराणी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">नाना तीर्थांक्षत्रांस जावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">पंचामृतें गंधाक्षतें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">नाना खाद्य नैवेद्य सुंदर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">सिबिका छत्रें सुखासनें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">नाना वाद्यें नाना उत्साव</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">वापी कूप सरोवरें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">मठ मंड्या धर्मशाळा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">नाना पडदे मंडप चांदोवे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">आळंकार आणि आळंकारपात्रें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-26.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 26</span><span class="bl-mr lang-mr">ओवी 26</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">वनें उपवनें पुष्पवाटिका</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-27.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 27</span><span class="bl-mr lang-mr">ओवी 27</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">शुक शारिका मयोरें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-28.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 28</span><span class="bl-mr lang-mr">ओवी 28</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">सुगंधमृगें आणी मार्जरें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-29.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 29</span><span class="bl-mr lang-mr">ओवी 29</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">काया वाचा आणी मनें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-30.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 30</span><span class="bl-mr lang-mr">ओवी 30</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">ऐसेंचि सद्गुरूचें भजन-</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-31.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 31</span><span class="bl-mr lang-mr">ओवी 31</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">ऐसी पूजा न घडे बरवी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-32.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 32</span><span class="bl-mr lang-mr">ओवी 32</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">मनें भगवंतास पूजावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-5-33.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 33</span><span class="bl-mr lang-mr">ओवी 33</span> · <span class="bl-en lang-en">Samas 5</span><span class="bl-mr lang-mr">समास 5</span></span>
+  <span><span class="deva verse-first">जें जें आपणांस पाहिजे</span></span>
+</a>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 6: वंदनभक्ति</span><span class="bl-mr lang-mr">समास ६: वंदनभक्ति</span> <span class="meta">· <span class="bl-en lang-en">25 ovis</span><span class="bl-mr lang-mr">25 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-6-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">मागां जालें निरूपण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">साहावी भक्ती तें वंदन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">सूर्यासि करावे नमस्कार</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">साष्टांग नमस्कारास अधिकारु</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">छपन्न कोटी वसुमती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">पशुपति श्रीपति आणी गभस्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">श्लोक</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">वेदज्ञ शास्त्रज्ञ आणी सर्वज्ञ</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">जेथें दिसती विशेष गुण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">गणेश शारदा नाना शक्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">सर्व देवांस नमस्कारिलें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">श्लोक</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">देव देवाचीं अधिष्ठानें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">नमस्कारें लीनता घडे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">नमस्कारें दोष जाती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">सिसापरता नाहीं दंड</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">नमस्कारें कृपा उचंबळे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">निशेष करितां नमस्कार</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">नमस्कारें पतित पावन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">परम अन्याय करुनि आला</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">याकारणें नमस्कारापरतें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">नमस्कारास वेचावें नलगे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">नमस्कारा ऐसें नाहीं सोपें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">साधक भावें नमस्कार घाली</span></span>
+</a>
+
+<a class="verse-link" href="ovi-6-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 6</span><span class="bl-mr lang-mr">समास 6</span></span>
+  <span><span class="deva verse-first">याकारणें नमस्कार श्रेष्ठ</span></span>
+</a>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 7: दास्यभक्ति</span><span class="bl-mr lang-mr">समास ७: दास्यभक्ति</span> <span class="meta">· <span class="bl-en lang-en">28 ovis</span><span class="bl-mr lang-mr">28 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-7-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">मागां जालें निरूपण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">सातवें भजन तें दास्य जाणावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">देवाचें वैभव संभाळावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">भंगलीं देवाळयें करावीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">नाना रचना जीर्ण जर्जर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">गज रथ तुरंग सिंहासनें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">मेघडंब्रें छत्रें चामरें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">नाना प्रकारीचीं यानें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">भुवनें कोठड्या पेट्या मांदुसा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">भुयेरीं तळघरें आणी विवरें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">आळंकार भूषणें दिव्यांबरें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">पुष्पवाटिका नाना वनें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">नाना पशूंचिया शाळा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">स्वयंपाकगृहें भोजनशाळा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">नाना परिमळद्रव्यांचीं स्थळें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">नाना वस्तांची नाना स्थानें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">सर्वां ठाई अतिसादर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">जयंत्या पर्वें मोहोत्साव</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">ऐसें वैभव चालवावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">जें जें कांहीं पाहिजे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">चरणक्षाळणें स्नानें आच्मनें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">शयेनाकारणें उत्तम स्थळें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">परिमळद्रव्यें आणी फुलेलें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">सडे संमार्जनें करावीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">सकळांचें करावें पारपत्य</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-26.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 26</span><span class="bl-mr lang-mr">ओवी 26</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">वचनें बोलावीं करुणेचीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-27.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 27</span><span class="bl-mr lang-mr">ओवी 27</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">ऐसी हे सातवी भक्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-7-28.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 28</span><span class="bl-mr lang-mr">ओवी 28</span> · <span class="bl-en lang-en">Samas 7</span><span class="bl-mr lang-mr">समास 7</span></span>
+  <span><span class="deva verse-first">ऐसें दास्य करावें देवाचें</span></span>
+</a>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 8: सख्यभक्ति</span><span class="bl-mr lang-mr">समास ८: सख्यभक्ति</span> <span class="meta">· <span class="bl-en lang-en">32 ovis</span><span class="bl-mr lang-mr">32 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-8-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">मागां जालें निरूपण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देवासी परम सख्य करावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देवास जयाची अत्यंत प्रीती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">भक्ति भाव आणी भजन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">आपण तैसेंचि वर्तावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देवाच्या सख्यत्वाकारणें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">सांडून आपली संसारवेथा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देवाच्या सख्यत्वासाठीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">आपुलें आवघेंचि जावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देव म्हणिजे आपुला प्राण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">ऐसें परम सख्य धरितां</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देव सख्यत्वें राहे आपणासी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">आपण असतां अनन्यभावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">श्लोक</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">आपुल्या मनासारिखें न घडे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">मेघ चातकावरी वोळेना</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">ऐसें असावें सख्यत्व</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">सखा मानावा भगवंत</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देवावेगळें कोणीं नाहीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">म्हणौनी ऐसें न करावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">आपुलिया मनोगताकारणें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देवाचें जें मनोगत</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देवाचे इच्छेनें वर्तावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">पाहातां देवाचे कृपेसी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देवें भक्त कोण वधिला</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-26.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 26</span><span class="bl-mr lang-mr">ओवी 26</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देव भक्तांचा कैवारी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-27.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 27</span><span class="bl-mr lang-mr">ओवी 27</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देव अनाथांचा कैपक्षी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-28.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 28</span><span class="bl-mr lang-mr">ओवी 28</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देव कृपेचा सागरु</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-29.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 29</span><span class="bl-mr lang-mr">ओवी 29</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">देव प्रीती राखों जाणे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-30.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 30</span><span class="bl-mr lang-mr">ओवी 30</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">सख्य देवाचें तुटेना</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-31.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 31</span><span class="bl-mr lang-mr">ओवी 31</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">म्हणौनि सख्य देवासी करावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-8-32.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 32</span><span class="bl-mr lang-mr">ओवी 32</span> · <span class="bl-en lang-en">Samas 8</span><span class="bl-mr lang-mr">समास 8</span></span>
+  <span><span class="deva verse-first">जैसा देव तैसा गुरु</span></span>
+</a>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 9: आत्मनिवेदन</span><span class="bl-mr lang-mr">समास ९: आत्मनिवेदन</span> <span class="meta">· <span class="bl-en lang-en">30 ovis</span><span class="bl-mr lang-mr">30 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-9-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">मागां जालें निरूपण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">नवमी निवेदन जाणावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">ऐका निवेदनाचें लक्षण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">मी भक्त ऐसें म्हणावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">लक्षण असोन विलक्षण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">भक्त म्हणिजे विभक्त नव्हे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">तस्मात् विचार करावा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">मी कोण ऐसा निवाडा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">तत्वें तत्व जेव्हां सरे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">तत्वरूप सकळ भासे</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">येक मुख्य परमेश्वरु</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">ऐसें हें सिद्धचि असतां</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">पाहातां तत्वविवेचना</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">तत्वें साक्षत्वें वोसरतीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">आत्मा येक स्वानंदघन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">सोहं हंसा हें उत्तर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">आत्मा निर्गुण निरंजन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">आत्मा म्हणिजे तो अद्वैत</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">आत्मा पूर्णत्वें परिपूर्ण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">त्वंपद तत्पद असिपद</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">निरसितां जीवशिवौपाधी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">आपण मिथ्या, साच देव</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">या नांव आत्मनिवेदन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">पंचभूतांमध्यें आकाश</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">नवमी भक्ती आत्मनिवेदन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-26.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 26</span><span class="bl-mr lang-mr">ओवी 26</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">ऐसी हे नवविधा भक्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-27.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 27</span><span class="bl-mr lang-mr">ओवी 27</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">तिहीं मुक्तींस आहे चळण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-28.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 28</span><span class="bl-mr lang-mr">ओवी 28</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">आवघीया चत्वार मुक्ती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-29.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 29</span><span class="bl-mr lang-mr">ओवी 29</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">पहिली मुक्ती ते स्वलोकता</span></span>
+</a>
+
+<a class="verse-link" href="ovi-9-30.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 30</span><span class="bl-mr lang-mr">ओवी 30</span> · <span class="bl-en lang-en">Samas 9</span><span class="bl-mr lang-mr">समास 9</span></span>
+  <span><span class="deva verse-first">ऐसिया चत्वार मुक्ती</span></span>
+</a>
+<h3 class="samasa-head"><span class="bl-en lang-en">Samas 10: मुक्तिचतुष्टय</span><span class="bl-mr lang-mr">समास १०: मुक्तिचतुष्टय</span> <span class="meta">· <span class="bl-en lang-en">31 ovis</span><span class="bl-mr lang-mr">31 ओवी</span></span></h3>
+
+<a class="verse-link" href="ovi-10-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 1</span><span class="bl-mr lang-mr">ओवी 1</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">मुळीं ब्रह्म निराकार</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 2</span><span class="bl-mr lang-mr">ओवी 2</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तो अहंकार वायोरूप</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 3</span><span class="bl-mr lang-mr">ओवी 3</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तया आवर्णोदकाच्या आधारें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 4</span><span class="bl-mr lang-mr">ओवी 4</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">इयेवरी परिघ सप्त सागर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 5</span><span class="bl-mr lang-mr">ओवी 5</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तो सुवर्णाचा माहा मेरू</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 6</span><span class="bl-mr lang-mr">ओवी 6</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">उंच तरी मर्यादेवेगळा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 7</span><span class="bl-mr lang-mr">ओवी 7</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तया ऐलिकडे हिमाचळ</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 8</span><span class="bl-mr lang-mr">ओवी 8</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">जेथें जावया मार्ग नाहीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 9</span><span class="bl-mr lang-mr">ओवी 9</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तया ऐलिकडे सेवटीं जाण</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 10</span><span class="bl-mr lang-mr">ओवी 10</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तया ऐलिकडे बद्रिकेदार</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 11</span><span class="bl-mr lang-mr">ओवी 11</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तया मेरुपर्वतापाठारीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 12</span><span class="bl-mr lang-mr">ओवी 12</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">ब्रह्मशृंग तो पर्वताचा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 13</span><span class="bl-mr lang-mr">ओवी 13</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">वैकुंठ नाम विष्णुशृंगाचें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 14</span><span class="bl-mr lang-mr">ओवी 14</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तेथें गण गंधर्व लोकपाळ</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 15</span><span class="bl-mr lang-mr">ओवी 15</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तेथें कामधेनूचीं खिलांरें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 16</span><span class="bl-mr lang-mr">ओवी 16</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तेथें उदंड चिंतामणी</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 17</span><span class="bl-mr lang-mr">ओवी 17</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">परम रमणीये फांकती किळा</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-18.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 18</span><span class="bl-mr lang-mr">ओवी 18</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तेथें अमृतांचीं भोजनें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-19.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 19</span><span class="bl-mr lang-mr">ओवी 19</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तेथें तारुण्य वोसरेना</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-20.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 20</span><span class="bl-mr lang-mr">ओवी 20</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तेथें येकाहूनि येक सुंदर</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-21.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 21</span><span class="bl-mr lang-mr">ओवी 21</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तेथें दिव्यदेह ज्योतिरूपें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-22.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 22</span><span class="bl-mr lang-mr">ओवी 22</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">ऐसें तें स्वर्गभुवन</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-23.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 23</span><span class="bl-mr lang-mr">ओवी 23</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">येथें ज्या देवाचें भजन करावें</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-24.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 24</span><span class="bl-mr lang-mr">ओवी 24</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">लोकीं राहावें ते स्वलोकता</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-25.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 25</span><span class="bl-mr lang-mr">ओवी 25</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">देवस्वरूप जाला देही</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-26.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 26</span><span class="bl-mr lang-mr">ओवी 26</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">सुकृत आहे तों भोगिती</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-27.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 27</span><span class="bl-mr lang-mr">ओवी 27</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">म्हणौनि तिनी मुक्ति नासिवंत</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-28.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 28</span><span class="bl-mr lang-mr">ओवी 28</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">ब्रह्मांड नासेल कल्पांतीं</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-29.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 29</span><span class="bl-mr lang-mr">ओवी 29</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">तेव्हां निर्गुण परमात्मा निश्चळ</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-30.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 30</span><span class="bl-mr lang-mr">ओवी 30</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">निर्गुणीं अनन्य असतां</span></span>
+</a>
+
+<a class="verse-link" href="ovi-10-31.html">
+  <span class="verse-num"><span class="bl-en lang-en">Ovi 31</span><span class="bl-mr lang-mr">ओवी 31</span> · <span class="bl-en lang-en">Samas 10</span><span class="bl-mr lang-mr">समास 10</span></span>
+  <span><span class="deva verse-first">सगुण भक्ती ते चळे</span></span>
+</a>
+<div class="pagenav"><a href="../../grantha/dasbodh-dashak-03/index.html"><div class="lbl"><span class="bl-en lang-en">← Previous work</span><span class="bl-mr lang-mr">← मागील ग्रंथ</span></div><div>Dasbodh — Dashak 3: Swaguna-pariksha</div></a><a class="next" href="../../grantha/dasbodh-dashak-05/index.html"><div class="lbl"><span class="bl-en lang-en">Next work →</span><span class="bl-mr lang-mr">पुढील ग्रंथ →</span></div><div>Dasbodh — Dashak 5: Mantra</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

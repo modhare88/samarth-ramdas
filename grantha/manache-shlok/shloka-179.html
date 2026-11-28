@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 179 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 179</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 179</span><span class="bl-mr lang-mr">श्लोक 179</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">तिन्ही लोक जेथूनि निर्माण झाले ।<br>तया देवरायासि कोणी न बोले ॥<br>जगी थोरला देव तो चोरलासे ।<br>गुरूवीण तो सर्वथाही न दीसे ॥१७९॥</div>
+  <div class="verse-iast">tinhī loka jethūni nirmāṇa jhāle । tayā devarāyāsi koṇī na bole ॥ jagī thoralā deva to coralāse । gurūvīṇa to sarvathāhī na dīse ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>No one speaks of that King of gods from whom the three worlds were created. The greatest God in the world abides as if stolen away. Without the guru, He is never seen at all.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>तिन्ही लोक, तिन्ही भुवने जेथूनि, ज्याच्यापासून निर्माण झाले, तया देवरायासि, त्या देवांच्या राजाला कोणी न बोले, कोणी त्याच्याविषयी बोलत नाही. लोक लहान देवतांत गुंतले आहेत. जगी थोरला देव, जगातील सर्वांत मोठा देव तो चोरलासे, जणू चोरून लपवला आहे. गुरूवीण, गुरुवाचून तो सर्वथाही न दीसे, तो कधीही दिसत नाही. परमतत्त्व गुरुकृपेवाचून अगोचरच राहते; म्हणून सद्गुरूचा आश्रय अपरिहार्य, असा सिद्धान्त.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">जेथूनि</span>
+    <span class="word-iast">jethūni</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi ablative of जेथे (where); archaic for modern जेथून</span></div>
+  <div class="word-form">In this shloka: जेथूनि</div>
+  <p class="word-meaning lang-en">whence; from which</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>जेथून; ज्याच्यापासून</p>
+  <div class="word-usage">
+    <div class="deva">जेथूनि नदी उगम पावते तेथे पावित्र्य असते.</div>
+    <div class="usage-iast">jethūni nadī ugama pāvate tethe pāvitrya asate.</div>
+    <div class="usage-meaning lang-en">Where the river takes its source, there is sanctity.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>जेथून नदी उगम पावते तेथे पावित्र्य असते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">देवराया</span>
+    <span class="word-iast">devarāyā</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi compound (deva + rāyā, king); masculine (here dative देवरायासि)</span></div>
+  <div class="word-form">In this shloka: देवरायासि</div>
+  <p class="word-meaning lang-en">the king of gods</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>देवांचा राजा</p>
+  <div class="word-usage">
+    <div class="deva">देवराया इंद्राला सर्व देव वंदन करतात.</div>
+    <div class="usage-iast">devarāyā iṃdrālā sarva deva vaṃdana karatāta.</div>
+    <div class="usage-meaning lang-en">All the gods salute Indra, the king of gods.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>देवांचा राजा इंद्राला सर्व देव वंदन करतात.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">थोरला</span>
+    <span class="word-iast">thoralā</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi superlative adjective; archaic for modern सर्वांत मोठा</span></div>
+  <div class="word-form">In this shloka: थोरला</div>
+  <p class="word-meaning lang-en">the greatest; the eldest</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सर्वांत मोठा</p>
+  <div class="word-usage">
+    <div class="deva">थोरला भाऊ घराची जबाबदारी घेतो.</div>
+    <div class="usage-iast">thoralā bhāū gharācī jabābdārī gheto.</div>
+    <div class="usage-meaning lang-en">The eldest brother takes the family&#x27;s responsibility.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सर्वांत मोठा भाऊ घराची जबाबदारी घेतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">चोरलासे</span>
+    <span class="word-iast">coralāse</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi past participle चोरला + से (as if)</span></div>
+  <div class="word-form">In this shloka: चोरलासे</div>
+  <p class="word-meaning lang-en">as if stolen; as if hidden away</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>जणू चोरून लपवलेला</p>
+  <div class="word-usage">
+    <div class="deva">खजिना चोरलासे वाटावा इतका गुप्त ठेवला.</div>
+    <div class="usage-iast">khajinā coralāse vāṭāvā itakā gupta ṭhevalā.</div>
+    <div class="usage-meaning lang-en">The treasure was kept so secret as to seem stolen away.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>खजिना जणू चोरला जावा इतका गुप्त ठेवला.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">गुरूवीण</span>
+    <span class="word-iast">gurūvīṇa</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi postposition वीण (without) with गुरू; archaic for modern गुरुवाचून</span></div>
+  <div class="word-form">In this shloka: गुरूवीण</div>
+  <p class="word-meaning lang-en">without the guru</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गुरुवाचून</p>
+  <div class="word-usage">
+    <div class="deva">गुरूवीण ज्ञानप्राप्ती कठीण आहे.</div>
+    <div class="usage-iast">gurūvīṇa jñānaprāptī kaṭhīṇa āhe.</div>
+    <div class="usage-meaning lang-en">Without the guru, attaining knowledge is hard.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गुरुवाचून ज्ञानप्राप्ती कठीण आहे.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>This is the hinge of the whole closing movement: the hidden God (coralāse) and the guru as the sole revealer (gurūvīṇa ... na dīse). Traditional commentators call this Ramdas&#x27;s guru-tattva in one shloka — the Upanishadic doctrine that Brahman, though self-evident, is &#x27;stolen&#x27; from sight by maya, and only the shrotriya-brahmanishtha guru restores the vision. Everything from here to the end of the work unfolds this: how to recognize the true guru and reject the false.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>हा संपूर्ण समारोपखंडाचा कळस आहे: लपलेला देव, चोरलासे; आणि एकमेव प्रकटकर्ता गुरु, गुरूवीण न दीसे. पारंपरिक टीकाकार याला एका श्लोकातील रामदासांचे गुरुतत्त्व म्हणतात: उपनिषदांतील सिद्धान्त की ब्रह्म स्वतःसिद्ध असूनही मायेने दृष्टीआड &#x27;चोरले&#x27; गेले आहे, आणि श्रोत्रिय ब्रह्मनिष्ठ गुरुच दृष्टी परत देतो. ग्रंथाच्या शेवटापर्यंतचे सर्व याचेच विवरण आहे: खरा गुरु कसा ओळखावा आणि खोटा कसा टाळावा.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|179" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-178.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 178</div></a><a class="next" href="shloka-180.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 180</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

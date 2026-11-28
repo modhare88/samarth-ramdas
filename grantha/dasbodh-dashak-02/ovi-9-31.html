@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbodh — Dashak 2: Murkha-lakshan 31 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Dasbodh — Dashak 2: Murkha-lakshan</a><span>&rsaquo;</span><span class="here">Ovi 31 (Samas 9)</span>
+</div>
+<h1><span class="bl-en lang-en">Ovi 31 (Samas 9)</span><span class="bl-mr lang-mr">ओवी 31 (समास 9)</span></h1>
+<p class="meta">Dasbodh — Dashak 2: Murkha-lakshan &middot; <span class="deva">दासबोध — दशक २ : मूर्खलक्षणनाम</span></p>
+<div class="metre">Chandas &middot; <span class="deva">ओवी</span> (ovī)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">कर्ममार्ग उपासनामार्ग<br>ज्ञानमार्ग सिद्धांतमार्ग<br>प्रवृत्तिमार्ग निवृत्तिमार्ग<br>सकळ जाणावें</div>
+  <div class="verse-iast">karmamārga upāsanāmārga jñānamārga siddhāṃtamārga pravṛttimārga nivṛttimārga sakaḷa jāṇāveṃ</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>The path of action, the path of worship, the path of knowledge, the path of settled doctrine, the path of engagement, the path of renunciation — all should be known.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>सहा मार्गांची यादी येथे आहे, जी विरक्ताने जाणावी: कर्ममार्ग (निष्काम कर्माचा मार्ग), उपासनामार्ग (उपासनेचा, भक्तीचा मार्ग), ज्ञानमार्ग (विचार आणि आत्मज्ञानाचा मार्ग), सिद्धांतमार्ग (शास्त्रसिद्धान्तांचा मार्ग), प्रवृत्तिमार्ग (संसारात राहून धर्माचरणाचा मार्ग) आणि निवृत्तिमार्ग (संन्यास आणि वैराग्याचा मार्ग). सकळ जाणावें — हे सर्व जाणावेत. प्रत्येक साधकाचा अधिकार वेगळा असतो; कोणाला कोणता मार्ग योग्य हे ठरवण्यासाठी संताला सर्व मार्गांचे ज्ञान हवे, असा येथील व्यावहारिक हेतू आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सिद्धांतमार्ग</span>
+    <span class="word-iast">siddhāṃtamārga</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound (सिद्धान्त + मार्ग); the path of established doctrine</span></div>
+  <div class="word-form">In this shloka: सिद्धांतमार्ग</div>
+  <p class="word-meaning lang-en">the path of settled doctrine</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>शास्त्रसिद्धान्तांचा मार्ग</p>
+  <div class="word-usage">
+    <div class="deva">सिद्धांतमार्ग जाणावा.</div>
+    <div class="usage-iast">siddhāṃtamārga jāṇāvā.</div>
+    <div class="usage-meaning lang-en">The path of settled doctrine should be known.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सिद्धान्तमार्ग जाणावा.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">प्रवृत्तिमार्ग</span>
+    <span class="word-iast">pravṛttimārga</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound (प्रवृत्ति + मार्ग); the path of engagement in worldly life</span></div>
+  <div class="word-form">In this shloka: प्रवृत्तिमार्ग</div>
+  <p class="word-meaning lang-en">the path of worldly engagement</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>संसारात राहून धर्माचरणाचा मार्ग</p>
+  <div class="word-usage">
+    <div class="deva">प्रवृत्तिमार्गानेही मोक्ष मिळतो.</div>
+    <div class="usage-iast">pravṛttimārgeṃhī mokṣa miḷato.</div>
+    <div class="usage-meaning lang-en">Liberation is attained even by the path of engagement.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>प्रवृत्तिमार्गानेही मोक्ष मिळतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">निवृत्तिमार्ग</span>
+    <span class="word-iast">nivṛttimārga</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound (निवृत्ति + मार्ग); the path of renunciation</span></div>
+  <div class="word-form">In this shloka: निवृत्तिमार्ग</div>
+  <p class="word-meaning lang-en">the path of renunciation</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वैराग्य आणि संन्यासाचा मार्ग</p>
+  <div class="word-usage">
+    <div class="deva">निवृत्तिमार्ग विरक्ताला योग्य.</div>
+    <div class="usage-iast">nivṛttimārga viraktālā yogya.</div>
+    <div class="usage-meaning lang-en">The path of renunciation suits the virakta.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>निवृत्तिमार्ग विरक्ताला योग्य आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सकळ</span>
+    <span class="word-iast">sakaḷa</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi form of सकल (all, entire); indeclinable</span></div>
+  <div class="word-form">In this shloka: सकळ</div>
+  <p class="word-meaning lang-en">all; entire</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सर्व; सगळे</p>
+  <div class="word-usage">
+    <div class="deva">सकळ मार्ग जाणावें.</div>
+    <div class="usage-iast">sakaḷa mārga jāṇāveṃ.</div>
+    <div class="usage-meaning lang-en">All the paths should be known.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सर्व मार्ग जाणावेत.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Nirupan gives this catalogue a pastoral purpose: every seeker who approaches the saint has a different adhikara, and the guru must know which marga suits whom — the karma-marga for the active, jnana-marga for the reflective, nivritti-marga for the ripe. Knowing all margas, the virakta never forces his own path on another. The inclusion of pravrittimarga is significant: even the householder&#x27;s engaged path is honoured, not despised.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>निरूपणात या यादीला पालनात्मक हेतू दिला जातो: संताकडे येणाऱ्या प्रत्येक साधकाचा अधिकार वेगळा असतो आणि कोणाला कोणता मार्ग योग्य हे गुरूला ठरवता आले पाहिजे — कर्मप्रधानाला कर्ममार्ग, चिंतनशीलाला ज्ञानमार्ग, पक्वाला निवृत्तिमार्ग. सर्व मार्ग जाणणारा विरक्त स्वतःचा मार्ग दुसऱ्यावर कधीच लादत नाही. प्रवृत्तिमार्गाचा समावेश महत्त्वाचा आहे: गृहस्थाच्या प्रवृत्तीमार्गाचाही येथे सन्मान आहे, तिरस्कार नाही, असे टीकाकार सांगतात.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="dasbodh-dashak-02|9-31" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="ovi-9-30.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 30 (Samas 9)</div></a><a class="next" href="ovi-9-32.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 32 (Samas 9)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

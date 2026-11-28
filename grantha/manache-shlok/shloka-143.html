@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 143 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 143</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 143</span><span class="bl-mr lang-mr">श्लोक 143</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">अविद्यागुणे मानवा ऊमजेना ।<br>भ्रमे चूकले हीत ते आकळेना ॥<br>परीक्षेविणे बांधले दृढ नाणे ।<br>परी सत्य मिथ्या असे कोण जाणे ॥१४३॥</div>
+  <div class="verse-iast">avidyāguṇe mānavā ūmajenā । bhrame cūkale hīta te ākaḷenā ॥ parīkṣeviṇe bāṃdhale dṛḍha nāṇe । parī satya mithyā ase koṇa jāṇe ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>By the attribute of nescience, man does not understand; deluded, he misses his own good and does not grasp it at all. Without assaying, he has fixed a firm coin of belief — but whether it is true or false, who can really say?</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>हे मना, अविद्यागुणे, अज्ञानाच्या प्रभावामुळे माणसाला खरे उमजत नाही; उमजेना म्हणजे समजत नाही. भ्रमे, भ्रमात पडून तो आपले हीत, स्वतःचे कल्याण चुकतो; ते त्याला आकळत नाही. आणि परीक्षेविणे, कसोटी न लावताच त्याने दृढ नाणे बांधले आहे; म्हणजे न तपासलेले मत पक्के केले आहे. पण ते सत्य आहे की मिथ्या, हे कोण जाणतो? नाणे खरे की खोटे हे कसोटीवरच कळते; तसेच मतांची परीक्षा विवेकानेच करावी, असा येथे उपदेश आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">अविद्यागुणे</span>
+    <span class="word-iast">avidyāguṇe</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound, instrumental singular (अविद्या + गुण)</span></div>
+  
+  <p class="word-meaning lang-en">by the quality of nescience; through the influence of ignorance</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अज्ञानाच्या गुणामुळे; अविद्येच्या प्रभावाने</p>
+  <div class="word-usage">
+    <div class="deva">अविद्यागुणे जीव बंधनात पडतो.</div>
+    <div class="usage-iast">avidyāguṇe jīva bandhanāta paḍato.</div>
+    <div class="usage-meaning lang-en">Through the quality of nescience the jiva falls into bondage.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अज्ञानाच्या प्रभावामुळे जीव बंधनात पडतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">ऊमजेना</span>
+    <span class="word-iast">ūmajenā</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi negative 3rd singular of उमजणे (to comprehend)</span></div>
+  <div class="word-form">In this shloka: ऊमजेना</div>
+  <p class="word-meaning lang-en">does not understand; does not comprehend</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>समजत नाही; उमगत नाही</p>
+  <div class="word-usage">
+    <div class="deva">अज्ञान्याला तत्त्व ऊमजेना.</div>
+    <div class="usage-iast">ajñānyālā tattva ūmajenā.</div>
+    <div class="usage-meaning lang-en">The ignorant man does not comprehend the truth.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अज्ञानी माणसाला तत्त्व समजत नाही.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">भ्रमे</span>
+    <span class="word-iast">bhrame</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi locative/instrumental singular of भ्रम (delusion)</span></div>
+  
+  <p class="word-meaning lang-en">in delusion; through confusion</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>भ्रमात; भ्रांतीमुळे</p>
+  <div class="word-usage">
+    <div class="deva">भ्रमे पडलेला माणूस सत्य चुकतो.</div>
+    <div class="usage-iast">bhrame paḍalelā māṇūsa satya cukato.</div>
+    <div class="usage-meaning lang-en">A man fallen in delusion misses the truth.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>भ्रमात पडलेला माणूस सत्य चुकतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">परीक्षेविणे</span>
+    <span class="word-iast">parīkṣeviṇe</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi instrumental of परीक्षा + विण (without); without examination</span></div>
+  
+  <p class="word-meaning lang-en">without testing; without examination</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>परीक्षा न करता; कसोटी न लावता</p>
+  <div class="word-usage">
+    <div class="deva">परीक्षेविणे कोणतेही मत धरू नये.</div>
+    <div class="usage-iast">parīkṣeviṇe koṇatehī mata dharūṃ naye.</div>
+    <div class="usage-meaning lang-en">No opinion should be held without examination.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>परीक्षा न करता कोणतेही मत धरू नये.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">दृढ नाणे</span>
+    <span class="word-iast">dṛḍha nāṇe</span>
+  </div>
+  <div><span class="word-grammar">idiomatic compound (दृढ + नाणे); the coin metaphor for an untested conviction</span></div>
+  
+  <p class="word-meaning lang-en">a firm coin; a fixed but unassayed belief</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पक्के केलेले नाणे; न तपासलेले ठाम मत</p>
+  <div class="word-usage">
+    <div class="deva">त्याने दृढ नाणे बांधले पण कसोटी केली नाही.</div>
+    <div class="usage-iast">tyāne dṛḍha nāṇe bāṃdhale paṇa kasoṭī kelī nāhī.</div>
+    <div class="usage-meaning lang-en">He fixed a firm coin but never assayed it.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्याने मत पक्के केले पण त्याची कसोटी केली नाही.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The coin metaphor is the heart of this shloka for traditional commentators: a coin is not known to be true till assayed on the touchstone, and a belief is not known to be true till tested by viveka. Ramdas turns an everyday experience — everyone knows counterfeit coins circulate — into epistemology: most of what passes for knowledge is परीक्षेविणे बांधलेले नाणे, a coin fixed without assay.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>नाण्याचा दृष्टान्त हा या श्लोकाचा प्राण मानला जातो. कसोटीवर घासल्याशिवाय नाणे खरे की खोटे कळत नाही; तसेच विवेकाच्या कसोटीशिवाय मत सत्य की मिथ्या कळत नाही. सर्वांच्या दैनंदिन अनुभवातून, खोटी नाणी फिरतात हे सर्वांना माहीत असते, रामदास ज्ञानमीमांसा घडवतात: ज्ञान म्हणून मिरवणारे बहुतेक परीक्षेविणे बांधलेले नाणेच असते.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|143" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-142.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 142</div></a><a class="next" href="shloka-144.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 144</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 1 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 1</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 1</span><span class="bl-mr lang-mr">श्लोक 1</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">गणाधीश जो ईश सर्वा गुणांचा ।<br>मुळारंभ आरंभ तो निर्गुणाचा ॥<br>नमूं शारदा मूळ चत्वार वाचा ।<br>गमू पंथ आनंत या राघवाचा ॥१॥</div>
+  <div class="verse-iast">gaṇādhīśa jo īśa sarvā guṇāṃcā । muḷāraṃbha āraṃbha to nirguṇācā ॥ namūṃ śāradā mūḷa catvāra vācā । gamū paṃtha ānaṃta yā rāghavācā ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>To Ganesh, the lord of the ganas and master of all virtues — yet know that the root-beginning, the primal origin of all, is the attributeless Absolute. Let us bow to Sharada, the source-root of the fourfold speech. Let us walk the endless path of this Raghava, Shri Rama.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>समर्थ रामदास या पहिल्या श्लोकात गणेशवंदना करतात. गणाधीश म्हणजे गणांचा अधिपती, सर्व गुणांचा ईश. पण लगेच ते गहन तत्त्वज्ञान मांडतात: या सगुण स्वरूपाच्याही मुळाशी असलेला आरंभ निर्गुण आहे; मुळारंभ आरंभ तो निर्गुणाचा. मग शारदेला, सरस्वतीला नमन; ती चतुर्विध वाचेचे, म्हणजे परा, पश्यंती, मध्यमा आणि वैखरी या चार वाणींचे मूळ आहे. शेवटी संकल्प आहे: या राघवाच्या, श्रीरामाच्या अनंत पंथावर आपण जाऊ. भक्तीचा मार्ग कधीही संपत नाही, साधना अखंड चालते, असा यात ध्वनी आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">गणाधीश</span>
+    <span class="word-iast">gaṇādhīśa</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit tatsama compound, masculine noun (gaṇa + adhīśa, lord)</span></div>
+  
+  <p class="word-meaning lang-en">lord of the ganas (Shiva&#x27;s attendants); i.e. Ganesha</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गणांचा अधिपती; गणेश</p>
+  <div class="word-usage">
+    <div class="deva">गणाधीश विघ्नहर्ता म्हणून पूजिला जातो.</div>
+    <div class="usage-iast">gaṇādhīśa vighnahartā mhūṇūn pūjilā jāto.</div>
+    <div class="usage-meaning lang-en">Ganesh, the lord of the ganas, is worshipped as the remover of obstacles.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गणांचा अधिपती गणेश विघ्नहर्ता म्हणून पूजला जातो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">मुळारंभ</span>
+    <span class="word-iast">muḷāramba</span>
+  </div>
+  <div><span class="word-grammar">archaic compound, masculine noun (mūḷa + ārambha)</span></div>
+  
+  <p class="word-meaning lang-en">the root-commencement; the primal beginning at the very root</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मुळातील आरंभ; आद्य प्रारंभ</p>
+  <div class="word-usage">
+    <div class="deva">या कार्याचा मुळारंभ ईश्वरस्मरणाने झाला.</div>
+    <div class="usage-iast">yā kāryācā muḷāramba īśvarasmaraṇāne jhālā.</div>
+    <div class="usage-meaning lang-en">This undertaking began at its very root with remembrance of God.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>या कार्याची मुळातील सुरुवात ईश्वराच्या स्मरणाने झाली.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">नमूं</span>
+    <span class="word-iast">namūṃ</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi optative, 1st person plural of नमणे (to bow)</span></div>
+  <div class="word-form">In this shloka: नमूं</div>
+  <p class="word-meaning lang-en">let us bow</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आपण नमन करूया</p>
+  <div class="word-usage">
+    <div class="deva">आपण सर्व मिळून गुरूंना नमूं.</div>
+    <div class="usage-iast">āpaṇ sarva miḷūn gurūṃnā namūṃ.</div>
+    <div class="usage-meaning lang-en">Let us all together bow to the guru.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आपण सर्व मिळून गुरूंना नमन करूया.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">चत्वार वाचा</span>
+    <span class="word-iast">catvāra vācā</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit numeral + feminine noun; grammatical doctrine</span></div>
+  
+  <p class="word-meaning lang-en">the fourfold speech: para, pashyanti, madhyama, vaikhari</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वाणीचे चार प्रकार: परा, पश्यंती, मध्यमा, वैखरी</p>
+  <div class="word-usage">
+    <div class="deva">चत्वार वाचा हे व्याकरणशास्त्रातील प्रसिद्ध तत्त्व आहे.</div>
+    <div class="usage-iast">catvāra vācā he vyākaraṇaśāstrātīla prasiddha tattva āhe.</div>
+    <div class="usage-meaning lang-en">The fourfold speech is a well-known doctrine of the science of grammar.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>चत्वार वाचा हे व्याकरणशास्त्रातील प्रसिद्ध तत्त्व आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">गमू</span>
+    <span class="word-iast">gamūṃ</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi optative, 1st person plural of गमणे/जाणे (to go)</span></div>
+  <div class="word-form">In this shloka: गमू</div>
+  <p class="word-meaning lang-en">let us go; let us walk</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आपण जाऊया</p>
+  <div class="word-usage">
+    <div class="deva">आपण या मार्गाने गमू.</div>
+    <div class="usage-iast">āpaṇ yā mārgāne gamū.</div>
+    <div class="usage-meaning lang-en">Let us go by this path.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आपण या मार्गाने जाऊया.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">आनंत</span>
+    <span class="word-iast">ānanta</span>
+  </div>
+  <div><span class="word-grammar">archaic form of modern अनंत; adjective</span></div>
+  
+  <p class="word-meaning lang-en">endless, infinite</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अंत नसलेला; अनंत</p>
+  <div class="word-usage">
+    <div class="deva">परमेश्वराची कृपा आनंत आहे.</div>
+    <div class="usage-iast">parameśvarācī kṛpā ānanta āhe.</div>
+    <div class="usage-meaning lang-en">God&#x27;s grace is endless.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>परमेश्वराची कृपा अनंत आहे.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Traditional Ramdasi nirupan reads this opening as Ramdas&#x27;s whole sadhana in miniature: it begins with Ganesha, the saguna remover of obstacles, and at once points beyond him to the nirguna — the attributeless root of all beginnings. The salutation to Sharada as the root of the fourfold speech (para, pashyanti, madhyama, vaikhari) displays the Vedantic learning beneath these apparently simple verses. The closing resolve — let us walk the endless path of Raghava — sets the tone of the entire work: bhakti as an unending journey, not a destination.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पारंपरिक रामदासी निरूपणात हा पहिला श्लोक रामदासांच्या संपूर्ण साधनेचे सूक्ष्मरूप मानला जातो. सुरुवात सगुण गणेशाला, विघ्नहर्त्याला वंदन करून होते, पण लगेच त्याही पलीकडच्या निर्गुणाकडे बोट दाखवले जाते; हाच रामदासांचा सगुणाकडून निर्गुणाकडे जाणारा मार्ग. चतुर्विध वाचेचे मूळ असलेल्या शारदेचे स्मरण त्यांच्या वेदान्तज्ञानाची साक्ष देते. शेवटचा संकल्प, या राघवाचा अनंत पंथ गमू, संपूर्ण ग्रंथाचा सूर ठरवतो: भक्ती ही संपणारी गोष्ट नसून अखंड यात्रा आहे.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|1" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="../../grantha/karunashtake/shloka-60.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 60 (Ashtak 8)</div></a><a class="next" href="shloka-2.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 2</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

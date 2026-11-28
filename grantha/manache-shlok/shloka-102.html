@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 102 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 102</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 102</span><span class="bl-mr lang-mr">श्लोक 102</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">अती लीनता सर्वभावे स्वभावे ।<br>जना सज्जनालागि संतोषवावे ॥<br>देहे कारणी सर्व लावीत जावे ।<br>सगूणी अती आदरेसी भजावे ॥१०२॥</div>
+  <div class="verse-iast">atī līnatā sarvabhāve svabhāve । janā sajjanālāgi saṃtoṣavāve ॥ dehe kāraṇī sarva lāvīta jāve । sagūṇī atī ādaresī bhajāve ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Utmost humility in every disposition, by one&#x27;s very nature; the good should be gladdened for the sake of the good. The body should be devoted wholly to the Cause; the saguna Lord should be worshipped with the utmost reverence and love.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>श्लोक ८१ ते १०१ मध्ये नाममाहात्म्यासह जे साधन सांगितले, त्याचा सारांश या श्लोकात आहे. अती लीनता, अत्यंत नम्रता सर्वभावे, सर्व वृत्तींनी आणि स्वभावे, सहजपणे असावी. जना, लोकांना सज्जनालागि, सज्जनांच्या हितासाठी संतोषवावे, आनंदित करावे. देह कारणी, ईश्वरकार्याच्या निमित्ताने सर्वस्वी लावावा. आणि सगूणी, सगुण ईश्वराची अती आदरेसी, अत्यंत आदराने भक्ती करावी. लीनता, परोपकार, देहसमर्पण आणि सगुणभक्ती: हे चतुर्विध साधन येथे साररूपाने सांगितले आहे.</p></div></div>
+</div>
+<div class="recnote"><b>From the source edition.</b> श्लोक ८१ ते १०१ पर्यंत नाममहात्म्यपूर्वक जे साधन सांगितले त्याचाच सारांशरूपाने श्लो. १०२ मध्ये उपदेश करीत आहेत.</div>
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">लीनता</span>
+    <span class="word-iast">līnatā</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit-derived, feminine noun</span></div>
+  
+  <p class="word-meaning lang-en">humility; lowliness</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>नम्रता; दीनता</p>
+  <div class="word-usage">
+    <div class="deva">संतांच्या ठायी लीनता वसते.</div>
+    <div class="usage-iast">saṃtāñcyā ṭhāyī līnatā vasate.</div>
+    <div class="usage-meaning lang-en">Humility dwells in saints.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>संतांच्या ठिकाणी नम्रता असते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">लागि</span>
+    <span class="word-iast">lāgi</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi postposition with dative sense; archaic for साठी</span></div>
+  
+  <p class="word-meaning lang-en">for the sake of; for</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>साठी; करिता</p>
+  <div class="word-usage">
+    <div class="deva">तो लोकांलागि झिजला.</div>
+    <div class="usage-iast">to lokāṃlāgi jhijhalā.</div>
+    <div class="usage-meaning lang-en">He wore himself out for the people.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>तो लोकांसाठी झिजला.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">संतोषवावे</span>
+    <span class="word-iast">saṃtoṣavāve</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi causative optative, 3rd singular of संतोषवणे</span></div>
+  
+  <p class="word-meaning lang-en">should be gladdened; should be made content</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आनंदित करावे</p>
+  <div class="word-usage">
+    <div class="deva">पाहुण्या संतोषवावे हे गृहस्थाचे कर्तव्य.</div>
+    <div class="usage-iast">pāhuṇyā saṃtoṣavāve he gṛhasthāce kartavya.</div>
+    <div class="usage-meaning lang-en">To gladden guests is the householder&#x27;s duty.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पाहुण्यांना आनंदित करावे हे गृहस्थाचे कर्तव्य आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">कारणी</span>
+    <span class="word-iast">kāraṇī</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi dative/locative of कारण, neuter noun</span></div>
+  
+  <p class="word-meaning lang-en">for the cause; in the cause</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>कार्यासाठी; निमित्ताने</p>
+  <div class="word-usage">
+    <div class="deva">देह परमार्थकारणी लावावा.</div>
+    <div class="usage-iast">deha paramārthakāraṇī lāvāvā.</div>
+    <div class="usage-meaning lang-en">The body should be devoted to the cause of the highest good.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>देह परमार्थाच्या कार्यासाठी लावावा.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">आदरेसी</span>
+    <span class="word-iast">ādaresī</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi instrumental singular of आदर with emphatic -सी</span></div>
+  
+  <p class="word-meaning lang-en">with reverence</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आदराने</p>
+  <div class="word-usage">
+    <div class="deva">गुरूंचे वचन आदरेसी पाळावे.</div>
+    <div class="usage-iast">gurūṃce vacana ādaresī pāḷāve.</div>
+    <div class="usage-meaning lang-en">The guru&#x27;s word should be followed with reverence.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गुरूंचे वचन आदराने पाळावे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सगूणी</span>
+    <span class="word-iast">sagūṇī</span>
+  </div>
+  <div><span class="word-grammar">locative singular of सगुण, used substantively</span></div>
+  
+  <p class="word-meaning lang-en">in the saguna; the Lord with attributes</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सगुण ईश्वराची; गुणांसहित ईश्वर</p>
+  <div class="word-usage">
+    <div class="deva">भक्त सगूणी भाव ठेवून भजतो.</div>
+    <div class="usage-iast">bhakta sagūṇī bhāva ṭhevūna bhajato.</div>
+    <div class="usage-meaning lang-en">The devotee worships keeping his feeling fixed on the saguna Lord.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>भक्त सगुण ईश्वरावर भाव ठेवून भजतो.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The editor&#x27;s note on this shloka is borne out by its structure: four counsels that gather the whole name-mahatmya section (81–101) — humility in every bhava, gladdening the good, devoting the body wholly to the Cause, and worshipping the saguna with reverence. Traditional nirupan reads the last line as Ramdas&#x27;s characteristic balance: the path runs from saguna-bhakti toward the nirguna, but it begins in reverent worship of the Lord with form.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>या श्लोकावरील संपादकीय टीप त्याच्या रचनेतूनच स्पष्ट होते: चार उपदेश संपूर्ण नाममाहात्म्य विभागाचा (८१–१०१) सारांश घेतात — प्रत्येक भावात लीनता, सज्जनांना संतोषवणे, देह संपूर्णपणे कारणी लावणे आणि सगुणाची आदरपूर्वक भक्ती. शेवटच्या ओळीत पारंपरिक निरूपण रामदासांचा वैशिष्ट्यपूर्ण समतोल पाहते: मार्ग सगुणभक्तीपासून निर्गुणाकडे जातो, पण सुरुवात साकार ईश्वराच्या सादर उपासनेपासून होते.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|102" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-101.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 101</div></a><a class="next" href="shloka-103.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 103</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

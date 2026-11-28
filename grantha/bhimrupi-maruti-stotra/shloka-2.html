@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhimrupi Maruti Stotra 2 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Bhimrupi Maruti Stotra</a><span>&rsaquo;</span><span class="here">Shloka 2</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 2</span><span class="bl-mr lang-mr">श्लोक 2</span></h1>
+<p class="meta">Bhimrupi Maruti Stotra &middot; <span class="deva">भीमरूपी मारुती स्तोत्र</span></p>
+<div class="metre">Chandas &middot; <span class="deva">अनुष्टुभ्</span> (anuṣṭubh)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">महाबळी प्राणदाता ।<br>सकळा उठवी बळे ॥<br>सौख्यकारी शोकहारी ।<br>धूर्त वैष्णव गायका ॥२॥</div>
+  <div class="verse-iast">mahābaḷī prāṇadātā । sakaḷā uṭhavī baḷe ॥ saukhyakārī śokahārī । dhūrta vaiṣṇava gāyakā ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Mighty in strength, giver of life, he lifts all beings up by his power and sets them on their feet again. He brings happiness and takes away sorrow — the clever one, the devotee of Vishnu, the singer who ceaselessly sings the Lord&#x27;s praise.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>हनुमंत महाबळी आहे; तो प्राणदाता आहे — संजीवनी आणून त्याने लक्ष्मणाला प्राण दिले, तसेंच भक्तालाही तो नवजीवन देतो. सकळा उठवी बळे म्हणजे तो सर्वांना आपल्या सामर्थ्याने उचलतो, संकटांतून वर काढतो. सौख्यकारी म्हणजे सुख देणारा; शोकहारी म्हणजे दुःख हरण करणारा. धूर्त म्हणजे चतुर; वैष्णव म्हणजे विष्णूचा भक्त; गायका म्हणजे रामाचे गुण गाणारा. सामर्थ्य, कृपा आणि भक्ती हे तिन्ही गुण या श्लोकात एकत्र आले आहेत.</p></div></div>
+</div>
+
+<div class="recnote"><b>Textual note.</b> The sanskritdocuments text and satsangdhara.net read &#x27;दूत वैष्णव गायका&#x27; (the messenger) in the last pada; the reading given, &#x27;धूर्त वैष्णव गायका&#x27; (the clever/shrewd one), follows the Ranade 1926 edition (Ramadasvachanamrut, entry 120) and the mr.wikisource Chaturdasha text. Those sources also read &#x27;शोकहर्ता&#x27; for &#x27;शोकहारी&#x27; here; &#x27;शोकहारी&#x27; follows Ranade and the sanskritdocuments text.</div>
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">महाबळी</span>
+    <span class="word-iast">mahābaḷī</span>
+  </div>
+  <div><span class="word-grammar">adjective; महा + बळी, अतिशय बलवान</span></div>
+  <div class="word-form">In this shloka: महाबळी</div>
+  <p class="word-meaning lang-en">mighty in strength</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अतिशय बलवान</p>
+  <div class="word-usage">
+    <div class="deva">महाबळी हनुमंताने एकट्यानें लंकेची धूळदाण उडवली.</div>
+    <div class="usage-iast">mahābaḷī hanumaṃtāne ekaṭyāneṃ laṃkecī dhūḷadāṇa uḍavalī.</div>
+    <div class="usage-meaning lang-en">Mighty Hanuman single-handedly threw Lanka into dust.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>महाबळी हनुमंताने एकट्यानें लंकेची धूळदाण उडवली.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">प्राणदाता</span>
+    <span class="word-iast">prāṇadātā</span>
+  </div>
+  <div><span class="word-grammar">compound noun; प्राण + दाता, प्राण देणारा</span></div>
+  <div class="word-form">In this shloka: प्राणदाता</div>
+  <p class="word-meaning lang-en">giver of life</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>प्राण देणारा</p>
+  <div class="word-usage">
+    <div class="deva">संजीवनी आणून हनुमंत प्राणदाता ठरला.</div>
+    <div class="usage-iast">saṃjīvanī āṇūna hanumaṃta prāṇadātā ṭharalā.</div>
+    <div class="usage-meaning lang-en">By bringing the Sanjivani herb, Hanuman proved himself the giver of life.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>संजीवनी आणून हनुमंत प्राणदाता ठरला.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">उठवी</span>
+    <span class="word-iast">uṭhavī</span>
+  </div>
+  <div><span class="word-grammar">verb, 3rd person singular present of उठवणे; जुन्या मराठीतील रूप</span></div>
+  <div class="word-form">In this shloka: उठवी</div>
+  <p class="word-meaning lang-en">he lifts up, he raises</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>तो उचलतो, वर काढतो</p>
+  <div class="word-usage">
+    <div class="deva">आई मुलाला झोपेतून उठवी.</div>
+    <div class="usage-iast">āī mulālā jhopetūna uṭhavī.</div>
+    <div class="usage-meaning lang-en">The mother wakes the child from sleep.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आई मुलाला झोपेतून उठवते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सौख्यकारी</span>
+    <span class="word-iast">saukhyakārī</span>
+  </div>
+  <div><span class="word-grammar">adjective; सौख्य + कारी, सुख देणारा</span></div>
+  <div class="word-form">In this shloka: सौख्यकारी</div>
+  <p class="word-meaning lang-en">bringer of happiness</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सुख देणारा</p>
+  <div class="word-usage">
+    <div class="deva">सौख्यकारी देवतेचे स्मरण मनाला शांती देते.</div>
+    <div class="usage-iast">saukhyakārī devatece smaraṇa manālā śāṃtī dete.</div>
+    <div class="usage-meaning lang-en">Remembering the happiness-giving deity brings peace to the mind.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सौख्यकारी देवतेचे स्मरण मनाला शांती देते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">शोकहारी</span>
+    <span class="word-iast">śokahārī</span>
+  </div>
+  <div><span class="word-grammar">adjective; शोक + हारी, दुःख हरण करणारा</span></div>
+  <div class="word-form">In this shloka: शोकहारी</div>
+  <p class="word-meaning lang-en">remover of sorrow</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दुःख हरण करणारा</p>
+  <div class="word-usage">
+    <div class="deva">शोकहारी रामाचे नाव घेतले की दुःख हलके होते.</div>
+    <div class="usage-iast">śokahārī rāmāce nāva ghetale kī duḥkha halake hote.</div>
+    <div class="usage-meaning lang-en">Taking the name of Rama, the remover of sorrow, lightens grief.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>शोकहारी रामाचे नाव घेतले की दुःख हलके होते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">धूर्त</span>
+    <span class="word-iast">dhūrta</span>
+  </div>
+  <div><span class="word-grammar">adjective; चतुर, धूर्त</span></div>
+  <div class="word-form">In this shloka: धूर्त</div>
+  <p class="word-meaning lang-en">clever, shrewd</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>चतुर, हुशार</p>
+  <div class="word-usage">
+    <div class="deva">धूर्त दूत सीतेचा शोध घेण्यासाठी लंकेत गेला.</div>
+    <div class="usage-iast">dhūrta dūta sītecā śodha gheṇyāsāṭhī laṃketa gelā.</div>
+    <div class="usage-meaning lang-en">The clever messenger went to Lanka to search for Sita.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>धूर्त दूत सीतेचा शोध घेण्यासाठी लंकेत गेला.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>&#x27;Pranadata&#x27; recalls the Sanjivani episode: Hanuman carried the life-giving herb to the battlefield and revived Lakshmana. The same life-giving power is promised to the devotee who recites the stotra.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>&#x27;प्राणदाता&#x27; हें विशेषण संजीवनीची कथा आठवतें: हनुमंताने संजीवनी आणून लक्ष्मणाला प्राण दिले. तेंच जीवनदायी सामर्थ्य स्तोत्र म्हणणाऱ्या भक्तालाही मिळतें, असा भाव आहे.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="bhimrupi-maruti-stotra|2" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-1.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 1</div></a><a class="next" href="shloka-3.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 3</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

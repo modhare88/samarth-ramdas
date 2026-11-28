@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karunashtake 15 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Karunashtake</a><span>&rsaquo;</span><span class="here">Shloka 15 (Ashtak 3)</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 15 (Ashtak 3)</span><span class="bl-mr lang-mr">श्लोक 15 (अष्टक 3)</span></h1>
+<p class="meta">Karunashtake &middot; <span class="deva">करुणाष्टके</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात, अनुष्टुभ्</span> (bhujaṅgaprayāta, anuṣṭubh)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">जळचर जळवासी न स्नाती त्या जळासी ।<br>निशिदिन तुजपासीं चूकलों गूणरासी ॥<br>भुमिधर निगमांसी वर्णवेना जयासी ।<br>सकळभुवनवासी भेट दे रामदासीं ॥१५॥</div>
+  <div class="verse-iast">jaḷacara jaḷavāsī na snātī tyā jaḷāsī । niśidina tujapāsīṃ cūkaloṃ gūṇarāsī ॥ bhumidhara nigamāṃsī varṇavenā jayāsī । sakaḷabhuvanavāsī bheṭa de rāmadāsīṃ ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>The creatures of the water, dwelling in water, do not bathe in it. Day and night I have missed you, O heap of virtues. You whom even the Vedas cannot describe, O upholder of the earth — O dweller in all worlds, grant your devotee Rama a meeting.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>पाण्यात राहणारे जलचर त्या पाण्यात स्नान करीत नाहीत. हे गुणरासी, रात्रंदिवस मी तुझ्यापासून चुकलो आहे. वेदांनाही ज्याचे वर्णन करता येत नाही, हे भूमिधरा, हे सकळ भुवनांत वसणाऱ्या रामा, तुझ्या दासाला भेट दे. जवळ असूनही लाभ न घेण्याची उपमा येथे आहे — पाण्यात राहूनही जलचर स्नान करीत नाहीत, तसाच मी रामाजवळ असूनही त्याला चुकलो आहे.</p></div></div>
+</div>
+
+<div class="recnote"><b>Textual note.</b> The sources read &#x27;न्स्णती&#x27; here, which is not a word; read as &#x27;न स्नाती&#x27; (&#x27;do not bathe&#x27;) — the water-creatures dwelling in water do not bathe in it — following the sense and the corruption pattern (ण for न, dropped space).</div>
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">जळचर</span>
+    <span class="word-iast">jaḷacara</span>
+  </div>
+  <div><span class="word-grammar">पुंल्लिंग नाम; जळ + चर, पाण्यात राहणारे जीव</span></div>
+  <div class="word-form">In this shloka: जळचर</div>
+  <p class="word-meaning lang-en">water-creatures</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पाण्यात राहणारे जीव</p>
+  <div class="word-usage">
+    <div class="deva">जळचर पाण्यातच राहतात.</div>
+    <div class="usage-iast">jaḷacara pāṇyataca rāhatāta.</div>
+    <div class="usage-meaning lang-en">Water-creatures live in water itself.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>जलचर पाण्यातच राहतात.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">स्नाती</span>
+    <span class="word-iast">snātī</span>
+  </div>
+  <div><span class="word-grammar">क्रियापद; स्नान करणे ह्याचे जुने रूप, स्नान करतात</span></div>
+  <div class="word-form">In this shloka: स्नाती</div>
+  <p class="word-meaning lang-en">they bathe</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>स्नान करतात</p>
+  <div class="word-usage">
+    <div class="deva">लोक गंगेत स्नाती आणि प्रसन्न होतात.</div>
+    <div class="usage-iast">loka gaṃgeta snātī āṇi prasanna hotāta.</div>
+    <div class="usage-meaning lang-en">People bathe in the Ganga and feel glad.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>लोक गंगेत स्नान करतात आणि प्रसन्न होतात.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">चूकलों</span>
+    <span class="word-iast">cūkaloṃ</span>
+  </div>
+  <div><span class="word-grammar">क्रियापद, भूतकाळ प्रथमपुरुष; चुकणे, मुकलो</span></div>
+  <div class="word-form">In this shloka: चूकलों</div>
+  <p class="word-meaning lang-en">I have missed, I have failed to reach</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>चुकलो, मुकलो</p>
+  <div class="word-usage">
+    <div class="deva">मी रामाला चूकलों, हीच माझी खंत आहे.</div>
+    <div class="usage-iast">mī rāmālā cūkaloṃ, hīca mājhī khaṃta āhe.</div>
+    <div class="usage-meaning lang-en">I missed Rama — that is my regret.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मी रामाला चुकलो, हीच माझी खंत आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">गूणरासी</span>
+    <span class="word-iast">gūṇarāsī</span>
+  </div>
+  <div><span class="word-grammar">पुंल्लिंग नाम, संबोधन; गुण + राशी, गुणांचा ढीग</span></div>
+  <div class="word-form">In this shloka: गूणरासी</div>
+  <p class="word-meaning lang-en">O heap of virtues</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गुणांचा ढीग — गुणांनी भरलेला</p>
+  <div class="word-usage">
+    <div class="deva">गूणरासी रामाचे गुण वर्णन करता येत नाहीत.</div>
+    <div class="usage-iast">gūṇarāsī rāmāce guṇa varṇana karatā yeta nāhīta.</div>
+    <div class="usage-meaning lang-en">The virtues of Rama, the heap of virtues, cannot be described.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गुणांनी भरलेल्या रामाचे गुण वर्णन करता येत नाहीत.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">भुमिधर</span>
+    <span class="word-iast">bhumidhara</span>
+  </div>
+  <div><span class="word-grammar">पुंल्लिंग नाम, संबोधन; भूमि + धर, पृथ्वी धारण करणारा</span></div>
+  <div class="word-form">In this shloka: भुमिधर</div>
+  <p class="word-meaning lang-en">O upholder of the earth</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पृथ्वी धारण करणारा</p>
+  <div class="word-usage">
+    <div class="deva">भुमिधर रामाने पृथ्वीचा भार हलका केला.</div>
+    <div class="usage-iast">bhumidhara rāmāne pṛthvīcā bhāra halakā kelā.</div>
+    <div class="usage-meaning lang-en">Rama, the upholder of the earth, lightened the earth&#x27;s burden.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पृथ्वी धारण करणाऱ्या रामाने पृथ्वीचा भार हलका केला.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">निगम</span>
+    <span class="word-iast">nigama</span>
+  </div>
+  <div><span class="word-grammar">पुंल्लिंग नाम; वेद</span></div>
+  <div class="word-form">In this shloka: निगमांसी</div>
+  <p class="word-meaning lang-en">the Vedas</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वेद</p>
+  <div class="word-usage">
+    <div class="deva">निगमांनाही रामाचे स्वरूप वर्णवेना.</div>
+    <div class="usage-iast">nigamāṃnāhī rāmāce svarūpa varṇavenā.</div>
+    <div class="usage-meaning lang-en">Even the Vedas cannot describe Rama&#x27;s nature.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वेदांनाही रामाचे स्वरूप वर्णन करता येत नाही.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">वर्णवेना</span>
+    <span class="word-iast">varṇavenā</span>
+  </div>
+  <div><span class="word-grammar">क्रियापद, नकारार्थी; वर्णन करणे, वर्णन करता येत नाही</span></div>
+  <div class="word-form">In this shloka: वर्णवेना</div>
+  <p class="word-meaning lang-en">cannot be described</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वर्णन करता येत नाही</p>
+  <div class="word-usage">
+    <div class="deva">रामाचे गुण कोणालाही वर्णवेना.</div>
+    <div class="usage-iast">rāmāce guṇa koṇālāhī varṇavenā.</div>
+    <div class="usage-meaning lang-en">No one can describe Rama&#x27;s virtues.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>रामाचे गुण कोणालाही वर्णन करता येत नाहीत.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The paradox of the water-creatures — dwelling in water yet never bathing — pictures a devotee who lives near Rama yet misses him. The verse then rises to praise: even the Vedas cannot describe him, yet the devotee asks boldly for a meeting.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पाण्यात राहून स्नान न करणाऱ्या जलचरांची उपमा रामाजवळ असूनही त्याला चुकलेल्या भक्ताची आहे. नंतर स्तुती उंचावते — वेदांनाही वर्णन करता येत नाही, तरी भक्त भेटीची मागणी धाडसाने करतो.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="karunashtake|15" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-14.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 14 (Ashtak 3)</div></a><a class="next" href="shloka-16.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 16 (Ashtak 3)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

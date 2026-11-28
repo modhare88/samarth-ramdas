@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 75 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 75</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 75</span><span class="bl-mr lang-mr">श्लोक 75</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">समस्तांमधे सार साचार आहे ।<br>कळेना तरी सर्व शोधून पाहे ॥<br>जिवा संशयो वाउगा तो त्यजावा ।<br>प्रभाते मनी राम चिंतीत जावा ॥७५॥</div>
+  <div class="verse-iast">samastāṃmadhe sāra sācāra āhe । kaḷenā tarī sarva śodhūna pāhe ॥ jivā saṃśayo vāugā to tyajāvā । prabhāte manī rāma ciṃtīta jāvā ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Among all things, the essence is truly and certainly real; if it is not yet understood, then search thoroughly through everything and see. O jiva, that vain doubt should be abandoned — at dawn, Rama should be contemplated in the mind.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>सर्व शास्त्रांत, सर्व मार्गांत जे सार आहे ते खरोखर सत्य आहे; ते अद्याप कळले नसेल तर सर्व शोधून, तपासून पाहा — शेवटी रामनाम हेच सार हाती लागेल. पण मनातील वायफळ, निराधार संशय मात्र सोडून द्यावा. प्रामाणिक चिकित्सा ही साधनेची पायरी आहे; पण वाउगा संशय साधनेला खीळ घालतो. श्रद्धेने नाम घ्यावे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">समस्तांमधे</span>
+    <span class="word-iast">samastāṃmadhe</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi locative plural of समस्त; archaic for modern सर्वांमध्ये</span></div>
+  
+  <p class="word-meaning lang-en">among all, amidst everything</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सर्वांमध्ये</p>
+  <div class="word-usage">
+    <div class="deva">समस्तांमधे सत्य हेच श्रेष्ठ.</div>
+    <div class="usage-iast">samastāṃmadhe satya heca śreṣṭha.</div>
+    <div class="usage-meaning lang-en">Among all things, truth alone is supreme.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सर्वांमध्ये सत्य हेच श्रेष्ठ आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">साचार</span>
+    <span class="word-iast">sācāra</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi adjective/adverb (साच + आर); archaic, &#x27;true, indeed&#x27;</span></div>
+  
+  <p class="word-meaning lang-en">true, real; truly, indeed</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>खरा; खरोखर</p>
+  <div class="word-usage">
+    <div class="deva">त्याचे बोलणे साचार आहे यात शंका नाही.</div>
+    <div class="usage-iast">tyāce bolaṇe sācāra āhe yāta śaṅkā nāhī.</div>
+    <div class="usage-meaning lang-en">There is no doubt that his words are true.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्याचे बोलणे खरे आहे यात शंका नाही.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">वाउगा</span>
+    <span class="word-iast">vāugā</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi adjective; archaic for modern व्यर्थ / वाया गेलेला</span></div>
+  
+  <p class="word-meaning lang-en">vain, useless, to no purpose</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>व्यर्थ; वाया जाणारा</p>
+  <div class="word-usage">
+    <div class="deva">वाउगा वाद घालण्यात वेळ घालवू नये.</div>
+    <div class="usage-iast">vāugā vāda ghālaṇyāta veḷa ghālavū naye.</div>
+    <div class="usage-meaning lang-en">One should not waste time in vain argument.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>व्यर्थ वाद घालण्यात वेळ घालवू नये.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">त्यजावा</span>
+    <span class="word-iast">tyajāvā</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi optative, 3rd singular of त्यजणे (from Sanskrit √त्यज्, to abandon)</span></div>
+  
+  <p class="word-meaning lang-en">should be abandoned, should be given up</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्यागावा; सोडून द्यावा</p>
+  <div class="word-usage">
+    <div class="deva">वाईट सवयी वेळीच त्यजाव्या.</div>
+    <div class="usage-iast">vāīṭa savayī veḷīca tyajāvyā.</div>
+    <div class="usage-meaning lang-en">Bad habits should be given up in time.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वाईट सवयी वेळीच सोडून द्याव्यात.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The shloka speaks directly to the doubting mind: if the essence is not yet understood, investigate everything — shastras, paths, teachers — and the search itself will terminate at the Name. But &#x27;vauga sanshayo&#x27;, vain and baseless doubt, is to be abandoned outright. Commentators distinguish honest inquiry, which is the path, from corrosive scepticism, which only paralyses; the former seeks, the latter merely stalls.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>हा श्लोक संशयी मनाशी थेट बोलतो: सार अद्याप कळले नसेल तर सर्व शोधून पाहा — शास्त्रे, मार्ग, गुरु — आणि तो शोध स्वतःच नामापाशी येऊन थांबेल. पण वाउगा, निराधार संशय मात्र पूर्णपणे त्यजावा. टीकाकार प्रामाणिक चिकित्सा आणि विध्वंसक साशंकता यांत फरक करतात: पहिली हाच मार्ग आहे, दुसरी केवळ पांगळे करते; पहिली शोधते, दुसरी फक्त रेंगाळते.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|75" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-74.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 74</div></a><a class="next" href="shloka-76.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 76</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

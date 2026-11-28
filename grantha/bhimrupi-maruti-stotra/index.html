@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhimrupi Maruti Stotra — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Bhimrupi Maruti Stotra</a><span>&rsaquo;</span><span class="here">Bhimrupi Maruti Stotra</span>
+</div>
+<h1><span class="bl-en lang-en">Bhimrupi Maruti Stotra</span><span class="bl-mr lang-mr">भीमरूपी मारुती स्तोत्र</span></h1>
+<p class="meta">The fierce-form Maruti stotra — 17 shlokas &middot; <span class="bl-en lang-en">17 shlokas</span><span class="bl-mr lang-mr">17 श्लोक</span></p>
+<p>The best-known of Ramdas&#x27;s fourteen Maruti stotras: Hanuman in his fierce, mountain-like form — lifter of the Drona mountain, swallower of the sun — closing with a phalashruti of health, prosperity and fearlessness.</p>
+<h2><span class="bl-en lang-en">About this work</span><span class="bl-mr lang-mr">या ग्रंथाविषयी</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Bhīmarūpī Māruti Stotra — &#x27;the hymn to Maruti of terrible form&#x27; — is the best-known of the fourteen Maruti stotras attributed to Shri Samarth Ramdas Swami, and the first of the Chaturdasha Maruti Stotre collection. In anustubh metre it salutes Hanuman in his fierce, mountain-like form — the lifter of the Drona mountain, the swallower of the sun — and closes with a phalashruti: the fifteen verses (with the closing verses) grant health, prosperity and freedom from fear. The stotra is traditionally ascribed to Ramdas without challenge; it is recited daily across Maharashtra and is associated with the eleven Maruti temples he established. Two recensions circulate: a sixteen-verse text (Ranade 1926 Ramadasvachanamrut and the mr.wikisource Chaturdasha page) and the seventeen-verse text given here, which adds the &#x27;धनधान्य पशुवृद्धी&#x27; verse (v. 14) — the form in which the stotra is most commonly recited and printed. The internal count is itself unsettled: v. 16 speaks of &#x27;fifteen verses&#x27; while naming sixteen by the moon&#x27;s phases (चंद्रकळा). The text follows the sanskritdocuments.org edition (Kulkarni/Sathaye), cross-checked against the Ranade 1926 text, the mr.wikisource Chaturdasha page, the printed Shri Ram Upasana Granth, and satsangdhara.net; variant readings are recorded in the verse-level textual notes.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>भीमरूपी मारुती स्तोत्र — &#x27;भयंकर रूप धारण करणाऱ्या मारुतीचे स्तोत्र&#x27; — हे श्रीसमर्थ रामदास स्वामींच्या नावावर असलेल्या चौदा मारुती स्तोत्रांपैकी सर्वांत प्रसिद्ध स्तोत्र आहे; चतुर्दश मारुती स्तोत्रांच्या संग्रहात तें पहिलें आहे. अनुष्टुभ् वृत्तात रचलेल्या या स्तोत्रात हनुमंताचे भयंकर, पर्वतासारखें रूप — द्रोण पर्वत उचलणारा, सूर्य गिळणारा — वर्णिलें आहे; शेवटीं फलश्रुति आहे : पंधरा श्लोक (आणि शेवटचे श्लोक) आरोग्य, समृद्धि आणि भयमुक्ति देतात. हे स्तोत्र रामदासांचें आहे, याबद्दल पारंपरिक मतांत कोणताही वाद नाही; महाराष्ट्रभर तें रोज म्हटलें जातें आणि रामदासांनी स्थापन केलेल्या अकरा मारुती मंदिरांशी तें जोडलें गेलें आहे. या स्तोत्राचे दोन पाठ प्रचलित आहेत : सोळा श्लोकांचा पाठ (रानडे १९२६ रामदासवचनामृत आणि mr.wikisource वरील चतुर्दश मारुती स्तोत्रें) आणि येथे दिलेला सतरा श्लोकांचा पाठ, ज्यात &#x27;धनधान्य पशुवृद्धी&#x27; हा श्लोक (१४ वा) अधिक आहे — हाच पाठ सर्वांत जास्त म्हटला व छापला जातो. श्लोकसंख्येबद्दल स्तोत्रांतच विसंगति आहे : १६ वा श्लोक &#x27;पंधरा श्लोकी&#x27; म्हणतो, तर चंद्रकळा सोळा सांगते. येथील पाठ sanskritdocuments.org वरील आवृत्तीप्रमाणें (कुलकर्णी/साठे) असून रानडे १९२६, mr.wikisource चतुर्दश, छापील श्रीराम उपासना ग्रंथ आणि satsangdhara.net यांच्याशी त्याची तुलना केली आहे; भिन्न पाठ श्लोकांवरील पाठ-टिपांत नोंदवले आहेत.</p></div>
+<div class="recnote"><b>On the text.</b> 17 shlokas (15 + phalashruti, vv. 16–17). The sixteen-verse recension (Ranade 1926; mr.wikisource Chaturdasha) omits the &#x27;धनधान्य पशुवृद्धी&#x27; verse (v. 14 here). V. 16 speaks of &#x27;fifteen verses&#x27; (पंधरा श्लोकी) while the चंद्रकळा counts sixteen — the count is unsettled within the text itself. Colophon: &#x27;॥ इति श्री रामदासकृतं संकटनिरसनं नाम श्री मारुतिस्तोत्रम् संपूर्णम् ॥&#x27;.</div>
+<ul class="themes"><li>Hanuman in his fierce form</li><li>The lifting of the Drona mountain</li><li>The swallowing of the sun</li><li>Phalashruti: health, prosperity, fearlessness</li></ul>
+<h2><span class="bl-en lang-en">Shlokas</span><span class="bl-mr lang-mr">श्लोक</span></h2>
+
+<a class="verse-link" href="shloka-1.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 1</span><span class="bl-mr lang-mr">श्लोक 1</span></span>
+  <span><span class="deva verse-first">भीमरूपी महारुद्रा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-2.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 2</span><span class="bl-mr lang-mr">श्लोक 2</span></span>
+  <span><span class="deva verse-first">महाबळी प्राणदाता ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-3.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 3</span><span class="bl-mr lang-mr">श्लोक 3</span></span>
+  <span><span class="deva verse-first">दीननाथा हरीरूपा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-4.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 4</span><span class="bl-mr lang-mr">श्लोक 4</span></span>
+  <span><span class="deva verse-first">लोकनाथा जगन्नाथा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-5.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 5</span><span class="bl-mr lang-mr">श्लोक 5</span></span>
+  <span><span class="deva verse-first">ध्वजांगें उचली बाहो ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-6.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 6</span><span class="bl-mr lang-mr">श्लोक 6</span></span>
+  <span><span class="deva verse-first">ब्रह्मांडे माइली नेणो ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-7.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 7</span><span class="bl-mr lang-mr">श्लोक 7</span></span>
+  <span><span class="deva verse-first">पुच्छ ते मुरडिले माथा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-8.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 8</span><span class="bl-mr lang-mr">श्लोक 8</span></span>
+  <span><span class="deva verse-first">ठकारे पर्वताऐसा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-9.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 9</span><span class="bl-mr lang-mr">श्लोक 9</span></span>
+  <span><span class="deva verse-first">कोटिच्या कोटि उड्डाणे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-10.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 10</span><span class="bl-mr lang-mr">श्लोक 10</span></span>
+  <span><span class="deva verse-first">आणिला मागुती नेला ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-11.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 11</span><span class="bl-mr lang-mr">श्लोक 11</span></span>
+  <span><span class="deva verse-first">अणूपासोनि ब्रह्मांडायेवढा होत जातसे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-12.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 12</span><span class="bl-mr lang-mr">श्लोक 12</span></span>
+  <span><span class="deva verse-first">ब्रह्मांडाभोंवते वेढे ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-13.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 13</span><span class="bl-mr lang-mr">श्लोक 13</span></span>
+  <span><span class="deva verse-first">आरक्त देखिले डोळा ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-14.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 14</span><span class="bl-mr lang-mr">श्लोक 14</span></span>
+  <span><span class="deva verse-first">धनधान्य पशुवृद्धि ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-15.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 15</span><span class="bl-mr lang-mr">श्लोक 15</span></span>
+  <span><span class="deva verse-first">भूतप्रेतसमंधादी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-16.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 16</span><span class="bl-mr lang-mr">श्लोक 16</span></span>
+  <span><span class="deva verse-first">हे धरा पंधराश्लोकी ।</span></span>
+</a>
+
+<a class="verse-link" href="shloka-17.html">
+  <span class="verse-num"><span class="bl-en lang-en">Shloka 17</span><span class="bl-mr lang-mr">श्लोक 17</span></span>
+  <span><span class="deva verse-first">रामदासी अग्रगण्यू ।</span></span>
+</a>
+<div class="pagenav"><a href="../../grantha/atmaram/index.html"><div class="lbl"><span class="bl-en lang-en">← Previous work</span><span class="bl-mr lang-mr">← मागील ग्रंथ</span></div><div>Atmaram</div></a><a class="next" href="../../grantha/dasbodh/index.html"><div class="lbl"><span class="bl-en lang-en">Next work →</span><span class="bl-mr lang-mr">पुढील ग्रंथ →</span></div><div>Dasbodh</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

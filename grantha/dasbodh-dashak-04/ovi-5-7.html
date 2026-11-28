@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbodh — Dashak 4: Navavidha Bhakti 7 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Dasbodh — Dashak 4: Navavidha Bhakti</a><span>&rsaquo;</span><span class="here">Ovi 7 (Samas 5)</span>
+</div>
+<h1><span class="bl-en lang-en">Ovi 7 (Samas 5)</span><span class="bl-mr lang-mr">ओवी 7 (समास 5)</span></h1>
+<p class="meta">Dasbodh — Dashak 4: Navavidha Bhakti &middot; <span class="deva">दासबोध — दशक ४ : नवविधा भक्तिनाम</span></p>
+<div class="metre">Chandas &middot; <span class="deva">ओवी</span> (ovī)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">भैरव भगवती मल्लारी<br>मुंज्या नृसिंह बनशंकरी<br>नाग नाणी नानापरी<br>पंचायेत्नपूजा</div>
+  <div class="verse-iast">bhairava bhagavatī mallārī muṃjyā nṛsiṃha banaśaṃkarī nāga nāṇī nānāparī paṃcāyetnapūjā</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Bhairava, Bhagavati, Mallari, Munjya, Nrisimha, Banashankari, nagas and coins, in many forms — the worship of the fivefold (panchayatana).</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>लोकपूजेतील नाना देवतांची यादी येथे दिली आहे. भैरव, भगवती, मल्लारी, मुंज्या, नृसिंह, बनशंकरी, नाग आणि नाणी यांचे पूजन केले जाते. या देवता ग्रामदेवता, कुलदेवता आणि लोकदेवता अशा नाना रूपांत पूजल्या जातात. शेवटी पंचायतनपूजा म्हणजे पाच देवतांचे एकत्र पूजन असे सांगितले आहे. कोणत्याही देवतेचे पूजन हे शेवटी एकाच परमेश्वराचे पूजन आहे, हा या ओवीचा आशय आहे.</p></div></div>
+</div>
+
+<div class="recnote"><b>Textual note.</b> Last word printed &#x27;पंचायेत्नपूजा&#x27; — almost certainly &#x27;पंचायतनपूजा&#x27; (pañcāyatana-pūjā, worship of the five deities). Retained as printed; needs print confirmation.</div>
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">मल्लारी</span>
+    <span class="word-iast">mallārī</span>
+  </div>
+  <div><span class="word-grammar">proper noun; Mallari, the form of Shiva as Martanda Bhairava (Khandoba)</span></div>
+  <div class="word-form">In this shloka: मल्लारी</div>
+  <p class="word-meaning lang-en">Mallari; Khandoba, the form of Shiva as Martanda Bhairava</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>खंडोबा; मार्तंड भैरवाचे रूप</p>
+  <div class="word-usage">
+    <div class="deva">मल्लारीचे दर्शन घेण्यासाठी भाविक जेजुरीस जातात.</div>
+    <div class="usage-iast">mallārīce darśana gheṇyāsāṭhī bhāvika jejurīsa jātāt.</div>
+    <div class="usage-meaning lang-en">Devotees go to Jejuri to see Mallari.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मल्लारीचे दर्शन घेण्यासाठी भाविक जेजुरीस जातात.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">मुंज्या</span>
+    <span class="word-iast">muṃjyā</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi noun; Munjya, a village spirit-deity (a brahmachari spirit) honoured in folk worship</span></div>
+  <div class="word-form">In this shloka: मुंज्या</div>
+  <p class="word-meaning lang-en">Munjya; a folk spirit-deity</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मुंजा; लोकपूजेतील एक देवता</p>
+  <div class="word-usage">
+    <div class="deva">गावाच्या वेशीजवळ मुंज्याचे स्थान असते.</div>
+    <div class="usage-iast">gāvācyā veśījaval̤a muṃjyāce sthāna asate.</div>
+    <div class="usage-meaning lang-en">Near the village gate stands the shrine of Munjya.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गावाच्या वेशीजवळ मुंज्याचे स्थान असते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">बनशंकरी</span>
+    <span class="word-iast">banaśaṃkarī</span>
+  </div>
+  <div><span class="word-grammar">proper noun; Banashankari, the forest goddess (a form of the Devi)</span></div>
+  <div class="word-form">In this shloka: बनशंकरी</div>
+  <p class="word-meaning lang-en">Banashankari; the goddess of the forest</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वनशंकरी देवी</p>
+  <div class="word-usage">
+    <div class="deva">बनशंकरी देवीचे मंदिर वनात वसलेले आहे.</div>
+    <div class="usage-iast">banaśaṃkarī devīce maṃdira vanāta vasaleleṃ āhe.</div>
+    <div class="usage-meaning lang-en">The temple of goddess Banashankari stands in the forest.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>बनशंकरी देवीचे मंदिर वनात वसलेले आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">नाणी</span>
+    <span class="word-iast">nāṇī</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi plural of नाणे (coin); here coins honoured as sacred objects</span></div>
+  <div class="word-form">In this shloka: नाणी</div>
+  <p class="word-meaning lang-en">coins (worshipped as sacred objects)</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>नाणी; पूजेत मानलेली नाणी</p>
+  <div class="word-usage">
+    <div class="deva">देवघरात जुनी नाणी ठेवून त्यांचे पूजन करतात.</div>
+    <div class="usage-iast">devagharāta junī nāṇī ṭhevūna tyāṃce pūjana karatāt.</div>
+    <div class="usage-meaning lang-en">Old coins are kept in the shrine and worshipped.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>देवघरात जुनी नाणी ठेवून त्यांचे पूजन करतात.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Nirupan reads this ovi as Ramdas&#x27;s inclusiveness: village gods, folk spirits and even coins find a place in archana, because the devotee&#x27;s bhava sanctifies the object. The closing word points to panchayatana-puja, the Smarta worship of five deities together, which gathers this diversity into one rite.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>निरूपणकार या ओवीत रामदासांची व्यापकता पाहतात: ग्रामदेवता, लोकदेवता आणि नाणी यांनाही अर्चनेत स्थान आहे, कारण भक्ताचा भावच वस्तूला पवित्र करतो. शेवटचा शब्द पंचायतनपूजेकडे निर्देश करतो — पाच देवतांचे एकत्र पूजन ही स्मार्त परंपरा या विविधतेला एका विधीत बांधते.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="dasbodh-dashak-04|5-7" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="ovi-5-6.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 6 (Samas 5)</div></a><a class="next" href="ovi-5-8.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 8 (Samas 5)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 168 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 168</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 168</span><span class="bl-mr lang-mr">श्लोक 168</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">करी वृत्ती जो संत तो संत जाणा ।<br>दुराशागुणे जो नव्हे दैन्यवाणा ॥<br>उपाधी देहेबुद्धीते वाढवीते ।<br>परी सज्जना केवि बाधू शके ते ॥१६८॥</div>
+  <div class="verse-iast">karī vṛttī jo saṃta to saṃta jāṇā । durāśāguṇe jo navhe dainyavāṇā ॥ upādhī dehebuddhīte vāḍhavīte । parī sajjanā kevi bādhū śake te ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Know him as a saint whose conduct is that of a saint. He who, through base craving, is never reduced to wretchedness — limiting adjuncts only increase body-consciousness in others, but how can they afflict the good man?</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>करी वृत्ती जो संत तो संत जाणा; ज्याची वृत्ती, ज्याचे वागणे संतासारखे आहे, त्यालाच संत जाणावे; वेषावरून नव्हे, वृत्तीवरून संत ओळखावा. दुराशागुणे जो नव्हे दैन्यवाणा; दुराशेच्या, वाईट इच्छांच्या गुणामुळे जो दैन्यवाणा, दीन झालेला नाही; ज्याला वासना दीन बनवू शकली नाही. उपाधी देहेबुद्धीते वाढवीते; उपाधी, बाह्य पदव्या आणि परिस्थिती देहबुद्धी वाढवतात. परी सज्जना केवि बाधू शके ते; पण सज्जनाला ते कसे बाधू शकतील? सज्जन उपाधींना भुलत नाही.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">वृत्ति</span>
+    <span class="word-iast">vṛttī</span>
+  </div>
+  <div><span class="word-grammar">feminine noun</span></div>
+  
+  <p class="word-meaning lang-en">mental disposition; settled mode of conduct</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वृत्ती; वागण्याचा कल</p>
+  <div class="word-usage">
+    <div class="deva">त्याची वृत्ति संतासारखी शांत आहे.</div>
+    <div class="usage-iast">tyācī vṛtti saṃtāsārkhī śānta āhe.</div>
+    <div class="usage-meaning lang-en">His disposition is calm like a saint&#x27;s.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्याची वृत्ती संतासारखी शांत आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">दुराशागुणे</span>
+    <span class="word-iast">durāśāguṇe</span>
+  </div>
+  <div><span class="word-grammar">compound (दुराशा + गुण) in instrumental sense</span></div>
+  
+  <p class="word-meaning lang-en">by the quality of base craving; through evil desire</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वाईट इच्छेच्या गुणामुळे</p>
+  <div class="word-usage">
+    <div class="deva">दुराशागुणे माणूस दीन होतो.</div>
+    <div class="usage-iast">durāśāguṇe māṇūsa dīna hoto.</div>
+    <div class="usage-meaning lang-en">Through base craving a person becomes wretched.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वाईट इच्छेमुळे माणूस दीन होतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">दैन्यवाणा</span>
+    <span class="word-iast">dainyavāṇā</span>
+  </div>
+  <div><span class="word-grammar">adjective (दैन्य + -वान, possessing); &#x27;become wretched&#x27;</span></div>
+  
+  <p class="word-meaning lang-en">reduced to wretchedness, miserable</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दीन झालेला</p>
+  <div class="word-usage">
+    <div class="deva">भिकाऱ्याप्रमाणे दैन्यवाणा होऊ नये.</div>
+    <div class="usage-iast">bhikāṛyāpramāṇe dainyavāṇā hoūṃ naye.</div>
+    <div class="usage-meaning lang-en">One should not become wretched like a beggar.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>भिकाऱ्यासारखा दीन होऊ नये.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">उपाधी</span>
+    <span class="word-iast">upādhī</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit tatsama, feminine noun; Vedantic technical term</span></div>
+  
+  <p class="word-meaning lang-en">limiting adjunct; external condition (rank, possessions, body) that conditions the self</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>उपाधी; बाह्य मर्यादा घालणारी गोष्ट</p>
+  <div class="word-usage">
+    <div class="deva">पदाच्या उपाधी माणसाला बदलतात.</div>
+    <div class="usage-iast">padācyā upādhī māṇasālā badalatāta.</div>
+    <div class="usage-meaning lang-en">The adjuncts of office change a person.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पदाच्या उपाधी माणसाला बदलतात.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">केवि</span>
+    <span class="word-iast">kevi</span>
+  </div>
+  <div><span class="word-grammar">archaic interrogative adverb; modern कसे</span></div>
+  
+  <p class="word-meaning lang-en">how?</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>कसे?</p>
+  <div class="word-usage">
+    <div class="deva">केवि शक्य आहे हे?</div>
+    <div class="usage-iast">kevi śakya āhe he?</div>
+    <div class="usage-meaning lang-en">How is this possible?</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हे कसे शक्य आहे?</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Traditional commentators take the opening as Ramdas&#x27;s test of sainthood: not dress, sect, or speech, but वृत्ती — the settled turn of conduct. दुराशागुणे नव्हे दैन्यवाणा is glossed as freedom from the beggary of desire: the saint wants nothing, hence nothing can make him wretched. The closing is read as the fruit of the whole series: upadhis fatten deha-buddhi in others, but the sajjana, established in atma-buddhi, cannot be touched by them.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पारंपरिक टीकाकार सुरुवातीची ओळ रामदासांची संतपरीक्षा मानतात: वेष, पंथ किंवा बोलणे नव्हे, तर वृत्ती; वागण्याचा स्थिर झालेला कल हाच निकष. दुराशागुणे नव्हे दैन्यवाणा याचा अर्थ निरूपणात इच्छेच्या भिकारीपणातून मुक्ती सांगितला जातो: संताला कशाचीच इच्छा नाही, म्हणून कशानेही त्याला दीन बनवता येत नाही. शेवट संपूर्ण मालिकेचे फळ म्हणून वाचला जातो: उपाधी इतरांची देहबुद्धी वाढवतात, पण आत्मबुद्धीत स्थिर झालेल्या सज्जनाला त्या स्पर्शही करू शकत नाहीत.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|168" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-167.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 167</div></a><a class="next" href="shloka-169.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 169</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

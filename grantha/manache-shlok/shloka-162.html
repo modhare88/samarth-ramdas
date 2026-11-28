@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 162 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 162</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 162</span><span class="bl-mr lang-mr">श्लोक 162</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">अहंतागुणे नीति सांडी विवेकी ।<br>अनीतीबळे श्लाघ्यता सर्व लोकी ॥<br>परी अंतरी सर्वही साक्ष येते ।<br>प्रमाणांतरे बुद्धि सांडूनि जाते ॥१६२॥</div>
+  <div class="verse-iast">ahaṃtāguṇe nīti sāṃḍī vivekī । anītībaḷe ślāghyatā sarva lokī ॥ parī aṃtarī sarvahī sākṣa yete । pramāṇāṃtare buddhi sāṃḍūni jāte ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Through the quality of ego even the discerning abandon morality; by the force of immorality they seek praise in all the world. But inwardly, all becomes a witness against them; weighed by the standard of proof, the intellect slips away from such conduct.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>अहंतागुणे नीति सांडी विवेकी; अहंकारामुळे विवेकी माणूससुद्धा नीतीचा त्याग करतो. अनीतीबळे श्लाघ्यता सर्व लोकी; अनीतीच्या बळावर तो सर्व लोकांत श्लाघ्यता, स्तुती मिळवू पाहतो. परी अंतरी सर्वही साक्ष येते; पण आतून सगळे त्याच्याविरुद्ध साक्ष देते; सदसद्विवेकबुद्धी गप्प राहत नाही. प्रमाणांतरे बुद्धि सांडूनि जाते; पुराव्याने, युक्तीने तपासले असता बुद्धीच असे वागणे सोडून देते. अहंकाराचा हा स्वभाव ओळखून सावध राहा, असा इशारा आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">श्लाघ्यता</span>
+    <span class="word-iast">ślāghyatā</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit abstract noun (श्लाघ्य + ता); feminine</span></div>
+  
+  <p class="word-meaning lang-en">praiseworthiness; the seeking of praise, fame</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>स्तुतीची हाव; कीर्तीची इच्छा</p>
+  <div class="word-usage">
+    <div class="deva">श्लाघ्यता माणसाला अनीतीकडे नेते.</div>
+    <div class="usage-iast">ślāghyatā māṇasālā anītīkaḍe nete.</div>
+    <div class="usage-meaning lang-en">Craving for praise leads a person toward immorality.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>स्तुतीची हाव माणसाला अनीतीकडे नेते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">साक्ष</span>
+    <span class="word-iast">sākṣa</span>
+  </div>
+  <div><span class="word-grammar">feminine noun; in साक्ष येते, &#x27;becomes a witness, testifies&#x27;</span></div>
+  
+  <p class="word-meaning lang-en">witness, testimony (here, of conscience)</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>साक्ष; साक्षीदार</p>
+  <div class="word-usage">
+    <div class="deva">त्याचे अंतःकरणच त्याच्याविरुद्ध साक्ष देते.</div>
+    <div class="usage-iast">tyāce antaḥkaraṇaca tyācyāviruddha sākṣa dete.</div>
+    <div class="usage-meaning lang-en">His own conscience testifies against him.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>त्याचे अंतःकरणच त्याच्याविरुद्ध साक्ष देते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">प्रमाणांतरे</span>
+    <span class="word-iast">pramāṇāṃtare</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound in locative/instrumental sense (प्रमाण + अंतरे); &#x27;by the weighing of evidence&#x27;</span></div>
+  
+  <p class="word-meaning lang-en">through the standard of proof; by rational weighing</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पुराव्याच्या कसोटीने; प्रमाणाने तपासता</p>
+  <div class="word-usage">
+    <div class="deva">प्रमाणांतरे पाहता त्याचे म्हणणे टिकत नाही.</div>
+    <div class="usage-iast">pramāṇāṃtare pāhatā tyāce mhaṇaṇe ṭikata nāhī.</div>
+    <div class="usage-meaning lang-en">Weighed by evidence, his claim does not hold.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पुराव्याने तपासता त्याचे म्हणणे टिकत नाही.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सांडूनि</span>
+    <span class="word-iast">sāṃḍūni</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi absolutive of सांडणे (to abandon); archaic for modern सोडून</span></div>
+  <div class="word-form">In this shloka: सांडूनि</div>
+  <p class="word-meaning lang-en">having abandoned, giving up</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सोडून</p>
+  <div class="word-usage">
+    <div class="deva">वाईट संगत सांडूनि द्यावी.</div>
+    <div class="usage-iast">vāīṭa saṅgata sāṃḍūni dyāvī.</div>
+    <div class="usage-meaning lang-en">Bad company should be given up.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वाईट संगत सोडून द्यावी.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Traditional commentators find here a complete moral psychology: ego first corrupts conduct (नीति सांडी), then seeks applause for the corruption (श्लाघ्यता) — but the inner witness cannot be bribed, साक्ष येते. The last line is glossed as the office of viveka itself: when evidence is honestly weighed, the intellect abandons the ego&#x27;s project on its own. Nirupan often quotes this shloka against the excuse that &#x27;everyone does it&#x27; — the praise of the world never silences the inner witness.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पारंपरिक टीकाकार येथे संपूर्ण नैतिक मानसशास्त्र पाहतात: अहंकार आधी आचरण बिघडवतो, नीति सांडी; मग त्या बिघाडासाठीच टाळ्या मागतो, श्लाघ्यता; पण आतील साक्षीदाराला लाच देता येत नाही, साक्ष येते. शेवटची ओळ विवेकाचेच काम म्हणून स्पष्ट केली जाते: पुरावा प्रामाणिकपणे तोलला गेला की बुद्धी स्वतःहून अहंकाराचा प्रकल्प सोडून देते. &#x27;सगळेच असे करतात&#x27; या सबबीविरुद्ध हा श्लोक निरूपणात नेहमी उद्धृत होतो; लोकांची श्लाघ्यता अंतर्यामीला गप्प करू शकत नाही.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|162" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-161.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 161</div></a><a class="next" href="shloka-163.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 163</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbodh — Dashak 7: Chauda Brahma 37 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Dasbodh — Dashak 7: Chauda Brahma</a><span>&rsaquo;</span><span class="here">Ovi 37 (Samas 10)</span>
+</div>
+<h1><span class="bl-en lang-en">Ovi 37 (Samas 10)</span><span class="bl-mr lang-mr">ओवी 37 (समास 10)</span></h1>
+<p class="meta">Dasbodh — Dashak 7: Chauda Brahma &middot; <span class="deva">दासबोध — दशक ७ : चौदा ब्रह्मांचा</span></p>
+<div class="metre">Chandas &middot; <span class="deva">ओवी</span> (ovī)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">गुरुभजनाचेनि आधारें<br>निरूपणाचेनि विचारें<br>क्रियाशुद्ध निर्धारें<br>पाविजे पद</div>
+  <div class="verse-iast">gurubhajanāceni ādhāreṃ nirūpaṇāceni vicāreṃ kriyāśuddha nirdhāreṃ pāvije pada</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>By the support of the guru&#x27;s worship, by the inquiry of exposition, and by the resolve of pure action, the supreme state is attained.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>गुरुभजनाच्या आधारें, निरूपणाच्या विचारें आणि क्रियाशुद्ध निर्धारें पद पाविजे; सद्गुरूंच्या भजनाच्या आधाराने, निरूपणाच्या विचाराने आणि शुद्ध क्रियेच्या निश्चयाने परमपद प्राप्त होते. तीन साधने येथे सांगितली आहेत: भजन, विचार आणि शुद्ध आचरण. तिन्ही एकत्र आली की मुक्तीचे पद लाभते, असा रामदासांचा निष्कर्ष आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">आधारें</span>
+    <span class="word-iast">ādhāreṃ</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi instrumental of आधार (support, foundation)</span></div>
+  <div class="word-form">In this shloka: आधारें</div>
+  <p class="word-meaning lang-en">by the support; by the foundation</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आधाराने</p>
+  <div class="word-usage">
+    <div class="deva">गुरुभजनाच्या आधारें साधक पद पावतो.</div>
+    <div class="usage-iast">gurubhajanācyā ādhāreṃ sādhaka pada pāvato.</div>
+    <div class="usage-meaning lang-en">By the support of guru-worship the seeker attains the state.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गुरुभजनाच्या आधाराने साधक पद पावतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">विचारें</span>
+    <span class="word-iast">vicāreṃ</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi instrumental of विचार (thought, inquiry)</span></div>
+  <div class="word-form">In this shloka: विचारें</div>
+  <p class="word-meaning lang-en">by inquiry; by reflection</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>विचाराने</p>
+  <div class="word-usage">
+    <div class="deva">निरूपणाच्या विचारें संशय नष्ट होतो.</div>
+    <div class="usage-iast">nirūpaṇācyā vicāreṃ saṃśaya naṣṭa hoto.</div>
+    <div class="usage-meaning lang-en">By the inquiry of exposition, doubt is destroyed.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>निरूपणाच्या विचाराने संशय नष्ट होतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">क्रियाशुद्ध</span>
+    <span class="word-iast">kriyāśuddhi</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound (kriyā + śuddha), feminine; purity of action</span></div>
+  
+  <p class="word-meaning lang-en">purity of action</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>क्रियाशुद्धी; आचरणाची शुद्धता</p>
+  <div class="word-usage">
+    <div class="deva">क्रियाशुद्धीने साधना स्थिर होते.</div>
+    <div class="usage-iast">kriyāśuddhīne sādhanā sthira hote.</div>
+    <div class="usage-meaning lang-en">By purity of action, practice becomes steady.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>क्रियाशुद्धीने साधना स्थिर होते.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Nirupan reads the triad as the Dasbodh&#x27;s sadhana in one line: bhajan (devotion) gives the support, nirupana-vichara (inquiry) gives the understanding, and kriya-shuddhi (purity of action) gives the resolve. No one leg suffices alone; the three together carry the seeker to the supreme state.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>निरूपणात ही त्रिकुटी दासबोधाची साधना एका ओळीत सांगते, असे मानले जाते: भजन हा आधार, निरूपणाचा विचार हे ज्ञान आणि क्रियाशुद्धी हा निश्चय. एकटे एकही अंग पुरेसे नाही; तिन्ही एकत्र आली की साधक परमपदाला पोहोचतो, असे टीकाकार सांगतात.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="dasbodh-dashak-07|10-37" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="ovi-10-36.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 36 (Samas 10)</div></a><a class="next" href="ovi-10-38.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 38 (Samas 10)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

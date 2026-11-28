@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbodh — Dashak 7: Chauda Brahma 13 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Dasbodh — Dashak 7: Chauda Brahma</a><span>&rsaquo;</span><span class="here">Ovi 13 (Samas 10)</span>
+</div>
+<h1><span class="bl-en lang-en">Ovi 13 (Samas 10)</span><span class="bl-mr lang-mr">ओवी 13 (समास 10)</span></h1>
+<p class="meta">Dasbodh — Dashak 7: Chauda Brahma &middot; <span class="deva">दासबोध — दशक ७ : चौदा ब्रह्मांचा</span></p>
+<div class="metre">Chandas &middot; <span class="deva">ओवी</span> (ovī)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">उत्तरायण तें उत्तम<br>दक्षिणायन तें अधम<br>हा संदेहीं वसे भ्रम<br>साधु तो निःसंदेही</div>
+  <div class="verse-iast">uttarāyaṇa teṃ uttama dakṣiṇāyana teṃ adhama hā saṃdehīṃ vase bhrama sādhu to niḥsaṃdehī</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>&#x27;The northern course of the sun is best, the southern course is low&#x27; — this delusion dwells in doubt. The saint, however, is free of all doubt.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>उत्तरायण उत्तम आणि दक्षिणायन अधम, अशी लोकांची धारणा आहे. मरण उत्तरायणात आले तर सद्गती मिळते, असे मानले जाते. पण रामदास म्हणतात: हा भ्रम संदेहात वसतो; अज्ञानातून निर्माण झालेली ही कल्पना आहे. साधू निःसंदेही असतो; त्याला काळाविषयी कोणताही संशय नसतो. त्याच्या मुक्तीला उत्तरायण किंवा दक्षिणायन काहीही फरक पाडत नाही.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">उत्तरायण</span>
+    <span class="word-iast">uttarāyaṇa</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit neuter noun (uttara + ayana); the sun&#x27;s northern course (mid-December to mid-June)</span></div>
+  
+  <p class="word-meaning lang-en">the sun&#x27;s northern course; the auspicious half of the year</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>उत्तरायण; सूर्याचा उत्तरेकडील प्रवास</p>
+  <div class="word-usage">
+    <div class="deva">उत्तरायणात मरण शुभ मानले जाते.</div>
+    <div class="usage-iast">uttarāyaṇāta maraṇa śubha mānaleṃ jāte.</div>
+    <div class="usage-meaning lang-en">Death in the northern course is considered auspicious.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>उत्तरायणात मरण शुभ मानले जाते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">दक्षिणायन</span>
+    <span class="word-iast">dakṣiṇāyana</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit neuter noun (dakṣiṇa + ayana); the sun&#x27;s southern course</span></div>
+  
+  <p class="word-meaning lang-en">the sun&#x27;s southern course</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दक्षिणायन; सूर्याचा दक्षिणेकडील प्रवास</p>
+  <div class="word-usage">
+    <div class="deva">दक्षिणायनाला लोक अशुभ मानतात.</div>
+    <div class="usage-iast">dakṣiṇāyanālā loka aśubha mānātāt.</div>
+    <div class="usage-meaning lang-en">People consider the southern course inauspicious.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दक्षिणायनाला लोक अशुभ मानतात.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">निःसंदेही</span>
+    <span class="word-iast">niḥsaṃdehī</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit adjective (nis + saṃdeha); free of doubt</span></div>
+  
+  <p class="word-meaning lang-en">free of doubt; undoubting</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>निःसंदेह; संशयरहित</p>
+  <div class="word-usage">
+    <div class="deva">साधू निःसंदेही असतो, त्याला काळाचे भय नसते.</div>
+    <div class="usage-iast">sādhū niḥsaṃdehī asato, tyālā kāḷāce bhaya nasate.</div>
+    <div class="usage-meaning lang-en">The saint is free of doubt; he has no fear of time.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>साधू निःसंदेह असतो, त्याला काळाचे भय नसते.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The reference is to the Gita&#x27;s teaching (8.23–26) on the bright and dark paths after death. Traditional nirupan explains that those verses concern the still-bound traveller; the jnani, having realized the Self here and now, is beyond both paths — hence &#x27;free of doubt&#x27; where others live in it.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>हा संदर्भ गीतेच्या शुक्ल-कृष्णगतीच्या उपदेशाचा (८.२३–२६) आहे. पारंपरिक निरूपण स्पष्ट करते: ते श्लोक बद्ध प्रवाशाविषयी आहेत; ज्ञानी मात्र येथेच आत्मा जाणल्यामुळे दोन्ही मार्गांच्या पलीकडे गेला आहे. म्हणून इतर जेथे संशयात जगतात, तेथे साधू निःसंदेह असतो, असे टीकाकार सांगतात.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="dasbodh-dashak-07|10-13" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="ovi-10-12.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 12 (Samas 10)</div></a><a class="next" href="ovi-10-14.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 14 (Samas 10)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

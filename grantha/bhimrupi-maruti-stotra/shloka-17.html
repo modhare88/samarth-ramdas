@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhimrupi Maruti Stotra 17 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Bhimrupi Maruti Stotra</a><span>&rsaquo;</span><span class="here">Shloka 17</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 17</span><span class="bl-mr lang-mr">श्लोक 17</span></h1>
+<p class="meta">Bhimrupi Maruti Stotra &middot; <span class="deva">भीमरूपी मारुती स्तोत्र</span></p>
+<div class="metre">Chandas &middot; <span class="deva">अनुष्टुभ्</span> (anuṣṭubh)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">रामदासी अग्रगण्यू ।<br>कपिकुळासि मंडणू ॥<br>रामरूपी अंतरात्मा ।<br>दर्शने दोष नासती ॥१७॥</div>
+  <div class="verse-iast">rāmadāsī agragaṇyū । kapikuḷāsi maṃḍaṇū ॥ rāmarūpī aṃtarātmā । darśane doṣa nāsatī ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Foremost among the servants of Rama, the ornament of the monkey clan, the inner Self in the form of Rama himself — by his darshan, by the blessed sight of him, faults perish and the devotee is freed from every blemish.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>रामदासी अग्रगण्यू म्हणजे रामाच्या सेवकांत अग्रगण्य; कपिकुळासि मंडणू म्हणजे वानरकुलाचा अलंकार; रामरूपी अंतरात्मा म्हणजे रामरूप झालेला अंतरात्मा; दर्शने दोष नासती म्हणजे दर्शनाने दोष नष्ट होतात. शेवटचा श्लोक हनुमंताचे सेवकत्व व त्याच्या दर्शनाचे फळ सांगून स्तोत्र संपवितो; सेवक हाच स्वामीच्या रूपाचा अलंकार आहे. रामदासी म्हणजे रामाचा दास; अग्रगण्यू म्हणजे दासांत अग्रगण्य. रामरूपी अंतरात्मा म्हणजे त्याच्या अंतरीं रामच वसतो. केवळ दर्शनानें दोष नष्ट होतात; हेंच स्तोत्राचे शेवटचे वचन आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">अग्रगण्यू</span>
+    <span class="word-iast">agragaṇyū</span>
+  </div>
+  <div><span class="word-grammar">compound noun; अग्र + गण्य, अग्रगण्य, सर्वांत पुढील</span></div>
+  <div class="word-form">In this shloka: अग्रगण्यू</div>
+  <p class="word-meaning lang-en">foremost, chief among</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अग्रगण्य, सर्वांत पुढील</p>
+  <div class="word-usage">
+    <div class="deva">अग्रगण्यू सेवक म्हणून हनुमंताचे नाव घेतले जाते.</div>
+    <div class="usage-iast">agragaṇyū sevaka mhaṇūna hanumaṃtāce nāva ghetale jāte.</div>
+    <div class="usage-meaning lang-en">Hanuman&#x27;s name is taken as the foremost of servants.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अग्रगण्य सेवक म्हणून हनुमंताचे नाव घेतले जाते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">कपिकुळासि</span>
+    <span class="word-iast">kapikuḷāsi</span>
+  </div>
+  <div><span class="word-grammar">compound noun; कपि + कुळ, वानरकुल</span></div>
+  <div class="word-form">In this shloka: कपिकुळासि</div>
+  <p class="word-meaning lang-en">of the monkey clan</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वानरकुलाचा</p>
+  <div class="word-usage">
+    <div class="deva">कपिकुळासि भूषण हनुमंत वानरांत श्रेष्ठ मानला जातो.</div>
+    <div class="usage-iast">kapikuḷāsi bhūṣaṇa hanumaṃta vānarāṃta śreṣṭha mānalā jāto.</div>
+    <div class="usage-meaning lang-en">Hanuman, the jewel of the monkey clan, is held the greatest among monkeys.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वानरकुलाचे भूषण हनुमंत वानरांत श्रेष्ठ मानला जातो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">मंडणू</span>
+    <span class="word-iast">maṃḍaṇū</span>
+  </div>
+  <div><span class="word-grammar">noun; मंडण, अलंकार</span></div>
+  <div class="word-form">In this shloka: मंडणू</div>
+  <p class="word-meaning lang-en">ornament, adornment</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अलंकार, भूषण</p>
+  <div class="word-usage">
+    <div class="deva">मंडणू म्हणून तो कुलाला शोभा देतो.</div>
+    <div class="usage-iast">maṃḍaṇū mhaṇūna to kulālā śobhā deto.</div>
+    <div class="usage-meaning lang-en">As an ornament he lends lustre to his clan.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अलंकार म्हणून तो कुलाला शोभा देतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">रामरूपी</span>
+    <span class="word-iast">rāmarūpī</span>
+  </div>
+  <div><span class="word-grammar">compound adjective; राम + रूपी, रामरूप असलेला</span></div>
+  <div class="word-form">In this shloka: रामरूपी</div>
+  <p class="word-meaning lang-en">in the form of Rama</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>रामरूप असलेला</p>
+  <div class="word-usage">
+    <div class="deva">रामरूपी अंतरात्मा हनुमंताच्या हृदयात वसतो.</div>
+    <div class="usage-iast">rāmarūpī aṃtarātmā hanumaṃtācyā hṛdayāta vasato.</div>
+    <div class="usage-meaning lang-en">The inner Self in Rama&#x27;s form dwells in Hanuman&#x27;s heart.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>रामरूप अंतरात्मा हनुमंताच्या हृदयात वसतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">अंतरात्मा</span>
+    <span class="word-iast">aṃtarātmā</span>
+  </div>
+  <div><span class="word-grammar">compound noun; अंतर् + आत्मा, आंतरिक आत्मा</span></div>
+  <div class="word-form">In this shloka: अंतरात्मा</div>
+  <p class="word-meaning lang-en">inner Self</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आंतरिक आत्मा</p>
+  <div class="word-usage">
+    <div class="deva">अंतरात्मा शुद्ध झाला की मन शांत होते.</div>
+    <div class="usage-iast">aṃtarātmā śuddha jhālā kī mana śāṃta hote.</div>
+    <div class="usage-meaning lang-en">When the inner Self is purified, the mind grows calm.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अंतरात्मा शुद्ध झाला की मन शांत होते.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The closing verse returns to service: Hanuman is foremost among Rama&#x27;s servants and the ornament of the monkey clan, yet his inner Self is Rama&#x27;s own form. The stotra ends where Ramdas&#x27;s teaching always ends — in darshan, by which faults perish.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>शेवटचा श्लोक सेवेवर येऊन थांबतो: हनुमंत रामाच्या सेवकांत अग्रगण्य आहे, वानरकुलाचा अलंकार आहे, तरी त्याचा अंतरात्मा रामरूपच आहे. स्तोत्र दर्शनावर संपतें — दर्शनानें दोष नष्ट होतात; रामदासांचे शिकवण येथेंच येते.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="bhimrupi-maruti-stotra|17" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-16.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 16</div></a><a class="next" href="../../grantha/dasbodh/index.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Dasbodh</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

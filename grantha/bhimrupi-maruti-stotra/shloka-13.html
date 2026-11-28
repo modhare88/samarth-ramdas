@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhimrupi Maruti Stotra 13 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Bhimrupi Maruti Stotra</a><span>&rsaquo;</span><span class="here">Shloka 13</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 13</span><span class="bl-mr lang-mr">श्लोक 13</span></h1>
+<p class="meta">Bhimrupi Maruti Stotra &middot; <span class="deva">भीमरूपी मारुती स्तोत्र</span></p>
+<div class="metre">Chandas &middot; <span class="deva">अनुष्टुभ्</span> (anuṣṭubh)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">आरक्त देखिले डोळा ।<br>ग्रासिले सूर्यमंडळा ॥<br>वाढतां वाढतां वाढे ।<br>भेदिले शून्यमंडळा ॥१३॥</div>
+  <div class="verse-iast">ārakta dekhile ḍoḷā । grāsile sūryamaṃḍaḷā ॥ vāḍhatāṃ vāḍhatāṃ vāḍhe । bhedile śūnyamaṃḍaḷā ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>With reddened eyes he saw the sun and swallowed its orb, mistaking it for a fruit. Growing and growing, ever greater, he pierced the sphere of the void and rose beyond it, while the gods looked on in wonder and fear.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>आरक्त देखिले डोळा म्हणजे लाल डोळ्यांनी पाहिले; ग्रासिले सूर्यमंडळा म्हणजे सूर्याचे मंडळ गिळले. बालहनुमंताने सूर्याला फळ समजून गिळल्याची प्रसिद्ध कथा येथे आहे. वाढतां वाढतां वाढे म्हणजे वाढत वाढत तो मोठा होत गेला; भेदिले शून्यमंडळा म्हणजे शून्याच्या मंडळाला भेदले. आरक्त डोळे म्हणजे भुकेची व उत्सुकतेची लालिमा आहे. वाढतां वाढतां वाढे म्हणजे त्याचे रूप वाढतच गेलें; शून्यमंडळ भेदणें म्हणजे आकाशाच्या पलीकडे जाणें. सूर्य गिळणें ही बाललीला आहे; ती हनुमंताच्या निर्भयतेची व सामर्थ्याची खूण आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">आरक्त</span>
+    <span class="word-iast">ārakta</span>
+  </div>
+  <div><span class="word-grammar">adjective; आ + रक्त, लाल झालेला</span></div>
+  <div class="word-form">In this shloka: आरक्त</div>
+  <p class="word-meaning lang-en">reddened, flushed red</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>लाल झालेला</p>
+  <div class="word-usage">
+    <div class="deva">आरक्त डोळ्यांनी त्याने सूर्याकडे पाहिले.</div>
+    <div class="usage-iast">ārakta ḍoḷyāṃnī tyāne sūryākaḍe pāhile.</div>
+    <div class="usage-meaning lang-en">With reddened eyes he looked at the sun.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>लाल झालेल्या डोळ्यांनी त्याने सूर्याकडे पाहिले.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">ग्रासिले</span>
+    <span class="word-iast">grāsile</span>
+  </div>
+  <div><span class="word-grammar">verb, past of ग्रासणे; गिळले</span></div>
+  <div class="word-form">In this shloka: ग्रासिले</div>
+  <p class="word-meaning lang-en">swallowed, devoured</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गिळले</p>
+  <div class="word-usage">
+    <div class="deva">ग्रासिले सूर्याला पाहून देवही घाबरले.</div>
+    <div class="usage-iast">grāsile sūryālā pāhūna devahī ghābarale.</div>
+    <div class="usage-meaning lang-en">Seeing the sun swallowed, even the gods were afraid.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गिळलेला सूर्य पाहून देवही घाबरले.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सूर्यमंडळा</span>
+    <span class="word-iast">sūryamaṃḍaḷā</span>
+  </div>
+  <div><span class="word-grammar">compound noun; सूर्य + मंडळ, सूर्याचे मंडळ</span></div>
+  <div class="word-form">In this shloka: सूर्यमंडळा</div>
+  <p class="word-meaning lang-en">the orb of the sun</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सूर्याचे मंडळ, सूर्यबिंब</p>
+  <div class="word-usage">
+    <div class="deva">सूर्यमंडळा पाहताच बाळाला भूक लागली.</div>
+    <div class="usage-iast">sūryamaṃḍaḷā pāhatāca bāḷālā bhūka lāgalī.</div>
+    <div class="usage-meaning lang-en">At the sight of the sun&#x27;s orb the child felt hungry.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सूर्याचे मंडळ पाहताच बाळाला भूक लागली.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">भेदिले</span>
+    <span class="word-iast">bhedile</span>
+  </div>
+  <div><span class="word-grammar">verb, past of भेदणे; भेदले, पार केले</span></div>
+  <div class="word-form">In this shloka: भेदिले</div>
+  <p class="word-meaning lang-en">pierced, broke through</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>भेदले, पार केले</p>
+  <div class="word-usage">
+    <div class="deva">भेदिले शून्याला जाऊन तो परत आला.</div>
+    <div class="usage-iast">bhedile śūnyālā jāūna to parata ālā.</div>
+    <div class="usage-meaning lang-en">He went through the void and returned.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>शून्य भेदून जाऊन तो परत आला.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">शून्यमंडळा</span>
+    <span class="word-iast">śūnyamaṃḍaḷā</span>
+  </div>
+  <div><span class="word-grammar">compound noun; शून्य + मंडळ, आकाशाचे मंडळ</span></div>
+  <div class="word-form">In this shloka: शून्यमंडळा</div>
+  <p class="word-meaning lang-en">the sphere of the void</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>शून्याचे मंडळ, आकाश</p>
+  <div class="word-usage">
+    <div class="deva">शून्यमंडळा पलीकडे काय आहे, हें कोणालाच ठाऊक नाही.</div>
+    <div class="usage-iast">śūnyamaṃḍaḷā palīkaḍe kāya āhe, heṃ koṇālāca ṭhāūka nāhī.</div>
+    <div class="usage-meaning lang-en">No one knows what lies beyond the sphere of the void.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>शून्यमंडळाच्या पलीकडे काय आहे, हें कोणालाच ठाऊक नाही.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The childhood feat of swallowing the sun is one of the best-loved Hanuman tales: the infant mistook the sun for a fruit. The red eyes are the mark of that hunger, and the growth that pierced the void is the same mahima of verses 11–12.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>सूर्य गिळण्याची बाललीला हनुमंताच्या कथांतील सर्वांत प्रिय कथा आहे: बाळाने सूर्याला फळ समजून गिळले. लाल डोळे ही त्या भुकेची खूण आहे; शून्य भेदणारी वाढ हीच अकराव्या-बाराव्या श्लोकांतील महिमा आहे.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="bhimrupi-maruti-stotra|13" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-12.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 12</div></a><a class="next" href="shloka-14.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 14</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

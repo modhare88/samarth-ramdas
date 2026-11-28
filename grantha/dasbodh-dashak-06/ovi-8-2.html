@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbodh — Dashak 6: Deva-shodhan 2 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Dasbodh — Dashak 6: Deva-shodhan</a><span>&rsaquo;</span><span class="here">Ovi 2 (Samas 8)</span>
+</div>
+<h1><span class="bl-en lang-en">Ovi 2 (Samas 8)</span><span class="bl-mr lang-mr">ओवी 2 (समास 8)</span></h1>
+<p class="meta">Dasbodh — Dashak 6: Deva-shodhan &middot; <span class="deva">दासबोध — दशक ६ : देवशोधन</span></p>
+<div class="metre">Chandas &middot; <span class="deva">ओवी</span> (ovī)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">देखिलें तें सत्यचि मानावें<br>हें ज्ञात्याचें देखणें नव्हे<br>जड मूढ अज्ञान जीवें<br>हें सत्य मानिजे</div>
+  <div class="verse-iast">dekhileṃ teṃ satyaci mānāveṃ heṃ jñātyāceṃ dekhaṇeṃ navhe jaḍa mūḍha ajñāna jīveṃ heṃ satya mānije</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Whatever is seen must be held as true — but this is not the seeing of a knower. It is the dull, deluded, ignorant jiva who holds this seen world to be real.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>गुरु म्हणतात: जे दिसले ते सत्यच मानावे, असे अज्ञानी जीव समजतो. पण हे ज्ञात्याचे पाहणे नव्हे. ज्ञानी पुरुषही डोळ्यांनी तेच जग पाहतो; फरक डोळ्यांत नसून जाणिवेत आहे. जड, मूढ आणि अज्ञानाने ग्रस्त जीव दृश्याला सत्य मानतो, कारण त्याची बुद्धी देहाशी आणि इंद्रियांशी जखडलेली आहे. ज्ञानी मात्र पाहतोही आणि त्याच वेळी त्याच्या मिथ्यत्वाचे ज्ञानही ठेवतो. पाहणे आणि सत्य मानणे या दोन वेगळ्या गोष्टी आहेत, हे येथे स्पष्ट केले आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">देखणें</span>
+    <span class="word-iast">dekhaṇeṃ</span>
+  </div>
+  <div><span class="word-grammar">verbal noun from देखणे (to see); the act or manner of seeing</span></div>
+  <div class="word-form">In this shloka: देखणें</div>
+  <p class="word-meaning lang-en">seeing; the way of seeing</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>पाहणे; पाहण्याची रीत</p>
+  <div class="word-usage">
+    <div class="deva">ज्ञान्याचे देखणें अज्ञान्यापेक्षा वेगळे असते.</div>
+    <div class="usage-iast">jñānyāce dekhaṇeṃ ajñānyāpekṣā vegaleṃ asate.</div>
+    <div class="usage-meaning lang-en">The knower&#x27;s way of seeing differs from the ignorant person&#x27;s.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>ज्ञान्याचे पाहणे अज्ञान्यापेक्षा वेगळे असते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">ज्ञात्याचें</span>
+    <span class="word-iast">jñātyāceṃ</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi genitive of ज्ञाता (knower); modern ज्ञात्याचे</span></div>
+  <div class="word-form">In this shloka: ज्ञात्याचें</div>
+  <p class="word-meaning lang-en">of the knower</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>ज्ञात्याचे; जाणणाऱ्याचे</p>
+  <div class="word-usage">
+    <div class="deva">ज्ञात्याचें मत अनुभवावर आधारलेले असते.</div>
+    <div class="usage-iast">jñātyāceṃ mata anubhavāvara ādhāralelēṃ asate.</div>
+    <div class="usage-meaning lang-en">The knower&#x27;s view rests on experience.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>ज्ञात्याचे मत अनुभवावर आधारलेले असते.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">मानिजे</span>
+    <span class="word-iast">mānije</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi passive present of मानणे (to hold, consider); modern मानले जाते</span></div>
+  <div class="word-form">In this shloka: मानिजे</div>
+  <p class="word-meaning lang-en">is held; is considered</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मानले जाते</p>
+  <div class="word-usage">
+    <div class="deva">दृश्य जग सत्य मानिजे, पण ते मिथ्या आहे.</div>
+    <div class="usage-iast">dṛśya jaga satya mānije, paṇa te mithyā āhe.</div>
+    <div class="usage-meaning lang-en">The visible world is held to be true, but it is false.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>दृश्य जग सत्य मानले जाते, पण ते मिथ्या आहे.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Commentators stress the distinction between the jnani&#x27;s and the ajnani&#x27;s seeing: the eyes report the same world to both, but the knower sees it as appearance while the ignorant one takes appearance for substance. The fault lies not in seeing but in the conclusion drawn from it.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>टीकाकार ज्ञानी आणि अज्ञानी यांच्या पाहण्यातील भेदावर भर देतात: डोळे दोघांनाही तेच जग दाखवतात; पण ज्ञानी त्याला आभास म्हणून पाहतो, तर अज्ञानी आभासालाच वस्तु समजतो. दोष पाहण्यात नसून त्यावरून काढलेल्या निष्कर्षात आहे, असे निरूपण सांगते.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="dasbodh-dashak-06|8-2" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="ovi-8-1.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Ovi 1 (Samas 8)</div></a><a class="next" href="ovi-8-3.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Ovi 3 (Samas 8)</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

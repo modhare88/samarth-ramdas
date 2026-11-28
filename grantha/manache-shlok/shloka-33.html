@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 33 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 33</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 33</span><span class="bl-mr lang-mr">श्लोक 33</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">वसे मेरुमांदार हे सृष्टिलीला ।<br>शशी सूर्य तारांगणे मेघमाळा ॥<br>चिरंजीव केले जनीं दास दोन्ही ।<br>नुपेक्षी कदा राम दासाभिमानी ॥३३॥</div>
+  <div class="verse-iast">vase merumāṃdāra he sṛṣṭilīlā । śaśī sūrya tārāṃgaṇe meghamāḷā ॥ ciraṃjīva kele janīṃ dāsa donhī । nupekṣī kadā rāma dāsābhimānī ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>Meru and Mandara stand firm — such is the play of creation: the moon, the sun, the host of stars, the banks of clouds. His two servants he made deathless in this world. Rama, who bears a loving pride toward his servants, never forsakes them.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>मेरू आणि मांदार पर्वत स्थिर उभे आहेत; चंद्र, सूर्य, ताऱ्यांचा समूह आणि मेघांच्या रांगा या सर्वांत सृष्टीची लीला दिसते. ही सारी व्यवस्था ज्याच्या सत्तेने चालते तो राम आपल्या दोन दासांना, हनुमंत आणि विभीषण यांना या लोकीं चिरंजीव करून ठेवतो. भक्तावर त्याची कृपा एवढी की त्यांना तो काळाच्याही पलीकडे नेतो. विश्वाचे पालन करणारा आणि भक्तांना अमर करणारा असा राम आपल्या दासांची कधीही उपेक्षा करीत नाही.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">मेरुमांदार</span>
+    <span class="word-iast">merumāṃdāra</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit dvandva compound, masculine (Meru + Mandara)</span></div>
+  
+  <p class="word-meaning lang-en">Meru and Mandara (the mythic mountains)</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मेरू आणि मंदार पर्वत</p>
+  <div class="word-usage">
+    <div class="deva">मेरुमांदार पुराणांत वर्णिले आहेत.</div>
+    <div class="usage-iast">merumāṃdāra purāṇāṃta varṇile āheta.</div>
+    <div class="usage-meaning lang-en">Meru and Mandara are described in the Puranas.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मेरू आणि मंदार पर्वतांचे पुराणांत वर्णन आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">सृष्टिलीला</span>
+    <span class="word-iast">sṛṣṭilīlā</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound, feminine noun (sṛṣṭi + līlā)</span></div>
+  
+  <p class="word-meaning lang-en">the play of creation</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सृष्टीची लीला</p>
+  <div class="word-usage">
+    <div class="deva">सृष्टिलीला अगाध आहे.</div>
+    <div class="usage-iast">sṛṣṭilīlā agādha āhe.</div>
+    <div class="usage-meaning lang-en">The play of creation is unfathomable.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>सृष्टीची लीला अगाध आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">तारांगणे</span>
+    <span class="word-iast">tārāṃgaṇe</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi form of तारांगण (host of stars); neuter noun</span></div>
+  
+  <p class="word-meaning lang-en">the host of stars; the starry multitude</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>ताऱ्यांचा समूह</p>
+  <div class="word-usage">
+    <div class="deva">रात्री तारांगणे शोभून दिसते.</div>
+    <div class="usage-iast">rātrī tārāṃgaṇe śobhūn disate.</div>
+    <div class="usage-meaning lang-en">The host of stars looks splendid at night.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>रात्री ताऱ्यांचा समूह शोभून दिसतो.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">मेघमाळा</span>
+    <span class="word-iast">meghamāḷā</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound, feminine noun (megha + mālā)</span></div>
+  
+  <p class="word-meaning lang-en">rows of clouds; banks of clouds</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>मेघांच्या रांगा</p>
+  <div class="word-usage">
+    <div class="deva">आकाशात मेघमाळा जमली आहे.</div>
+    <div class="usage-iast">ākāśāta meghamāḷā jamalī āhe.</div>
+    <div class="usage-meaning lang-en">Banks of clouds have gathered in the sky.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आकाशात मेघांच्या रांगा जमल्या आहेत.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">चिरंजीव</span>
+    <span class="word-iast">ciraṃjīva</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound adjective (ciraṃ + jīva); long-lived</span></div>
+  
+  <p class="word-meaning lang-en">immortal; deathless</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अमर; चिरंजीव</p>
+  <div class="word-usage">
+    <div class="deva">हनुमंत चिरंजीव मानला जातो.</div>
+    <div class="usage-iast">hanumaṃta ciraṃjīva mānalā jāto.</div>
+    <div class="usage-meaning lang-en">Hanuman is held to be immortal.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>हनुमंत अमर मानला जातो.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The two दास made चिरंजीव are traditionally Hanuman and Vibhishana, to whom Rama granted deathlessness. The cosmic catalogue of the first half — Meru, Mandara, sun, moon, stars, clouds — is read as Rama&#x27;s ordaining power behind creation&#x27;s order; the same hand that steadies the mountains steadies his servants beyond time itself.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>चिरंजीव केलेले दोन दास पारंपरिकरीत्या हनुमंत आणि विभीषण मानले जातात; रामाने त्यांना अमरत्व दिले. पूर्वार्धातील वैश्विक यादी, मेरू, मांदार, सूर्य, चंद्र, तारे, मेघ ही सृष्टीच्या व्यवस्थेमागची रामाची नियामक शक्ती दाखवते, असे वाचले जाते; जी हात पर्वतांना स्थिर ठेवतो तोच हात आपल्या दासांना काळाच्या पलीकडे स्थिर ठेवतो.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|33" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-32.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 32</div></a><a class="next" href="shloka-34.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 34</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

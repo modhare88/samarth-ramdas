@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manache Shlok 169 — Samarth Ramdas</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.notes-box{width:100%;min-height:130px;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem;font-family:inherit;font-size:1rem;background:var(--card);color:var(--ink)}
+.notes-saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="../../index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <a class="crumb" href="../../index.html">Samarth Ramdas</a><span>&rsaquo;</span><a class="crumb" href="index.html">Manache Shlok</a><span>&rsaquo;</span><span class="here">Shloka 169</span>
+</div>
+<h1><span class="bl-en lang-en">Shloka 169</span><span class="bl-mr lang-mr">श्लोक 169</span></h1>
+<p class="meta">Manache Shlok &middot; <span class="deva">मनाचे श्लोक</span></p>
+<div class="metre">Chandas &middot; <span class="deva">भुजंगप्रयात</span> (bhujangaprayāta)</div>
+<div class="verse-block">
+  <div class="deva verse-deva">नसे अंत आनंत संता पुसावा ।<br>अहंकारविस्तार हा नीरसावा ॥<br>गुणेवीण निर्गूण तो आठवावा ।<br>देहेबुद्धिचा आठवू नाठवावा ॥१६९॥</div>
+  <div class="verse-iast">nase aṃta ānaṃta saṃtā pusāvā । ahaṃkāravistāra hā nīrasāvā ॥ guṇevīṇa nirgūṇa to āṭhavāvā । dehebuddhicā āṭhavū nāṭhavāvā ॥</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>The Endless has no end — ask the saints about Him. This vast expanse of ego must be dried up and made tasteless. The attributeless One, beyond all qualities, must be remembered. Never dwell on the remembrance of body-consciousness.</p></div><div class="lang-mr"><div class="trans-label">मराठी भावार्थ</div><p>हे मना, आनंताला, अंत नसलेल्या परमात्म्याला अंत नाही; त्याविषयी संता पुसावा, संतांना विचारावे. अहंकाराचा विस्तार, मीपणाचा पसारा हा नीरसावा, वाळवून टाकावा; अहंकारात रस राहू देऊ नये. गुणेंवीण, गुणांच्या पलीकडचा निर्गूण परमात्मा आठवावा, त्याचेच स्मरण करावे. आणि देहेबुद्धिचा आठवू, देह मी आहे या बुद्धीचे स्मरण, नाठवावा, कधीही करू नये. सगुणाकडून निर्गुणाकडे, देहबुद्धीकडून आत्मबुद्धीकडे जाण्याचा उपदेश येथे आहे.</p></div></div>
+</div>
+
+
+<h2><span class="bl-en lang-en">Word by word</span><span class="bl-mr lang-mr">शब्दार्थ</span></h2>
+
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">आनंत</span>
+    <span class="word-iast">ānaṃta</span>
+  </div>
+  <div><span class="word-grammar">archaic form of modern अनंत; adjective</span></div>
+  
+  <p class="word-meaning lang-en">endless, infinite</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अंत नसलेला; अनंत</p>
+  <div class="word-usage">
+    <div class="deva">परमेश्वराची कृपा आनंत आहे.</div>
+    <div class="usage-iast">parameśvarācī kṛpā ānaṃta āhe.</div>
+    <div class="usage-meaning lang-en">God&#x27;s grace is endless.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>परमेश्वराची कृपा अनंत आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">पुसावा</span>
+    <span class="word-iast">pusāvā</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi optative, 3rd singular of पुसणे (to ask)</span></div>
+  <div class="word-form">In this shloka: पुसावा</div>
+  <p class="word-meaning lang-en">should be asked; should be inquired of</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>विचारावे</p>
+  <div class="word-usage">
+    <div class="deva">शंकांचे निरसन गुरूंना पुसावा.</div>
+    <div class="usage-iast">śaṅkāṃce nirasana gurūṃnā pusāvā.</div>
+    <div class="usage-meaning lang-en">The resolution of doubts should be asked of the guru.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>शंकांचे निरसन गुरूंना विचारावे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">नीरसावा</span>
+    <span class="word-iast">nīrasāvā</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi optative, 3rd singular of नीरसणे (to dry up, lose savour)</span></div>
+  <div class="word-form">In this shloka: नीरसावा</div>
+  <p class="word-meaning lang-en">should be dried up; should be made tasteless</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वाळवून टाकावा; रसहीन करावा</p>
+  <div class="word-usage">
+    <div class="deva">वाईट वासना नीरसावी म्हणून सत्संग करावा.</div>
+    <div class="usage-iast">vāīṭa vāsanā nīrasāvī mhaṇūna satsaṅga karāvā.</div>
+    <div class="usage-meaning lang-en">One should keep holy company so that evil desires dry up.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वाईट वासना वाळावी म्हणून सत्संग करावा.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">गुणेंवीण</span>
+    <span class="word-iast">guṇevīṇa</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi postposition वीण (without) with गुणें; archaic for modern गुणांशिवाय</span></div>
+  <div class="word-form">In this shloka: गुणेंवीण</div>
+  <p class="word-meaning lang-en">without qualities; beyond attributes</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>गुणांशिवाय; गुणांच्या पलीकडे</p>
+  <div class="word-usage">
+    <div class="deva">परमात्मा गुणेंवीण निर्गूण आहे.</div>
+    <div class="usage-iast">paramātmā guṇevīṇa nirgūṇa āhe.</div>
+    <div class="usage-meaning lang-en">The Supreme Self is attributeless, beyond qualities.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>परमात्मा गुणांच्या पलीकडे निर्गूण आहे.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">नाठवावा</span>
+    <span class="word-iast">nāṭhavāvā</span>
+  </div>
+  <div><span class="word-grammar">old-Marathi negative optative, 3rd singular of आठवणे (to remember)</span></div>
+  <div class="word-form">In this shloka: नाठवावा</div>
+  <p class="word-meaning lang-en">should not be remembered; should never be dwelt upon</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>आठवू नये; स्मरण करू नये</p>
+  <div class="word-usage">
+    <div class="deva">वाईट गोष्टींचा आठव नाठवावा.</div>
+    <div class="usage-iast">vāīṭa goṣṭīṃcā āṭhava nāṭhavāvā.</div>
+    <div class="usage-meaning lang-en">Evil things should not be remembered.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>वाईट गोष्टींचे स्मरण करू नये.</div>
+  </div>
+</article>
+<article class="word">
+  <div class="word-head">
+    <span class="deva word-deva">अहंकारविस्तार</span>
+    <span class="word-iast">ahaṃkāravistāra</span>
+  </div>
+  <div><span class="word-grammar">Sanskrit compound, masculine noun (ahaṃkāra + vistāra, expanse)</span></div>
+  
+  <p class="word-meaning lang-en">the vast expanse of ego; the spread of I-ness</p><p class="word-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अहंकाराचा पसारा; मीपणाचा विस्तार</p>
+  <div class="word-usage">
+    <div class="deva">अहंकारविस्तार साधनेला बाधक ठरतो.</div>
+    <div class="usage-iast">ahaṃkāravistāra sādhanalā bādhaka ṭharato.</div>
+    <div class="usage-meaning lang-en">The expanse of ego proves an obstacle to spiritual practice.</div><div class="usage-meaning lang-mr"><span class="trans-label">मराठी &middot; </span>अहंकाराचा पसारा साधनेला बाधक ठरतो.</div>
+  </div>
+</article>
+<h2><span class="bl-en lang-en">Explanatory note</span><span class="bl-mr lang-mr">स्पष्टीकरण</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>Traditional Ramdasi nirupan reads this as the Vedantic turn of the Manache Shlok: the counsel to the mind moves from ethics to metaphysics. The saints are the pramana for what has no end — the infinite cannot be measured, only attested by those who know. Drying up the ego&#x27;s expanse (nīrasāvā) is classic Ramdas: not suppression but the draining of its savour, so that remembrance settles on the nirguna and never again on deha-buddhi. The Dasbodh develops the same sequence at length.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>पारंपरिक रामदासी निरूपणात हा श्लोक मनाच्या श्लोकांतील वेदान्ताकडे वळणारा टप्पा मानला जातो: मनाला दिलेला उपदेश नीतीपासून तत्त्वज्ञानाकडे जातो. अंत नसलेल्याचे प्रमाण संतच; अनंत मोजता येत नाही, तो जाणणाऱ्यांच्या साक्षीनेच कळतो. अहंकाराचा विस्तार नीरसावा ही रामदासांची ठरलेली भाषा आहे: दडपण नव्हे, तर त्यातील रसच वाळवणे; म्हणजे स्मरण निर्गुणावर स्थिर होते आणि देहबुद्धीकडे पुन्हा वळत नाही. दासबोधात हाच क्रम विस्ताराने मांडला आहे.</p></div>
+
+<h2><span class="bl-en lang-en">My notes</span><span class="bl-mr lang-mr">माझ्या नोंदी</span></h2>
+<div>
+<textarea class="notes-box" data-notes="manache-shlok|169" placeholder="Write your own reflections on this verse here — saved automatically in this browser."></textarea>
+<div class="notes-saved"></div>
+</div>
+
+<div class="pagenav"><a href="shloka-168.html"><div class="lbl"><span class="bl-en lang-en">← Previous</span><span class="bl-mr lang-mr">← मागील</span></div><div>Shloka 168</div></a><a class="next" href="shloka-170.html"><div class="lbl"><span class="bl-en lang-en">Next →</span><span class="bl-mr lang-mr">पुढील →</span></div><div>Shloka 170</div></a></div>
+
+<div class="footer">Samarth Ramdas Study &middot; a local library &mdash; works offline, no internet needed.</div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+  var ta = document.querySelector('textarea[data-notes]');
+  if(ta){
+    var key = 'ramdas-notes|' + ta.getAttribute('data-notes');
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e) {}
+    var saved = ta.parentElement.querySelector('.notes-saved');
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e) {}
+      if(saved){ saved.textContent = 'Saved \u2713';
+        clearTimeout(ta._t); ta._t = setTimeout(function(){ saved.textContent=''; }, 1500); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
