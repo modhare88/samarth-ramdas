@@ -1,365 +1,265 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>Samarth Ramdas — Works Inventory &amp; Research</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600;700;800&family=Mukta+Mahee:wght@400;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #fbfaf6;
-        --surface: #ffffff;
-        --surface-2: #f4efe6;
-        --ink: #241a12;
-        --ink-2: #57493c;
-        --ink-3: #857463;
-        --line: #e3d9c8;
-        --accent: #9c3a12;        /* deep gerua / burnt saffron */
-        --accent-soft: #f7e8dc;
-        --saffron: #d97706;
-        --maroon: #7c2d12;
-        --good: #3f6212;
-        --good-bg: #eef3e2;
-        --warn: #92400e;
-        --warn-bg: #fdf0dc;
-        --bad: #991b1b;
-        --bad-bg: #fbe7e4;
-        --chip: #efe9dc;
-        --shadow: 0 1px 2px rgba(60, 35, 10, .06), 0 8px 24px -12px rgba(60, 35, 10, .18);
-        --radius: 14px;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #16120d;
-          --surface: #201a13;
-          --surface-2: #292118;
-          --ink: #f2e8d8;
-          --ink-2: #cbb99f;
-          --ink-3: #9a8871;
-          --line: #3a2f21;
-          --accent: #f0913c;
-          --accent-soft: #38230f;
-          --saffron: #f5a623;
-          --maroon: #e8a07a;
-          --good: #a3c96a;
-          --good-bg: #26331a;
-          --warn: #f0b45a;
-          --warn-bg: #3a2a10;
-          --bad: #f08a80;
-          --bad-bg: #3d1c18;
-          --chip: #2c2417;
-          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.6);
-        }
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0; background: var(--bg); color: var(--ink);
-        font-family: "Mukta", "Mukta Mahee", system-ui, sans-serif;
-        font-size: 16.5px; line-height: 1.62;
-        -webkit-font-smoothing: antialiased;
-      }
-      .deva { font-family: "Mukta", "Mukta Mahee", sans-serif; }
-      h1, h2, h3, .display { font-family: "Rozha One", "Mukta", serif; font-weight: 400; line-height: 1.25; }
-      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
-      a:hover { text-decoration-thickness: 2px; }
-      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samarth Ramdas — Works Inventory &amp; Research</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#8a2f14; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.metre{display:inline-block;border:1px solid var(--border);color:var(--muted);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}
+body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+body[data-lang="both"] .samasa-head .meta{display:block;font-size:.85rem}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
 
-      /* ---------- hero ---------- */
-      .hero { padding: 44px 0 8px; border-bottom: 3px double var(--line); }
-      .hero .om { color: var(--saffron); font-size: 15.5px; font-weight: 700; }
-      .hero h1 { font-size: clamp(34px, 6vw, 54px); margin: 10px 0 4px; }
-      .hero h1 .deva { color: var(--accent); }
-      .hero .sub { font-size: clamp(18px, 3vw, 23px); color: var(--ink-2); max-width: 46em; margin: 6px 0 0; }
-      .hero .meta { margin-top: 14px; color: var(--ink-3); font-size: 14.5px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
-      .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 26px 0 6px; }
-      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
-      .stat b { display: block; font-family: "Rozha One", serif; font-weight: 400; font-size: 27px; color: var(--accent); line-height: 1.15; }
-      .stat span { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; display: block; margin-top: 2px; }
+.lede{font-size:1.02rem;color:var(--ink)}
+.tl{margin:.5rem 0 1.2rem}
+.tl-row{display:flex;gap:1rem;padding:.75rem 0;border-bottom:1px dashed var(--border)}
+.tl-row .yr{min-width:5.6rem;flex-shrink:0;font-weight:bold;color:var(--accent)}
+.tl-row p{margin:0 0 .35rem}
+.tl-row .lang-mr{margin-top:.2rem}
+.src{color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;font-size:.78rem;background:var(--accent-soft);color:#7a4a12;
+  border-radius:20px;padding:.05rem .7rem;margin:0 .3rem .3rem 0;vertical-align:baseline}
+.tag.warn{background:#f6e1bd}
+.tag.good{background:#e4edd6;color:#3b5a1d}
+.tag.bad{background:#f2d8d1;color:#8a2f14}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .yr .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .yr .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .yr .bl-mr{display:block}
+body[data-lang="both"] .yr .bl-mr::before{content:""}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.8rem;margin:1.2rem 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.9rem 1rem;
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.stat b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.2}
+.stat .lbl{font-size:.88rem;color:var(--muted);display:block;margin-top:.25rem;line-height:1.45}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .5rem}
+.toc a{background:var(--accent-soft);color:var(--ink);text-decoration:none;border-radius:20px;
+  padding:.3rem .9rem;font-size:.88rem}
+.toc a:hover{color:var(--accent)}
+.toc a .bl-mr{display:inline!important;margin:0!important}
+body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+.work{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.25rem;
+  margin:0 0 1rem;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.work h3{margin:0 0 .4rem;font-size:1.25rem;color:var(--accent)}
+.work h3 .deva{color:var(--muted);font-size:1.1rem;margin-left:.3rem}
+.work .tags{margin:0 0 .5rem}
+.work p{margin:.3rem 0}
+.work .srcline{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin:0 0 .9rem}
+.card h3{margin:0 0 .3rem;font-size:1.1rem;color:var(--accent)}
+.card p,.card ul{margin:.3rem 0}
+.card ul{padding-left:1.2rem}
+.srcrow{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;margin:0 0 .6rem}
+.srcrow .name{font-weight:bold}
+.srcrow p{margin:.15rem 0;font-size:.95rem}
+.srcrow .lang-mr{margin-top:.1rem}
+h3.sub{font-size:1.1rem;color:var(--accent);margin:1.6rem 0 .6rem}
+body[data-lang="both"] .srcline .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .srcline .bl-mr::before{content:" / ";opacity:.6}
+.fin{margin-top:2.5rem}
+@media (max-width:600px){.tl-row{flex-direction:column;gap:.2rem}.tl-row .yr{min-width:0}}
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="index.html"><span>&#x0950;</span> Samarth Ramdas</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="topbar"><a class="crumb" href="index.html"><span class="bl-en lang-en">Samarth Ramdas</span><span class="bl-mr lang-mr">समर्थ रामदास</span></a> <span class="crumb">›</span> <span class="here"><span class="bl-en lang-en">Works inventory</span><span class="bl-mr lang-mr">ग्रंथसूची</span></span></div>
 
-      /* ---------- nav ---------- */
-      .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
-      .toc a { background: var(--chip); color: var(--ink); text-decoration: none; padding: 6px 14px; border-radius: 999px; font-size: 14.5px; font-weight: 600; border: 1px solid var(--line); }
-      .toc a:hover { background: var(--accent-soft); color: var(--accent); }
+<h1 class="deva">॥ श्रीराम समर्थ ॥</h1>
+<h2 class="catch" style="margin-top:0;border:0;padding:0"><span class="bl-en lang-en">Samarth Ramdas Swami — Life &amp; Works</span><span class="bl-mr lang-mr">समर्थ रामदास स्वामी — चरित्र व ग्रंथ</span></h2>
+<div class="lang-en"><p>A source-backed inventory of his life and complete works. Disputed facts are marked <span class="tag warn">disputed</span> wherever they appear.</p></div><div class="lang-mr"><p>त्यांचे चरित्र आणि सर्व ग्रंथांची साधार सूची. वादग्रस्त बाबी जिथे येतात तिथे <span class="tag warn">वादग्रस्त</span> असे नोंदवले आहे.</p></div>
 
-      /* ---------- sections ---------- */
-      section { margin-top: 52px; }
-      section > h2 { font-size: clamp(25px, 4vw, 33px); margin: 0 0 6px; }
-      section > h2 .no { color: var(--saffron); font-size: .72em; margin-right: 10px; }
-      section > .lede { color: var(--ink-2); max-width: 52em; margin: 0 0 20px; }
-      h3 { font-size: 21px; margin: 30px 0 8px; }
+<div class="statgrid">
+  <div class="stat"><b>7,751</b><span class="lbl"><span class="bl-en lang-en">ovis in the Dasbodh — 20 dashaks × 10 samasas (count variants in §4)</span><span class="bl-mr lang-mr">दासबोधातील ओव्या — 20 दशक × 10 समास (संख्येतील पाठभेद §4 मध्ये)</span></span></div>
+  <div class="stat"><b>205</b><span class="lbl"><span class="bl-en lang-en">Manache Shlok — the most memorised work</span><span class="bl-mr lang-mr">मनाचे श्लोक — सर्वाधिक पाठ केला जाणारा ग्रंथ</span></span></div>
+  <div class="stat"><b>0</b><span class="lbl"><span class="bl-en lang-en">Sanskrit works verified — his entire extant corpus is Marathi (§3)</span><span class="bl-mr lang-mr">संस्कृत रचना सिद्ध नाहीत — उपलब्ध सर्व साहित्य मराठी (§3)</span></span></div>
+  <div class="stat"><b>1608–1681/82</b><span class="lbl"><span class="bl-en lang-en">lifespan — the death year is disputed (§1)</span><span class="bl-mr lang-mr">आयुष्यकाळ — निधनाचे वर्ष वादग्रस्त (§1)</span></span></div>
+</div>
+<nav class="toc" aria-label="Contents">
+  <a href="#bio">1 · <span class="bl-en lang-en">Biography</span><span class="bl-mr lang-mr">चरित्र</span></a>
+  <a href="#works">2 · <span class="bl-en lang-en">Works</span><span class="bl-mr lang-mr">ग्रंथ</span></a>
+  <a href="#sanskrit">3 · <span class="bl-en lang-en">Sanskrit?</span><span class="bl-mr lang-mr">संस्कृत?</span></a>
+  <a href="#dasbodh">4 · <span class="bl-en lang-en">Dasbodh &amp; editions</span><span class="bl-mr lang-mr">दासबोध व आवृत्त्या</span></a>
+  <a href="#sources">5 · <span class="bl-en lang-en">Sources</span><span class="bl-mr lang-mr">स्रोत</span></a>
+</nav>
+<h2 id="bio">1 · <span class="bl-en lang-en">Biography — verified chronology</span><span class="bl-mr lang-mr">चरित्र — पडताळलेला कालक्रम</span></h2>
+<div class="lang-en"><p class="lede">Narayan Suryaji Thosar of Jamb — the boy who ran from his own wedding, spent twelve years in tapasya at Takli, twelve more walking India, then built the Ramdasi sampradaya around Chafal and Sajjangad. Dates follow the sources cited below; items marked <span class="tag warn">disputed</span> are genuinely contested, not settled facts.</p></div><div class="lang-mr"><p class="lede">जांबचे नारायण सूर्याजी ठोसर — स्वतःच्या लग्नमंडपातून पळालेला मुलगा, टाकळी येथे बारा वर्षे तपश्चर्या, पुढे बारा वर्षे भारतभ्रमण आणि नंतर चाफळ व सज्जनगडाभोवती रामदासी संप्रदायाची उभारणी. सनतारखा खाली दिलेल्या स्रोतांनुसार आहेत; <span class="tag warn">वादग्रस्त</span> अशी खूण असलेल्या बाबी खरोखरच वादग्रस्त आहेत, निश्चित नाहीत.</p></div>
+<div class="tl"><div class="tl-row"><div class="yr">1608</div><div><div class="lang-en"><p><b>Born Narayan Suryaji (Suryajipant) Thosar</b> at <b>Jamb</b> (present Jalna district; then Ahmadnagar Sultanate) on <b>Ram Navami</b>, Shaka 1530 — to Suryajipant and Ranubai Thosar, a Deshastha Rigvedi Brahmin family. Elder brother Gangadhar; his father was a Surya devotee. <span class="src">Scholarly works give the birth year as “c. 1608”; Ram Navami, Shaka 1530 is the traditional date.</span></p></div><div class="lang-mr"><p><b>नारायण सूर्याजी (सूर्याजीपंत) ठोसर यांचा जन्म</b> — <b>जांब</b> (आजचा जालना जिल्हा; तेव्हा अहमदनगरची सल्तनत) येथे <b>रामनवमीला</b>, शके 1530 मध्ये. वडील सूर्याजीपंत व आई राणूबाई; देशस्थ ऋग्वेदी ब्राह्मण कुटुंब. मोठे बंधू गंगाधर; वडील सूर्योपासक होते. <span class="src">अभ्यासक जन्मवर्ष “सुमारे 1608” असे देतात; रामनवमी, शके 1530 ही पारंपरिक तिथी आहे.</span></p></div></div></div><div class="tl-row"><div class="yr">1615/16</div><div><div class="lang-en"><p>Father dies when Narayan is about 7–8; the boy turns introverted.</p></div><div class="lang-mr"><p>नारायण सुमारे 7–8 वर्षांचा असताना वडिलांचे निधन; मुलगा अंतर्मुख होतो.</p></div></div></div><div class="tl-row"><div class="yr"><span class="bl-en lang-en">c. 1620</span><span class="bl-mr lang-mr">सुमारे 1620</span></div><div><div class="lang-en"><p><b>Flees his own wedding</b> at age ~12 on hearing the priest chant <i>“Saavdhan!”</i> (“Beware!”); walks to <b>Panchavati</b> near Nashik, then to <b>Takli</b>, at the confluence of the Godavari and Nandini.</p></div><div class="lang-mr"><p>सुमारे 12 व्या वर्षी लग्नातील भटजींचे <i>“सावधान!”</i> ऐकताच <b>लग्नमंडपातून पलायन</b>; नाशिकजवळच्या <b>पंचवटी</b>त आणि मग गोदावरी–नंदिनी संगमावरील <b>टाकळी</b> येथे आगमन.</p></div></div></div><div class="tl-row"><div class="yr">1620–1632</div><div><div class="lang-en"><p><b>Twelve years of tapasya at Takli</b> — a rigorous routine of meditation, worship and exercise. Enlightenment is claimed at 24; he takes the name <b>Ramdas</b> and installs a Hanuman idol at Takli.</p></div><div class="lang-mr"><p><b>टाकळी येथे बारा वर्षांची तपश्चर्या</b> — ध्यान, उपासना व व्यायाम यांचा कठोर दिनक्रम. वयाच्या 24 व्या वर्षी साक्षात्कार झाल्याचे मानले जाते; ते <b>रामदास</b> हे नाव धारण करतात आणि टाकळीत हनुमानमूर्ती स्थापन करतात.</p></div></div></div><div class="tl-row"><div class="yr">1632–1644</div><div><div class="lang-en"><p><b>Twelve-year pilgrimage across India.</b> His observations of social conditions are recorded in <i>Asmani Sultani</i> and <i>Parachakraniroopan</i> — named in secondary literature, but <span class="tag warn">no text located</span> online; their existence as separate works still needs manuscript verification.</p></div><div class="lang-mr"><p><b>भारतभर बारा वर्षांचे तीर्थाटन.</b> तत्कालीन सामाजिक स्थितीची त्यांची निरीक्षणे <i>आस्मानी सुलतानी</i> व <i>परचक्रनिरूपण</i> यांत नोंदली आहेत असे दुय्यम साहित्यात म्हटले आहे; परंतु <span class="tag warn">मजकूर उपलब्ध नाही</span> — स्वतंत्र ग्रंथ म्हणून त्यांचे अस्तित्व हस्तलिखितांच्या आधारे पडताळणे बाकी आहे.</p></div></div></div><div class="tl-row"><div class="yr">1644</div><div><div class="lang-en"><p>Returns to Maharashtra; Mahabaleshwar; installs Hanuman at <b>Shahapur</b> — the first of the famous <b>11 Marutis</b> (installed 1644–1654). Rama Navami celebrations at Masur.</p></div><div class="lang-mr"><p>महाराष्ट्रात परतणे; महाबळेश्वर; <b>शहापूर</b> येथे हनुमानाची स्थापना — प्रसिद्ध <b>11 मारुतींपैकी</b> पहिला (स्थापना 1644–1654). मासूर येथे रामनवमी उत्सव.</p></div></div></div><div class="tl-row"><div class="yr">1648</div><div><div class="lang-en"><p>Installs the Rama idol (found in the Krishna river) at <b>Chafal</b>; founds the <b>first matha and the Ramdasi sect</b> there.</p></div><div class="lang-mr"><p>कृष्णा नदीत सापडलेली रामाची मूर्ती <b>चाफळ</b> येथे स्थापन; तेथे <b>पहिला मठ व रामदासी संप्रदाय</b> स्थापन.</p></div></div></div><div class="tl-row"><div class="yr">1649</div><div><div class="lang-en"><p>Traditional date of the <b>first meeting with Chhatrapati Shivaji Maharaj</b> at Shinganwadi near Chafal (anugraha, Vaishakh, Shaka 1571). <span class="tag warn">disputed</span> <span class="src">Wikipedia notes both the guru-association claims and their denial “have been debated among scholars and historians.” The depth of the guru–disciple relationship remains an open scholarly question — best treated as tradition.</span></p></div><div class="lang-mr"><p>चाफळजवळील शिंगणवाडी येथे <b>छत्रपती शिवाजी महाराजांची पहिली भेट</b> (अनुग्रह, वैशाख, शके 1571) — ही पारंपरिक तिथी. <span class="tag warn">वादग्रस्त</span> <span class="src">गुरुत्वाचे दावे आणि त्यांचे खंडन या दोन्हींवर “अभ्यासक व इतिहासकारांमध्ये वाद झाले आहेत” असे विकिपीडिया नोंदवते. गुरु–शिष्य नात्याची खोली हा अजूनही खुला अभ्यासप्रश्न आहे — ती परंपरा म्हणून मानणे योग्य.</span></p></div></div></div><div class="tl-row"><div class="yr">1654</div><div><div class="lang-en"><p><b>Dasbodh</b> narrated at <b>Shivtharghal</b> (cave, Raigad district), dictated to his disciple Kalyan Swami. <span class="src">Discourses were compiled across 1659–1681 per <i>Saints of Maharashtra</i>.</span></p></div><div class="lang-mr"><p><b>दासबोधा</b>चे कथन <b>शिवथरघळ</b> (रायगड जिल्ह्यातील गुहा) येथे; शिष्य कल्याण स्वामी यांनी लेखन केले. <span class="src"><i>Saints of Maharashtra</i> नुसार निरूपणे 1659–1681 या काळात संकलित झाली.</span></p></div></div></div><div class="tl-row"><div class="yr">1672</div><div><div class="lang-en"><p>Advisory letter to Shivaji — “निश्चयाचा महामेरू… श्रीमंत योगी… जाणता राजा” — written from Chafal.</p></div><div class="lang-mr"><p>चाफळहून शिवाजी महाराजांना उपदेशपर पत्र — “निश्चयाचा महामेरू… श्रीमंत योगी… जाणता राजा”.</p></div></div></div><div class="tl-row"><div class="yr">1673–76</div><div><div class="lang-en"><p>Shivaji conquers Parli fort (1673) and renames it Sajjangad; Ramdas settles there permanently at Shivaji’s request (1676).</p></div><div class="lang-mr"><p>शिवाजी महाराज पारळीचा किल्ला जिंकतात (1673) व त्याचे नाव सज्जनगड ठेवतात; महाराजांच्या विनंतीवरून रामदास तेथे कायमचे वास्तव्य करतात (1676).</p></div></div></div><div class="tl-row"><div class="yr">1680</div><div><div class="lang-en"><p>Death of Shivaji at Raigad.</p></div><div class="lang-mr"><p>रायगडावर शिवाजी महाराजांचे निधन.</p></div></div></div><div class="tl-row"><div class="yr">1681</div><div><div class="lang-en"><p>Advisory letter to Sambhaji on statecraft; Sambhaji later builds the samadhi temple at Sajjangad.</p></div><div class="lang-mr"><p>संभाजी महाराजांना राज्यकारभारावर उपदेशपर पत्र; पुढे संभाजी सज्जनगडावर समाधी मंदिर बांधतात.</p></div></div></div><div class="tl-row"><div class="yr">1681 / 1682</div><div><div class="lang-en"><p><b>Death at Sajjangad</b>: a five-day <i>prayopaveshana</i> (fast unto death), chanting the taraka mantra “Shri Ram Jai Ram Jai Jai Ram” beside the Rama–Sita–Lakshmana–Hanuman idols brought from Thanjavur; Uddhav Swami and Akka Swami present. <span class="tag warn">disputed year</span> <span class="src">Traditional tithi: Magh vadya navami, Shaka 1603 (“Das-navami”). Marathi sources render it 2 February 1681; English Wikipedia’s infobox gives 1682 — and strictly, Magha of Shaka 1603 falls in Jan–Feb 1682 CE. The year remains unresolved.</span></p></div><div class="lang-mr"><p><b>सज्जनगडावर निर्वाण</b>: तंजावरहून आणलेल्या राम–सीता–लक्ष्मण–हनुमान मूर्तींसमोर “श्रीराम जय राम जय जय राम” हा तारकमंत्र जपत पाच दिवसांचे <i>प्रायोपवेशन</i> (अन्नत्याग); उद्धव स्वामी व अक्का स्वामी उपस्थित. <span class="tag warn">वर्ष वादग्रस्त</span> <span class="src">पारंपरिक तिथी: माघ वद्य नवमी, शके 1603 (“दासनवमी”). मराठी स्रोत ती 2 फेब्रुवारी 1681 अशी देतात; इंग्रजी विकिपीडिया 1682 देते — आणि काटेकोरपणे पाहता शके 1603 चा माघ महिना इ.स. 1682 च्या जानेवारी–फेब्रुवारीत येतो. वर्षाचा प्रश्न अनिर्णितच आहे.</span></p></div></div></div></div><h3 class="sub"><span class="bl-en lang-en">Other disputed or legendary points</span><span class="bl-mr lang-mr">इतर वादग्रस्त किंवा आख्यायिकात्मक मुद्दे</span></h3>
+<div class="card">
+<div class="lang-en"><ul>
+<li><b>Mathas founded:</b> “700–1100” is the common claim; biographer Narahar Phatak says fewer.</li>
+<li><b>Meeting with Guru Hargobind at Srinagar</b> — attested in the Sikh <i>Panjah Sakhian</i> and the 18th-century <i>Ramdas Swamichi Bakhar</i>; presented as tradition, not settled history.</li>
+<li><b>The Shivaji–Ramdas relationship</b> (above): traditional guru–shishya account vs. minimalist historians.</li>
+</ul></div>
+<div class="lang-mr"><ul>
+<li><b>स्थापन केलेले मठ:</b> “700–1100” असा प्रचलित दावा आहे; चरित्रकार नरहर फाटक यांच्या मते संख्या कमी आहे.</li>
+<li><b>श्रीनगर येथे गुरु हरगोविंद यांची भेट</b> — शीख <i>पंजाह साखियां</i> व 18 व्या शतकातील <i>रामदास स्वामींची बखर</i> यांत उल्लेख; परंपरा म्हणून मांडलेली, निश्चित इतिहास नव्हे.</li>
+<li><b>शिवाजी–रामदास नाते</b> (वर पाहा): पारंपरिक गुरु–शिष्य कथन विरुद्ध मर्यादित भूमिका घेणारे इतिहासकार.</li>
+</ul></div>
+</div>
+<div class="lang-en"><p class="src">Sources for this section: English Wikipedia “Samarth Ramdas” and its cited references; Marathi Vishwakosh; sannidhi.net and marathimati.com. Full source list in §5.</p></div><div class="lang-mr"><p class="src">या विभागाचे स्रोत: इंग्रजी विकिपीडियावरील “Samarth Ramdas” व त्यातील संदर्भ; मराठी विश्वकोश; sannidhi.net व marathimati.com. संपूर्ण स्रोतसूची §5 मध्ये.</p></div>
+<h2 id="works">2 · <span class="bl-en lang-en">The works — complete inventory</span><span class="bl-mr lang-mr">ग्रंथ — संपूर्ण सूची</span></h2>
+<div class="lang-en"><p class="lede">Every work traditionally attributed to Ramdas, with form, verse count and authenticity. His forms: <b>ovi</b> (the Dasbodh/Atmaram metre), Marathi <b>shloka</b>, <b>bhujangaprayat vritta</b>, <b>abhang</b>, <b>aarti/pada/bhupali</b> songs, and <b>patra</b> (letters).</p></div><div class="lang-mr"><p class="lede">रामदासांचे म्हणून पारंपरिकपणे मानले जाणारे सर्व ग्रंथ — प्रकार, श्लोकसंख्या व प्रामाण्यासह. त्यांचे रचनाप्रकार: <b>ओवी</b> (दासबोध/आत्माराम यांचा छंद), मराठी <b>श्लोक</b>, <b>भुजंगप्रयात वृत्त</b>, <b>अभंग</b>, <b>आरती/पद/भूपाळी</b> आणि <b>पत्रे</b>.</p></div>
+<div class="work"><h3>Dasbodh <span class="deva">दासबोध</span></h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Ovi</span><span class="bl-mr lang-mr">ओवी</span></span><span class="tag "><span class="bl-en lang-en">7,751 ovis</span><span class="bl-mr lang-mr">7,751 ओव्या</span></span><span class="tag good"><span class="bl-en lang-en">Authentic · core</span><span class="bl-mr lang-mr">अधिकृत · मुख्य ग्रंथ</span></span></div><div class="lang-en"><p>“Granthraj” — the magnum opus: bhakti, jnana, vairagya, vyavahara, rajakarana. Count variants: 7,750 / 7,752 / ~7,754.</p></div><div class="lang-mr"><p>“ग्रंथराज” — रामदासांचा सर्वश्रेष्ठ ग्रंथ: भक्ती, ज्ञान, वैराग्य, व्यवहार, राजकारण. संख्येतील पाठभेद: 7,750 / 7,752 / ~7,754.</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: <a href="https://sanskritdocuments.org/~sanskrit/marathi/index.html">sanskritdocuments.org</a>, dasbodh.com, archive.org</div></div><div class="work"><h3>Manache Shlok <span class="deva">मनाचे श्लोक</span></h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Shloka · bhujangaprayat</span><span class="bl-mr lang-mr">श्लोक · भुजंगप्रयात</span></span><span class="tag "><span class="bl-en lang-en">205 shlokas</span><span class="bl-mr lang-mr">205 श्लोक</span></span><span class="tag good"><span class="bl-en lang-en">Authentic · core</span><span class="bl-mr lang-mr">अधिकृत · मुख्य ग्रंथ</span></span></div><div class="lang-en"><p>Also called <b>Manobodh</b> — the same work, not a separate one. Recorded with disciple Kalyan Swami.</p></div><div class="lang-mr"><p>याला <b>मनोबोध</b> असेही म्हणतात — तोच ग्रंथ, वेगळा नव्हे. शिष्य कल्याण स्वामी यांच्यासह लिहिला गेला.</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: <a href="https://www.marathimati.com/2008/03/manache-shlok-48.html">marathimati.com</a>, dasbodh.com</div></div><div class="work"><h3>Atmaram <span class="deva">आत्माराम</span></h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Ovi</span><span class="bl-mr lang-mr">ओवी</span></span><span class="tag "><span class="bl-en lang-en">183 ovis · 5 samasas</span><span class="bl-mr lang-mr">183 ओव्या · 5 समास</span></span><span class="tag good"><span class="bl-en lang-en">Authentic</span><span class="bl-mr lang-mr">अधिकृत</span></span></div><div class="lang-en"><p>Advaita-jnana prakarana — “the Dasbodh’s jnana in brief”; tika by Bhaskarbuwa Ramdasi.</p></div><div class="lang-mr"><p>अद्वैत-ज्ञानपर प्रकरण — “दासबोधातील ज्ञानाचे संक्षेप”; भास्करबुवा रामदासी यांची टीका.</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: mr.wikisource; <span class="bl-en lang-en">print samagra</span><span class="bl-mr lang-mr">छापील समग्र ग्रंथ</span></div></div><div class="work"><h3>Bhimrupi Maruti Stotra <span class="deva">भीमरूपी महारुद्र</span></h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Shloka (anushtubh-type)</span><span class="bl-mr lang-mr">श्लोक (अनुष्टुभ् प्रकार)</span></span><span class="tag "><span class="bl-en lang-en">17 verses (15 + phalashruti)</span><span class="bl-mr lang-mr">17 श्लोक (15 + फलश्रुती)</span></span><span class="tag warn"><span class="bl-en lang-en">Traditional · unchallenged</span><span class="bl-mr lang-mr">पारंपरिक · अविवादित</span></span></div><div class="lang-en"><p>Colophon reads “इति श्री रामदासकृतं… श्री मारुतीस्तोत्रम्”; a British Library manuscript (EAP023/1/1/4) catalogues it with “Author: Ramadasa”. No critical authorship study found.</p></div><div class="lang-mr"><p>पुष्पिकेत “इति श्री रामदासकृतं… श्री मारुतीस्तोत्रम्” असे आहे; ब्रिटिश लायब्ररीतील हस्तलिखित (EAP023/1/1/4) त्याची “Author: Ramadasa” अशी नोंद करते. लेखकत्वावर चिकित्सक अभ्यास आढळला नाही.</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: <a href="https://www.nakshatra.app/hanuman-stotra-lyrics.html">nakshatra.app</a>; <a href="https://searcharchives.bl.uk/catalog/040-002749054">British Library MS</a></div></div><div class="work"><h3>Karunashtake <span class="deva">करुणाष्टके</span></h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Mixed shloka</span><span class="bl-mr lang-mr">मिश्र श्लोक</span></span><span class="tag "><span class="bl-en lang-en">≈ 80–120 verses</span><span class="bl-mr lang-mr">सुमारे 80–120 श्लोक</span></span><span class="tag good"><span class="bl-en lang-en">Authentic</span><span class="bl-mr lang-mr">अधिकृत</span></span><span class="tag warn"><span class="bl-en lang-en">partial survival</span><span class="bl-mr lang-mr">अंशतः उपलब्ध</span></span></div><div class="lang-en"><p>His earliest writings per <i>Saints of Maharashtra</i>; includes “रघूनायका मागणे हेचि आतां” (bhujangaprayat) and “बुद्धि दे रघूनायका” (anushtubh). 8 ashtakas traditional, <b>only 6 extant</b>; exact verse total unverified.</p></div><div class="lang-mr"><p><i>Saints of Maharashtra</i> नुसार त्यांचे सर्वांत आधीचे लेखन; यात “रघूनायका मागणे हेचि आतां” (भुजंगप्रयात) व “बुद्धि दे रघूनायका” (अनुष्टुभ्) यांचा समावेश. पारंपरिक 8 अष्टके, <b>उपलब्ध फक्त 6</b>; एकूण श्लोकसंख्या अपडताळलेली.</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: <a href="https://mr.wikibooks.org/wiki/करुणाष्टके">mr.wikibooks</a> (<span class="bl-en lang-en">text + bhavarth</span><span class="bl-mr lang-mr">मूळपाठ + भावार्थ</span>)</div></div><div class="work"><h3>Anandavanbhuvani <span class="deva">आनंदवनभुवनी</span></h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Anushtubh shloka</span><span class="bl-mr lang-mr">अनुष्टुभ् श्लोक</span></span><span class="tag "><span class="bl-en lang-en">59 verses</span><span class="bl-mr lang-mr">59 श्लोक</span></span><span class="tag good"><span class="bl-en lang-en">Authentic</span><span class="bl-mr lang-mr">अधिकृत</span></span></div><div class="lang-en"><p>Celebrates Shivaji’s rajyabhishek and Maharashtra-dharma; refrain “आनंदवनभुवना”.</p></div><div class="lang-mr"><p>शिवरायांच्या राज्याभिषेकाचा व महाराष्ट्रधर्माचा गौरव; “आनंदवनभुवना” हे ध्रुवपद.</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: <a href="https://www.transliteral.org/pages/z140402041932/view">transliteral.org</a> (<span class="bl-en lang-en">text + English</span><span class="bl-mr lang-mr">मूळपाठ + इंग्रजी</span>); Ranade’s <i>Ramadasvachanamrut</i> §116–117</div></div><div class="work"><h3>Aartis <span class="deva">आरत्या</span></h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Aarti song</span><span class="bl-mr lang-mr">आरती गीत</span></span><span class="tag "><span class="bl-en lang-en">≈ 30–40</span><span class="bl-mr lang-mr">सुमारे 30–40</span></span><span class="tag warn"><span class="bl-en lang-en">Traditional</span><span class="bl-mr lang-mr">पारंपरिक</span></span></div><div class="lang-en"><p>Sukhakarta Dukhaharta (Ganesh) · Satrane Uddane Hunkaar Vadani (Hanuman) · Panchanan Haivahan (Vitthal) · Lavthavati Vikrala (Shankar).</p></div><div class="lang-mr"><p>सुखकर्ता दुःखहर्ता (गणेश) · सत्राणे उड्डाणे हुंकार वदनी (हनुमान) · पंचानन हयवाहन (विठ्ठल) · लवथवती विक्राळा (शंकर).</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: <span class="bl-en lang-en">Print; sung everywhere</span><span class="bl-mr lang-mr">छापील; सर्वत्र गायली जाते</span></div></div><div class="work"><h3>Letters (patras) <span class="deva">पत्रे</span></h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Ovi / prose</span><span class="bl-mr lang-mr">ओवी / गद्य</span></span><span class="tag "><span class="bl-en lang-en">≈ 50–100</span><span class="bl-mr lang-mr">सुमारे 50–100</span></span><span class="tag warn"><span class="bl-en lang-en">Traditional</span><span class="bl-mr lang-mr">पारंपरिक</span></span></div><div class="lang-en"><p>To Shivaji (1672), to Sambhaji (1681), “Mulanna Updesh” to his nephews, letters to disciples, matha/utsav regulations.</p></div><div class="lang-mr"><p>शिवाजी महाराजांना (1672), संभाजी महाराजांना (1681), पुतण्यांना “मुलांना उपदेश”, शिष्यांना पत्रे, मठ/उत्सवविषयक नियम.</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: <a href="https://dasbodhsakholabhyasfoundation.in">Dasbodh Sakhola Abhyas Foundation</a> (<span class="bl-en lang-en">two letters</span><span class="bl-mr lang-mr">दोन पत्रे</span>)</div></div><div class="work"><h3>Marathi Ramayana kandas <span class="deva">सुंदरकांड · युद्धकांड</span></h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Ovi / shloka</span><span class="bl-mr lang-mr">ओवी / श्लोक</span></span><span class="tag "><span class="bl-en lang-en">1,362 (?)</span><span class="bl-mr lang-mr">1,362 (?)</span></span><span class="tag warn"><span class="bl-en lang-en">Attributed · counts unconfirmed</span><span class="bl-mr lang-mr">आरोपित · संख्या अपुष्ट</span></span></div><div class="lang-en"><p>Sundar + Yuddha kandas; single source, counts unconfirmed. A Kishkindha kanda is also claimed by one source.</p></div><div class="lang-mr"><p>सुंदरकांड + युद्धकांड; एकच स्रोत, संख्या अपुष्ट. एका स्रोतानुसार किष्किंधाकांडही त्यांचे मानले जाते.</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: <span class="bl-en lang-en">Print only</span><span class="bl-mr lang-mr">फक्त छापील</span></div></div><div class="work"><h3>Minor prakaranas</h3><div class="tags"><span class="tag "><span class="bl-en lang-en">Ovi / shloka / abhang</span><span class="bl-mr lang-mr">ओवी / श्लोक / अभंग</span></span><span class="tag "><span class="bl-en lang-en">est. 2,000–4,000</span><span class="bl-mr lang-mr">अंदाजे 2,000–4,000</span></span><span class="tag warn"><span class="bl-en lang-en">Traditional</span><span class="bl-mr lang-mr">पारंपरिक</span></span></div><div class="lang-en"><p>Poorvarambh, Antarbhav, Chaturthman, Panchman, Manpanchak, Janaswabhav-Gosavi, Panchasamasi, Saptasamasi, Sagunadhyan, Nirgunadhyan, Junatpurush, Shadripunirupan, Panchikaranyog, Anvaya-Vyatireka, Vairagya-/Jnana-/Upadesha-shataka, Shadripu-viveka, Raja-dharma, Kshatra-dharma, 11 Laghu Kavita — plus abhangs, padas, bhupalyas and savayas in large numbers.</p></div><div class="lang-mr"><p>पूर्वारंभ, अंतर्भाव, चतुर्थमान, पंचमान, मनपंचक, जनस्वभाव-गोसावी, पंचसमासी, सप्तसमासी, सगुणध्यान, निर्गुणध्यान, जुनाट पुरुष, षड्रिपुनिरूपण, पंचीकरणयोग, अन्वय-व्यतिरेक, वैराग्य-/ज्ञान-/उपदेश-शतक, षड्रिपु-विवेक, राजधर्म, क्षत्रधर्म, 11 लघुकविता — शिवाय मोठ्या संख्येने अभंग, पदे, भूपाळ्या व सवाया.</p></div><div class="srcline"><span class="bl-en lang-en">Best online source</span><span class="bl-mr lang-mr">सर्वोत्तम ऑनलाइन स्रोत</span>: <span class="bl-en lang-en">Printed samagra grantha (Sajjangad / Dhule editions) — not online in one place</span><span class="bl-mr lang-mr">छापील समग्र ग्रंथ (सज्जनगड / धुळे आवृत्त्या) — एकत्र ऑनलाइन उपलब्ध नाही</span></div></div><div class="work"><h3>Asmani Sultani · Parachakraniroopan <span class="deva">आस्मानी सुलतानी · परचक्रनिरूपण</span></h3><div class="tags"><span class="tag bad"><span class="bl-en lang-en">Attested only · text unverified</span><span class="bl-mr lang-mr">केवळ उल्लेख · मजकूर अपडताळलेला</span></span></div><div class="lang-en"><p>Travel-observation works named in Wikipedia; no text located online.</p></div><div class="lang-mr"><p>विकिपीडियात नाव असलेले प्रवासातील निरीक्षणांचे ग्रंथ; ऑनलाइन मजकूर आढळला नाही.</p></div></div><div class="work"><h3>Aparokshanubhav <span class="deva">अपरोक्षानुभूती</span></h3><div class="tags"><span class="tag bad"><span class="bl-en lang-en">Not his</span><span class="bl-mr lang-mr">त्यांची रचना नव्हे</span></span></div><div class="lang-en"><p>It is a work of Adi Shankaracharya, sometimes wrongly attributed to Ramdas.</p></div><div class="lang-mr"><p>ही आदि शंकराचार्यांची रचना आहे; कधीकधी चुकून रामदासांच्या नावावर खपवली जाते.</p></div></div><p class="src"><span class="bl-en lang-en">Verse counts for the minor prakaranas, the Ramayana kandas and the total abhang/pada counts are not available from online sources; the printed samagra grantha (Sajjangad / Dhule editions) is the reference.</span><span class="bl-mr lang-mr">लघु प्रकरणे, रामायणातील कांडे आणि एकूण अभंग/पदे यांची संख्या ऑनलाइन स्रोतांतून उपलब्ध नाही; छापील समग्र ग्रंथ (सज्जनगड / धुळे आवृत्त्या) हा संदर्भ आहे.</span></p><h2 id="sanskrit">3 · <span class="bl-en lang-en">Did Ramdas compose in Sanskrit? — No verified work</span><span class="bl-mr lang-mr">रामदासांनी संस्कृतात रचना केली का? — सिद्ध रचना नाही</span></h2>
+<div class="lang-en"><p class="lede">Ramdas composed in Marathi. A careful check of scholarly, encyclopaedic and manuscript-catalogue sources found no Sanskrit work by him.</p></div><div class="lang-mr"><p class="lede">रामदासांनी मराठीत रचना केली. अभ्यासपर, विश्वकोशीय व हस्तलिखित-सूची स्रोतांची काळजीपूर्वक तपासणी केल्यावरही त्यांची कोणतीही संस्कृत रचना आढळली नाही.</p></div>
+<div class="card"><h3><span class="bl-en lang-en">Certain</span><span class="bl-mr lang-mr">निश्चित</span></h3>
+<div class="lang-en"><p>Ramdas’s <b>entire extant, attributed corpus is in Marathi</b>. No Sanskrit composition by him is attested in any reputable source found — scholarly, encyclopaedic or manuscript-catalogue.</p></div><div class="lang-mr"><p>रामदासांचे <b>उपलब्ध व त्यांच्या नावे मानले जाणारे संपूर्ण साहित्य मराठीत आहे</b>. मिळालेल्या कोणत्याही विश्वासार्ह स्रोतात — अभ्यासपर, विश्वकोशीय किंवा हस्तलिखित-सूचीत — त्यांची संस्कृत रचना प्रमाणित नाही.</p></div></div>
+<div class="card"><h3><span class="bl-en lang-en">Traditional</span><span class="bl-mr lang-mr">पारंपरिक</span></h3>
+<div class="lang-en"><p>Nothing in Sanskrit is traditionally attributed to him either. (The famous Sanskrit Hanuman verse <i>“manojavam maruta-tulya-vegam”</i> belongs to the <b>Ram Raksha Stotra</b> — it is also sung as a dhyana verse with Tulsidas’s Hanuman Chalisa — and is <b>not</b> Ramdas’s; a common confusion.)</p></div><div class="lang-mr"><p>परंपरेतही त्यांच्या नावे संस्कृतात काहीही सांगितले जात नाही. (प्रसिद्ध संस्कृत हनुमान-श्लोक <i>“मनोजवं मारुततुल्यवेगं”</i> हा <b>रामरक्षास्तोत्रातील</b> आहे — तो तुलसीदासांच्या हनुमान चालिसेसोबत ध्यानश्लोक म्हणूनही म्हटला जातो — आणि तो रामदासांचा <b>नव्हे</b>; हा सामान्य गैरसमज आहे.)</p></div></div>
+<div class="card"><h3><span class="bl-en lang-en">What does exist</span><span class="bl-mr lang-mr">काय अस्तित्वात आहे</span></h3>
+<div class="lang-en"><ul>
+<li>He is said to have had <b>mastery</b> over Marathi, Sanskrit, Hindi and Urdu — knowledge, not composition.</li>
+<li>A <b>Sanskrit translation of the Dasbodh</b> exists (later hand; translator unidentified).</li>
+<li>A modern blog’s Sanskrit rendering of Manache Shlok (“मनोबोधः”) is <b>not</b> by Ramdas.</li>
+</ul></div>
+<div class="lang-mr"><ul>
+<li>मराठी, संस्कृत, हिंदी व उर्दू भाषांवर त्यांचे <b>प्रभुत्व</b> होते असे सांगितले जाते — ते ज्ञान, रचना नव्हे.</li>
+<li><b>दासबोधाचे संस्कृत भाषांतर</b> अस्तित्वात आहे (नंतरच्या काळातील; अनुवादक अज्ञात).</li>
+<li>मनाच्या श्लोकांचे एका आधुनिक ब्लॉगवरील संस्कृत रूपांतर (“मनोबोधः”) रामदासांचे <b>नव्हे</b>.</li>
+</ul></div></div>
+<h2 id="dasbodh">4 · <span class="bl-en lang-en">Dasbodh in depth — structure, recensions, editions</span><span class="bl-mr lang-mr">दासबोध सखोल — रचना, पाठपरंपरा, आवृत्त्या</span></h2>
+<h3 class="sub"><span class="bl-en lang-en">Structure</span><span class="bl-mr lang-mr">रचना</span></h3>
+<div class="card">
+<div class="lang-en"><ul>
+<li><b>20 dashaks × 10 samasas = 200 samasas</b> — every dashak has exactly 10 samasas (Marathi Vishwakosh; mr.wikipedia; Belsare preface). Samasa lengths vary, ~30–40 ovis on average.</li>
+<li><b>7,751 ovis</b> in the standard count. Variants in the sources: 7,750 (mr.wiki), 7,752 (Deming, <i>Ramdas and the Ramdasis</i>, 1931; <i>Saints of Maharashtra</i>), ~7,754 (popular). The count depends on the edition followed.</li>
+<li><b>Two recensions:</b> the old 21-samas “Juna Dasbodh” and the current 200-samas text. Juna Dasbodh has its own editions (Tendulkar, Karandikar, Joshi, R.S. &amp; Suniti Sahasrabuddhe).</li>
+</ul></div>
+<div class="lang-mr"><ul>
+<li><b>20 दशक × 10 समास = 200 समास</b> — प्रत्येक दशकात नेमके 10 समास (मराठी विश्वकोश; मराठी विकिपीडिया; बेलसरे प्रस्तावना). समासांची लांबी वेगवेगळी, सरासरी सुमारे 30–40 ओव्या.</li>
+<li>प्रमाण गणनेनुसार <b>7,751 ओव्या</b>. स्रोतांतील पाठभेद: 7,750 (मराठी विकि), 7,752 (डेमिंग, <i>Ramdas and the Ramdasis</i>, 1931; <i>Saints of Maharashtra</i>), ~7,754 (लोकप्रिय). संख्या कोणत्या आवृत्तीचा आधार घेतला त्यावर अवलंबून असते.</li>
+<li><b>दोन पाठपरंपरा:</b> जुना 21 समासांचा “जुना दासबोध” आणि सध्याचा 200 समासांचा पाठ. जुन्या दासबोधाच्या स्वतंत्र आवृत्त्या आहेत (तेंडुलकर, करंदीकर, जोशी, रा. श्री. व सुनीती सहस्रबुद्धे).</li>
+</ul></div>
+</div>
+<h3 class="sub"><span class="bl-en lang-en">Standard edition &amp; translations</span><span class="bl-mr lang-mr">प्रमाण आवृत्ती व भाषांतरे</span></h3>
+<div class="card">
+<div class="lang-en"><ul>
+<li><b>Working text:</b> <i>Granthraj Dasbodh</i>, 9th ed., Samarth Seva Mandal, Sajjangad (2002), ed. Bhaskarbuva Ramdasi, following the Domgaon math manuscript — the de-facto standard. Variant readings exist across the Domgaon / Shirgaon / Ekkehalli math copies; a true critical edition collating all manuscripts does not yet exist in print.</li>
+<li><b>English translations</b> (all 20th–21st c., copyrighted): K.V. “Baba” Belsare (complete prose), Sadguru Publishing 2010 (David Moe), John Norwell 2015, W.G. Tambwekar 1992; partial summaries by V.H. Date (1975) and V.S. Kanvinde (1963). German, Sanskrit, Hindi, Tamil, Telugu, Kannada, Gujarati and Sindhi translations exist — translators mostly unidentified.</li>
+<li><b>Manache Shlok in English:</b> Suryanarayana’s translation (with Atmaram). Marathi bhavarthas are numerous (e.g. the marathimati.com verse-by-verse series).</li>
+<li><b>Scholarship:</b> R.D. Ranade, <i>Ramadasvachanamrut</i>; Wilbur S. Deming (1931); Narahar Phatak’s biography; भा. श्री. परांजपे, <i>रामदासांचे साहित्यशास्त्र</i> (1973); the living nirupan tradition (Dharmadhikari line, Dasbodh Sakhola Abhyas Foundation).</li>
+</ul></div>
+<div class="lang-mr"><ul>
+<li><b>आधारभूत पाठ:</b> <i>ग्रंथराज दासबोध</i>, 9 वी आवृत्ती, समर्थ सेवा मंडळ, सज्जनगड (2002), संपादक भास्करबुवा रामदासी, डोमगाव मठातील हस्तलिखिताचा आधार — प्रत्यक्षात प्रमाण मानली जाणारी आवृत्ती. डोमगाव / शिरगाव / एक्केहळ्ळी मठांतील प्रतींमध्ये पाठभेद आहेत; सर्व हस्तलिखितांची तुलना करणारी खरी चिकित्सक आवृत्ती अद्याप छापील स्वरूपात नाही.</li>
+<li><b>इंग्रजी भाषांतरे</b> (सर्व 20 व्या–21 व्या शतकातील, प्रताधिकारित): के. वि. “बाबा” बेलसरे (संपूर्ण गद्य), सद्गुरू पब्लिशिंग 2010 (डेव्हिड मोए), जॉन नॉरवेल 2015, डब्ल्यू. जी. तांबवेकर 1992; वि. ह. दाते (1975) व वि. स. कानविंदे (1963) यांचे अंशतः सारांश. जर्मन, संस्कृत, हिंदी, तमिळ, तेलुगू, कन्नड, गुजराती व सिंधी भाषांतरे अस्तित्वात आहेत — अनुवादक बहुतांशी अज्ञात.</li>
+<li><b>मनाचे श्लोक इंग्रजीत:</b> सूर्यनारायण यांचे भाषांतर (आत्मारामासह). मराठी भावार्थ अनेक आहेत (उदा. marathimati.com ची श्लोकशः मालिका).</li>
+<li><b>अभ्यास-साहित्य:</b> रा. द. रानडे, <i>रामदासवचनामृत</i>; विल्बर एस. डेमिंग (1931); नरहर फाटक यांचे चरित्र; भा. श्री. परांजपे, <i>रामदासांचे साहित्यशास्त्र</i> (1973); जिवंत निरूपण परंपरा (धर्माधिकारी परंपरा, दासबोध सखोल अभ्यास फाउंडेशन).</li>
+</ul></div>
+</div>
+<h2 id="sources">5 · <span class="bl-en lang-en">Online text sources</span><span class="bl-mr lang-mr">ऑनलाइन स्रोत</span></h2>
+<div class="lang-en"><p class="lede">Where reliable full texts and references can be found today.</p></div><div class="lang-mr"><p class="lede">विश्वासार्ह पूर्ण मजकूर व संदर्भ आज कुठे मिळतात.</p></div>
+<div class="srcrow"><div class="name"><a href="https://sanskritdocuments.org/~sanskrit/marathi/index.html">sanskritdocuments.org — Marathi index</a></div><div class="lang-en"><p>Complete Dasbodh in Unicode Devanagari, dashak-wise (ITX/PS/PDF); audio (Meena Tapaswi, CC; Dilip Apte / Gitapress); links onward.</p></div><div class="lang-mr"><p>संपूर्ण दासबोध युनिकोड देवनागरीत, दशकानुसार (ITX/PS/PDF); ध्वनिमुद्रणे (मीना तपस्वी, CC; दिलीप आपटे / गीताप्रेस); पुढील दुवे.</p></div></div><div class="srcrow"><div class="name"><a href="https://mr.wikibooks.org/wiki/करुणाष्टके">mr.wikibooks — करुणाष्टके</a></div><div class="lang-en"><p>Karunashtake text with verse-by-verse Marathi bhavarth.</p></div><div class="lang-mr"><p>करुणाष्टकांचा मूळपाठ, श्लोकशः मराठी भावार्थासह.</p></div></div><div class="srcrow"><div class="name"><a href="https://en.wikipedia.org/wiki/Samarth_Ramdas">en.wikipedia — Samarth Ramdas</a> · <a href="https://en.wikipedia.org/wiki/Dasbodh">Dasbodh</a></div><div class="lang-en"><p>Biography, works list, 11-Maruti table, dispute notes; Dasbodh structure and translations.</p></div><div class="lang-mr"><p>चरित्र, ग्रंथसूची, 11 मारुतींची तालिका, वादग्रस्त मुद्द्यांच्या नोंदी; दासबोधाची रचना व भाषांतरे.</p></div></div><div class="srcrow"><div class="name"><a href="http://www.dasbodh.com">dasbodh.com</a></div><div class="lang-en"><p>Online library of the Dasbodh in various languages plus other Ramdas literature (cited by Wikipedia and sanskritdocuments.org).</p></div><div class="lang-mr"><p>दासबोधाचे विविध भाषांतील ऑनलाइन ग्रंथालय व रामदासांचे इतर साहित्य (विकिपीडिया व sanskritdocuments.org यांनी उद्धृत).</p></div></div><div class="srcrow"><div class="name"><a href="https://archive.org/details/dasbodh_202007">archive.org — Dasbodh full text</a></div><div class="lang-en"><p>Full Devanagari text scan (djvu text layer available).</p></div><div class="lang-mr"><p>संपूर्ण देवनागरी मजकुराची स्कॅन प्रत (djvu मजकूर स्तर उपलब्ध).</p></div></div><div class="srcrow"><div class="name"><a href="http://www.dasbodha.org">dasbodha.org</a></div><div class="lang-en"><p>Scanned <i>Shrimat Grantharaj Dasbodh</i> (Satkaryottejak Sabha, Dhule), selectable by dashak/samas, marked for parayana.</p></div><div class="lang-mr"><p><i>श्रीमत् ग्रंथराज दासबोध</i> (सत्कार्योत्तेजक सभा, धुळे) याची स्कॅन प्रत; दशक/समासानुसार निवड करता येते, पारायणासाठी विभागलेली.</p></div></div><div class="srcrow"><div class="name"><a href="https://www.santsahitya.in/sant-samarth-ramdash/dasbodh/">santsahitya.in — सार्थ दासबोध</a></div><div class="lang-en"><p>Dashak-wise Dasbodh with meaning, video and audio (site content copyrighted).</p></div><div class="lang-mr"><p>अर्थासह दशकानुसार दासबोध, व्हिडिओ व ऑडिओसह (संकेतस्थळावरील मजकूर प्रताधिकारित).</p></div></div><div class="srcrow"><div class="name"><a href="https://vishwakosh.marathi.gov.in/18456/">Marathi Vishwakosh — Dasbodh article</a></div><div class="lang-en"><p>Scholarly article: structure, textual history, recensions (Maharashtra state encyclopedia).</p></div><div class="lang-mr"><p>अभ्यासपूर्ण लेख: रचना, पाठाचा इतिहास, पाठपरंपरा (महाराष्ट्र राज्य विश्वकोश).</p></div></div><div class="srcrow"><div class="name"><a href="https://www.transliteral.org/pages/z140402041932/view">transliteral.org — आनंदवनभुवनी</a></div><div class="lang-en"><p>Full Devanagari text of Anandavanbhuvani + English translation.</p></div><div class="lang-mr"><p>आनंदवनभुवनीचा संपूर्ण देवनागरी मजकूर + इंग्रजी भाषांतर.</p></div></div><div class="srcrow"><div class="name"><a href="https://gurudevranade.com/wp-content/uploads/2022/01/RamadasVachanamrut-by-R-D-Ranade.pdf">R.D. Ranade — <i>Ramadasvachanamrut</i> (PDF)</a></div><div class="lang-en"><p>Scholarly selections from across the corpus, incl. Anandavanbhuvan.</p></div><div class="lang-mr"><p>संपूर्ण साहित्यातील अभ्यासपूर्ण निवडक उतारे, आनंदवनभुवनासह.</p></div></div><div class="srcrow"><div class="name"><a href="https://www.nakshatra.app/hanuman-stotra-lyrics.html">nakshatra.app — भीमरूपी स्तोत्र</a></div><div class="lang-en"><p>Full 17-verse Devanagari text (devotional site; text matches standard recitation).</p></div><div class="lang-mr"><p>17 श्लोकांचा संपूर्ण देवनागरी मजकूर (भक्तिपर संकेतस्थळ; मजकूर प्रचलित पठनाशी जुळतो).</p></div></div><div class="srcrow"><div class="name"><a href="https://searcharchives.bl.uk/catalog/040-002749054">British Library — MS EAP023/1/1/4</a></div><div class="lang-en"><p>Manuscript catalogue record: “Bhimarupi Stotra… Author: Ramadasa”.</p></div><div class="lang-mr"><p>हस्तलिखित-सूचीतील नोंद: “Bhimarupi Stotra… Author: Ramadasa”.</p></div></div><div class="srcrow"><div class="name"><a href="http://www.samarthramdas400.in">samarthramdas400.in</a> · <a href="http://www.samartharamdas.com">samartharamdas.com</a></div><div class="lang-en"><p>400th-birth-anniversary site (correspondence course, multilingual books/audio-video, Sajjangad Seva Mandal); official Shri Ramdas Swami Sansthan, Sajjangad.</p></div><div class="lang-mr"><p>400 व्या जयंतीनिमित्त संकेतस्थळ (पत्रद्वारा अभ्यासक्रम, बहुभाषिक पुस्तके/ऑडिओ-व्हिडिओ, सज्जनगड सेवा मंडळ); श्री रामदास स्वामी संस्थान, सज्जनगड यांचे अधिकृत संकेतस्थळ.</p></div></div><div class="srcrow"><div class="name"><a href="https://www.marathimati.com/2008/03/manache-shlok-48.html">marathimati.com — Manache Shlok series</a></div><div class="lang-en"><p>Verse-by-verse Manache Shlok with Marathi arth.</p></div><div class="lang-mr"><p>मनाचे श्लोक — श्लोकशः मराठी अर्थासह.</p></div></div><p class="src"><span class="bl-en lang-en">No single online source holds the Atmaram or the minor prakaranas; for those, the printed samagra grantha (Sajjangad / Dhule editions) is the reference text.</span><span class="bl-mr lang-mr">आत्माराम किंवा लघु प्रकरणे यांचा संपूर्ण मजकूर एकाच ऑनलाइन स्रोतात नाही; त्यासाठी छापील समग्र ग्रंथ (सज्जनगड / धुळे आवृत्त्या) हा संदर्भ पाठ आहे.</span></p><div class="footer"><a href="index.html">← <span class="bl-en lang-en">Back to the study library</span><span class="bl-mr lang-mr">अभ्यासग्रंथालयाकडे परत</span></a></div>
+</div>
 
-      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
-      .card + .card { margin-top: 14px; }
-      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      @media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+<script>
+(function(){
+  var LANG_KEY = 'ramdas-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
 
-      .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 2px 9px; border-radius: 999px; vertical-align: middle; white-space: nowrap; }
-      .tag.good { background: var(--good-bg); color: var(--good); }
-      .tag.warn { background: var(--warn-bg); color: var(--warn); }
-      .tag.bad  { background: var(--bad-bg);  color: var(--bad); }
-      .tag.neutral { background: var(--chip); color: var(--ink-2); }
-
-      ul.tight { margin: 8px 0; padding-left: 22px; }
-      ul.tight li { margin: 5px 0; }
-      .small { font-size: 14.5px; color: var(--ink-2); }
-      .stars { color: var(--saffron); letter-spacing: 1px; font-size: 14px; white-space: nowrap; }
-      .stars .off { color: var(--line); }
-
-      /* ---------- timeline ---------- */
-      .tl { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
-      .tl-row { display: grid; grid-template-columns: 118px 1fr; gap: 0 18px; padding: 13px 20px; border-top: 1px solid var(--line); }
-      .tl-row:first-child { border-top: none; }
-      .tl-row .yr { font-family: "Rozha One", serif; color: var(--accent); font-size: 17px; padding-top: 1px; }
-      .tl-row p { margin: 0; }
-      .tl-row .src { font-size: 13px; color: var(--ink-3); }
-      @media (max-width: 560px) { .tl-row { grid-template-columns: 1fr; gap: 2px; } }
-
-      /* ---------- tables ---------- */
-      .tblwrap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
-      table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
-      th { text-align: left; font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); padding: 12px 14px; border-bottom: 2px solid var(--line); background: var(--surface-2); }
-      td { padding: 11px 14px; border-top: 1px solid var(--line); vertical-align: top; }
-      tr:first-child td { border-top: none; }
-      td.work b { font-size: 16.5px; }
-      td .sub { display: block; font-size: 13.5px; color: var(--ink-2); }
-      td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-      @media (max-width: 760px) {
-        .tblwrap { border: none; background: transparent; box-shadow: none; overflow: visible; }
-        table, thead, tbody, tr, td { display: block; width: 100%; }
-        thead { display: none; }
-        tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; padding: 8px 4px; }
-        td { border-top: none; padding: 5px 16px; }
-        td::before { content: attr(data-l); display: block; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
-        td.work::before { display: none; }
-        td.num { white-space: normal; }
-      }
-
-      /* ---------- filters ---------- */
-      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-      .filters button { font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); padding: 7px 15px; border-radius: 999px; }
-      .filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-      @media (prefers-color-scheme: dark) { .filters button[aria-pressed="true"] { color: #1c130a; } }
-      .filters .count { font-size: 14px; color: var(--ink-3); align-self: center; margin-left: 4px; }
-
-      /* ---------- priority cards ---------- */
-      .prio { border-top: 4px solid var(--saffron); }
-      .prio .rank { font-family: "Rozha One", serif; font-size: 30px; color: var(--accent); }
-      .prio h3 { margin: 2px 0 6px; font-size: 22px; }
-      .prio dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 14.5px; }
-      .prio dt { color: var(--ink-3); font-weight: 600; }
-      .prio dd { margin: 0; }
-
-      /* ---------- code / tree ---------- */
-      pre.tree { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.8px; line-height: 1.55; overflow-x: auto; color: var(--ink); margin: 0; }
-      pre.tree .c { color: var(--ink-3); }
-      @media (max-width: 760px) { pre.tree { font-size: 12.6px; } }
-
-      .callout { border-radius: var(--radius); padding: 18px 22px; border: 1px solid var(--line); background: var(--accent-soft); }
-      .callout h3 { margin-top: 0; color: var(--accent); }
-      .callout.badbox { background: var(--bad-bg); }
-      .callout.badbox h3 { color: var(--bad); }
-
-      .phase { display: grid; grid-template-columns: 92px 1fr auto; gap: 4px 18px; align-items: baseline; padding: 15px 20px; border-top: 1px solid var(--line); }
-      .phase:first-child { border-top: none; }
-      .phase .ph { font-family: "Rozha One", serif; color: var(--accent); font-size: 18px; }
-      .phase .pages { font-family: "Rozha One", serif; font-size: 20px; color: var(--accent); white-space: nowrap; }
-      .phase p { margin: 0; }
-      @media (max-width: 640px) { .phase { grid-template-columns: 1fr; } .phase .pages { font-size: 17px; } }
-
-      footer { margin-top: 64px; border-top: 3px double var(--line); padding-top: 18px; color: var(--ink-3); font-size: 14px; }
-      footer p { margin: 6px 0; }
-      .kbd-note { font-size: 13.5px; color: var(--ink-3); }
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-
-      <!-- ================= HERO ================= -->
-      <header class="hero">
-        <div class="om">॥ श्रीराम समर्थ ॥</div>
-        <h1>Samarth Ramdas Swami <span class="deva">· समर्थ रामदास स्वामी</span></h1>
-        <p class="sub">A source-backed inventory of his life and complete works.</p>
-        <div class="meta">
-          <span>Corpus language: <b>Marathi</b> (no Sanskrit originals — see §3)</span>
-          <span>Disputed facts are flagged <span class="tag warn">disputed</span> wherever they appear</span>
-        </div>
-        <div class="statgrid">
-          <div class="stat"><b>7,751</b><span>ovis in the Dasbodh — 20 dashaks × 10 samasas = 200 samasas (count variants noted in §4)</span></div>
-          <div class="stat"><b>205</b><span>Manache Shlok — the most memorised work in the corpus</span></div>
-          <div class="stat"><b>0</b><span>Sanskrit works verified — his entire extant corpus is Marathi (§3)</span></div>
-          <div class="stat"><b>1608–1681/82</b><span>lifespan — the death year is disputed (see §1)</span></div>
-        </div>
-        <nav class="toc" aria-label="Contents">
-          <a href="#bio">1 · Biography</a>
-          <a href="#works">2 · Works inventory</a>
-          <a href="#sanskrit">3 · Sanskrit works?</a>
-          <a href="#dasbodh">4 · Dasbodh &amp; editions</a>
-          <a href="#sources">5 · Online text sources</a>
-        </nav>
-      </header>
-
-      <!-- ================= BIOGRAPHY ================= -->
-      <section id="bio">
-        <h2><span class="no">1</span>Biography — verified chronology</h2>
-        <p class="lede">Narayan Suryaji Thosar of Jamb — the boy who ran from his own wedding, spent twelve years in tapasya at Takli, twelve more walking India, then built the Ramdasi sampradaya around Chafal and Sajjangad. Dates follow the sources cited below; items marked <span class="tag warn">disputed</span> are genuinely contested in the sources, not settled facts.</p>
-        <div class="tl">
-          <div class="tl-row"><div class="yr">1608</div><div><p><b>Born Narayan Suryaji (Suryajipant) Thosar</b> at <b>Jamb</b> (present Jalna district; then Ahmadnagar Sultanate) on <b>Ram Navami</b>, Shaka 1530 — to Suryajipant and Ranubai Thosar, a Deshastha Rigvedi Brahmin family. Elder brother Gangadhar; his father was a Surya devotee. <span class="src">Scholarly works give the birth year as “c. 1608”; Ram Navami, Shaka 1530 is the traditional date.</span></p></div></div>
-          <div class="tl-row"><div class="yr">1615/16</div><div><p>Father dies when Narayan is about 7–8; the boy turns introverted.</p></div></div>
-          <div class="tl-row"><div class="yr">c. 1620</div><div><p><b>Flees his own wedding</b> at age ~12 on hearing the priest chant <i>“Saavdhan!”</i> (“Beware!”); walks to <b>Panchavati</b> near Nashik, then to <b>Takli</b>, at the confluence of the Godavari and Nandini.</p></div></div>
-          <div class="tl-row"><div class="yr">1620–1632</div><div><p><b>Twelve years of tapasya at Takli</b> — a rigorous routine of meditation, worship and exercise. Enlightenment is claimed at 24; he takes the name <b>Ramdas</b> and installs a Hanuman idol at Takli.</p></div></div>
-          <div class="tl-row"><div class="yr">1632–1644</div><div><p><b>Twelve-year pilgrimage across India.</b> His observations of social conditions are recorded in <i>Asmani Sultani</i> and <i>Parachakraniroopan</i> — named in secondary literature, but <span class="tag warn">no text located</span> online; their existence as separate works still needs manuscript verification.</p></div></div>
-          <div class="tl-row"><div class="yr">1644</div><div><p>Returns to Maharashtra; Mahabaleshwar; installs Hanuman at <b>Shahapur</b> — the first of the famous <b>11 Marutis</b> (installed 1644–1654). Rama Navami celebrations at Masur.</p></div></div>
-          <div class="tl-row"><div class="yr">1648</div><div><p>Installs the Rama idol (found in the Krishna river) at <b>Chafal</b>; founds the <b>first matha and the Ramdasi sect</b> there.</p></div></div>
-          <div class="tl-row"><div class="yr">1649</div><div><p>Traditional date of the <b>first meeting with Chhatrapati Shivaji Maharaj</b> at Shinganwadi near Chafal (anugraha, Vaishakh, Shaka 1571). <span class="tag warn">disputed</span> <span class="src">Wikipedia notes both the guru-association claims and their denial “have been debated among scholars and historians.” The depth of the guru–disciple relationship remains an open scholarly question — best treated as tradition.</span></p></div></div>
-          <div class="tl-row"><div class="yr">1654</div><div><p><b>Dasbodh</b> narrated at <b>Shivtharghal</b> (cave, Raigad district), dictated to his disciple <b>Kalyan Swami</b>. (Discourses were compiled across 1659–1681 per <i>Saints of Maharashtra</i>.)</p></div></div>
-          <div class="tl-row"><div class="yr">1672</div><div><p>Advisory <b>letter to Shivaji</b> — “Nishchayacha Mahameru… Shrimant Yogi… Jaanata Raja” — written from Chafal.</p></div></div>
-          <div class="tl-row"><div class="yr">1673–76</div><div><p>Shivaji conquers Parli fort (1673) and renames it <b>Sajjangad</b>; Ramdas settles there permanently at Shivaji’s request (1676).</p></div></div>
-          <div class="tl-row"><div class="yr">1680</div><div><p>Death of Shivaji at Raigad.</p></div></div>
-          <div class="tl-row"><div class="yr">1681</div><div><p>Advisory <b>letter to Sambhaji</b> on statecraft; Sambhaji later builds the samadhi temple at Sajjangad.</p></div></div>
-          <div class="tl-row"><div class="yr">1681 / 1682</div><div><p><b>Death at Sajjangad</b>: a five-day <i>prayopaveshana</i> (fast unto death), chanting the taraka mantra “Shri Ram Jai Ram Jai Jai Ram” beside the Rama–Sita–Lakshmana–Hanuman idols brought from Thanjavur; Uddhav Swami and Akka Swami present. <span class="tag warn">disputed year</span> <span class="src">Traditional tithi: Magh vadya navami, Shaka 1603 (“Das-navami”). Marathi sources render it 2 February 1681; English Wikipedia’s infobox gives 1682 — and strictly, Magha of Shaka 1603 falls in Jan–Feb 1682 CE. The year remains unresolved.</span></p></div></div>
-        </div>
-        <div class="card" style="margin-top:14px">
-          <h3 style="margin-top:0">Other disputed or legendary points</h3>
-          <ul class="tight">
-            <li><b>Mathas founded:</b> “700–1100” is the common claim; biographer <b>Narahar Phatak</b> says fewer.</li>
-            <li><b>Meeting with Guru Hargobind</b> at Srinagar — attested in the Sikh <i>Panjah Sakhian</i> and the 18th-century <i>Ramdas Swamichi Bakhar</i>; presented as tradition, not settled history.</li>
-            <li><b>The Shivaji–Ramdas relationship</b> (above): traditional guru–shishya account vs. minimalist historians.</li>
-          </ul>
-          <p class="small" style="margin-bottom:0">Sources for this section: English Wikipedia “Samarth Ramdas” and its cited references; Marathi Vishwakosh; sannidhi.net and marathimati.com. Full source list in §5.</p>
-        </div>
-      </section>
-
-      <!-- ================= WORKS ================= -->
-      <section id="works">
-        <h2><span class="no">2</span>The works — complete inventory</h2>
-        <p class="lede">Every work traditionally attributed to Ramdas, with form, verse count and authenticity. His forms: <b>ovi</b> (the Dasbodh/Atmaram metre), Marathi <b>shloka</b>, <b>bhujangaprayat vritta</b>, <b>abhang</b>, <b>aarti/pada/bhupali</b> songs, and <b>patra</b> (letters). Filter the table by status:</p>
-        <div class="filters" role="group" aria-label="Filter works">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="authentic" aria-pressed="false">Authentic</button>
-          <button type="button" data-f="traditional" aria-pressed="false">Traditional attribution</button>
-          <button type="button" data-f="flagged" aria-pressed="false">Disputed / not his</button>
-          <span class="count" id="rowcount"></span>
-        </div>
-        <div class="tblwrap">
-          <table id="workstable">
-            <thead><tr><th>Work</th><th>Form</th><th>Verses</th><th>Authenticity</th><th>Best online source</th></tr></thead>
-            <tbody>
-              <tr data-a="authentic"><td class="work" data-l="Work"><b>Dasbodh</b> <span class="deva">दासबोध</span><span class="sub">“Granthraj” — the magnum opus; bhakti, jnana, vairagya, vyavahara, rajakarana</span></td><td data-l="Form">Ovi</td><td class="num" data-l="Verses">7,751 ovis<span class="sub">variants 7,750 / 7,752 / ~7,754</span></td><td data-l="Authenticity"><span class="tag good">Authentic · core</span></td><td data-l="Source"><a href="https://sanskritdocuments.org/~sanskrit/marathi/index.html">sanskritdocuments.org</a>, dasbodh.com, archive.org</td></tr>
-              <tr data-a="authentic"><td class="work" data-l="Work"><b>Manache Shlok</b> <span class="deva">मनाचे श्लोक</span><span class="sub">Also called <b>Manobodh</b> — the same work, not a separate one. Recorded with disciple Kalyan Swami.</span></td><td data-l="Form">Shloka, bhujangaprayat vritta</td><td class="num" data-l="Verses">205 shlokas</td><td data-l="Authenticity"><span class="tag good">Authentic · core</span></td><td data-l="Source"><a href="https://www.marathimati.com/2008/03/manache-shlok-48.html">marathimati.com series</a>, dasbodh.com</td></tr>
-              <tr data-a="authentic"><td class="work" data-l="Work"><b>Atmaram</b> <span class="deva">आत्माराम</span><span class="sub">Advaita-jnana prakarana — “the Dasbodh’s jnana in brief”; tika by Bhaskarbuwa Ramdasi</span></td><td data-l="Form">Ovi</td><td class="num" data-l="Verses">183 ovis<span class="sub">5 samasas</span></td><td data-l="Authenticity"><span class="tag good">Authentic</span></td><td data-l="Source">mr.wikisource; print samagra</td></tr>
-              <tr data-a="traditional"><td class="work" data-l="Work"><b>Bhimrupi Maruti Stotra</b> <span class="deva">भीमरूपी महारुद्र</span><span class="sub">Colophon reads “इति श्री रामदासकृतं… श्री मारुतीस्तोत्रम्”; a British Library manuscript (EAP023/1/1/4) catalogues it with “Author: Ramadasa”</span></td><td data-l="Form">Shloka (anushtubh-type)</td><td class="num" data-l="Verses">17<span class="sub">15 + phalashruti</span></td><td data-l="Authenticity"><span class="tag warn">Traditional · unchallenged</span><span class="sub">no critical authorship study found</span></td><td data-l="Source"><a href="https://www.nakshatra.app/hanuman-stotra-lyrics.html">nakshatra.app</a>; <a href="https://searcharchives.bl.uk/catalog/040-002749054">British Library MS</a></td></tr>
-              <tr data-a="authentic"><td class="work" data-l="Work"><b>Karunashtake</b> <span class="deva">करुणाष्टके</span><span class="sub">His earliest writings per <i>Saints of Maharashtra</i>; includes “रघूनायका मागणे हेचि आतां” (bhujangaprayat) and “बुद्धि दे रघूनायका” (anushtubh)</span></td><td data-l="Form">Mixed shloka</td><td class="num" data-l="Verses">≈ 80–120<span class="sub">8 ashtakas traditional, <b>only 6 extant</b>; exact total unverified</span></td><td data-l="Authenticity"><span class="tag good">Authentic</span> <span class="tag warn">partial survival</span></td><td data-l="Source"><a href="https://mr.wikibooks.org/wiki/करुणाष्टके">mr.wikibooks</a> (text + bhavarth)</td></tr>
-              <tr data-a="authentic"><td class="work" data-l="Work"><b>Anandavanbhuvani</b> <span class="deva">आनंदवनभुवनी</span><span class="sub">Celebrates Shivaji’s rajyabhishek and Maharashtra-dharma; refrain “आनंदवनभुवना”</span></td><td data-l="Form">Anushtubh shloka</td><td class="num" data-l="Verses">59</td><td data-l="Authenticity"><span class="tag good">Authentic</span></td><td data-l="Source"><a href="https://www.transliteral.org/pages/z140402041932/view">transliteral.org</a> (text + English); Ranade’s <i>Ramadasvachanamrut</i> §116–117</td></tr>
-              <tr data-a="traditional"><td class="work" data-l="Work"><b>Aartis</b> <span class="deva">आरत्या</span><span class="sub">Sukhakarta Dukhaharta (Ganesh) · Satrane Uddane Hunkaar Vadani (Hanuman) · Panchanan Haivahan (Vitthal) · Lavthavati Vikrala (Shankar)</span></td><td data-l="Form">Aarti song</td><td class="num" data-l="Verses">≈ 30–40</td><td data-l="Authenticity"><span class="tag warn">Traditional</span></td><td data-l="Source">Print / ubiquitous recitation</td></tr>
-              <tr data-a="traditional"><td class="work" data-l="Work"><b>Letters (patras)</b> <span class="deva">पत्रे</span><span class="sub">To Shivaji (1672), to Sambhaji (1681), “Mulanna Updesh” to his nephews, letters to disciples, matha/utsav regulations</span></td><td data-l="Form">Ovi / prose</td><td class="num" data-l="Verses">≈ 50–100</td><td data-l="Authenticity"><span class="tag warn">Traditional</span></td><td data-l="Source"><a href="https://dasbodhsakholabhyasfoundation.in">Dasbodh Sakhola Abhyas Foundation</a> (two letters)</td></tr>
-              <tr data-a="traditional flagged"><td class="work" data-l="Work"><b>Marathi Ramayana kandas</b> <span class="deva">सुंदरकांड · युद्धकांड</span><span class="sub">A Kishkindha kanda is also claimed by one source</span></td><td data-l="Form">Ovi/shloka <span class="sub">(unverified)</span></td><td class="num" data-l="Verses">1,362?<span class="sub">Sundar + Yuddha; single source, counts unconfirmed</span></td><td data-l="Authenticity"><span class="tag warn">Attributed · counts unverified</span></td><td data-l="Source">Print only</td></tr>
-              <tr data-a="traditional"><td class="work" data-l="Work"><b>Minor prakaranas</b><span class="sub">Poorvarambh, Antarbhav, Chaturthman, Panchman, Manpanchak, Janaswabhav-Gosavi, Panchasamasi, Saptasamasi, Sagunadhyan, Nirgunadhyan, Junatpurush, Shadripunirupan, Panchikaranyog, Anvaya-Vyatireka, Vairagya-/Jnana-/Upadesha-shataka, Shadripu-viveka, Raja-dharma, Kshatra-dharma, 11 Laghu Kavita — plus abhangs, padas, bhupalyas, savayas in large numbers</span></td><td data-l="Form">Ovi / shloka / abhang</td><td class="num" data-l="Verses">Unverified<span class="sub">est. 2,000–4,000</span></td><td data-l="Authenticity"><span class="tag warn">Traditional</span></td><td data-l="Source">Print samagra grantha (Sajjangad / Dhule editions) — not online in one place</td></tr>
-              <tr data-a="flagged"><td class="work" data-l="Work"><b>Asmani Sultani · Parachakraniroopan</b><span class="sub">Travel-observation works named in Wikipedia; no text located online</span></td><td data-l="Form">—</td><td class="num" data-l="Verses">Unknown</td><td data-l="Authenticity"><span class="tag bad">Attested only · text unverified</span></td><td data-l="Source">—</td></tr>
-              <tr data-a="flagged"><td class="work" data-l="Work"><b>Aparokshanubhav</b></td><td data-l="Form">—</td><td class="num" data-l="Verses">—</td><td data-l="Authenticity"><span class="tag bad">Not his</span><span class="sub">It is a work of Adi Shankaracharya, sometimes wrongly attributed to Ramdas</span></td><td data-l="Source">—</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="kbd-note">Verse counts for the minor prakaranas, the Ramayana kandas and the total abhang/pada counts are not available from online sources; the printed samagra grantha (Sajjangad / Dhule editions) is the reference.</p>
-      </section>
-
-      <!-- ================= SANSKRIT ================= -->
-      <section id="sanskrit">
-        <h2><span class="no">3</span>Did Ramdas compose in Sanskrit? — No verified work</h2>
-        <p class="lede">Ramdas composed in Marathi. A careful check of scholarly, encyclopaedic and manuscript-catalogue sources found no Sanskrit work by him.</p>
-        <div class="grid3">
-          <div class="card"><h3 style="margin-top:0">Certain</h3><p style="margin:0">Ramdas’s <b>entire extant, attributed corpus is in Marathi</b>. No Sanskrit composition by him is attested in any reputable source found — scholarly, encyclopaedic or manuscript-catalogue.</p></div>
-          <div class="card"><h3 style="margin-top:0">Traditional</h3><p style="margin:0">Nothing in Sanskrit is traditionally attributed to him either. (The famous Sanskrit Hanuman verse <i>“manojavam maruta-tulya-vegam”</i> belongs to the <b>Ram Raksha Stotra</b> — it is also sung as a dhyana verse with Tulsidas’s Hanuman Chalisa — and is <b>not</b> Ramdas’s; a common confusion.)</p></div>
-          <div class="card"><h3 style="margin-top:0">What does exist</h3><ul class="tight" style="margin:0; padding-left:18px"><li>He is said to have had <b>mastery</b> over Marathi, Sanskrit, Hindi and Urdu — knowledge, not composition.</li><li>A <b>Sanskrit translation of the Dasbodh</b> exists (later hand; translator unidentified).</li><li>A modern blog’s Sanskrit rendering of Manache Shlok (“मनोबोधः”) is <b>not</b> by Ramdas.</li></ul></div>
-        </div>
-      </section>
-
-      <!-- ================= DASBODH & EDITIONS ================= -->
-      <section id="dasbodh">
-        <h2><span class="no">4</span>Dasbodh in depth — structure, recensions, editions</h2>
-        <div class="grid2">
-          <div class="card">
-            <h3 style="margin-top:0">Structure</h3>
-            <ul class="tight">
-              <li><b>20 dashaks × 10 samasas = 200 samasas</b> — every dashak has exactly 10 samasas (Marathi Vishwakosh; mr.wikipedia; Belsare preface). Samasa lengths vary, ~30–40 ovis on average.</li>
-              <li><b>7,751 ovis</b> in the standard count. Variants in the sources: 7,750 (mr.wiki), 7,752 (Deming, <i>Ramdas and the Ramdasis</i>, 1931; <i>Saints of Maharashtra</i>), ~7,754 (popular). The count depends on the edition followed.</li>
-              <li><b>Two recensions:</b> the old <b>21-samas “Juna Dasbodh”</b> and the current 200-samas text. Juna Dasbodh has its own editions (Tendulkar, Karandikar, Joshi, R.S. &amp; Suniti Sahasrabuddhe).</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 style="margin-top:0">Standard edition &amp; translations</h3>
-            <ul class="tight">
-              <li><b>Working text:</b> <i>Granthraj Dasbodh</i>, 9th ed., Samarth Seva Mandal, Sajjangad (2002), ed. <b>Bhaskarbuva Ramdasi</b>, following the <b>Domgaon math manuscript</b> — the de-facto standard. Variant readings exist across the Domgaon / Shirgaon / Ekkehalli math copies; a true critical edition collating all manuscripts does not yet exist in print.</li>
-              <li><b>English translations</b> (all 20th–21st c., <span class="tag bad">copyrighted</span>): K.V. “Baba” <b>Belsare</b> (complete prose), <b>Sadguru Publishing 2010</b> (David Moe), <b>John Norwell 2015</b>, <b>W.G. Tambwekar 1992</b>; partial summaries by V.H. Date (1975) and V.S. Kanvinde (1963). German, Sanskrit, Hindi, Tamil, Telugu, Kannada, Gujarati and Sindhi translations exist — translators mostly unidentified.</li>
-              <li><b>Manache Shlok in English:</b> Suryanarayana’s translation (with Atmaram). Marathi bhavarthas are numerous (e.g. the marathimati.com verse-by-verse series).</li>
-              <li><b>Scholarship:</b> R.D. Ranade, <i>Ramadasvachanamrut</i>; Wilbur S. Deming (1931); Narahar Phatak’s biography; भा. श्री. परांजपे, <i>रामदासांचे साहित्यशास्त्र</i> (1973); the living nirupan tradition (Dharmadhikari line, Dasbodh Sakhola Abhyas Foundation).</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SOURCES ================= -->
-      <section id="sources">
-        <h2><span class="no">5</span>Online text sources</h2>
-        <p class="lede">Where reliable full texts and references can be found today.</p>
-        <div class="tblwrap">
-          <table>
-            <thead><tr><th>Resource</th><th>What it holds</th></tr></thead>
-            <tbody>
-              <tr><td class="work" data-l="Resource"><a href="https://sanskritdocuments.org/~sanskrit/marathi/index.html">sanskritdocuments.org — Marathi index</a></td><td data-l="Holds">Complete Dasbodh in Unicode Devanagari, dashak-wise (ITX/PS/PDF); audio (Meena Tapaswi, CC; Dilip Apte / Gitapress); links onward</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://mr.wikibooks.org/wiki/करुणाष्टके">mr.wikibooks — करुणाष्टके</a></td><td data-l="Holds">Karunashtake text with verse-by-verse Marathi bhavarth</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://en.wikipedia.org/wiki/Samarth_Ramdas">en.wikipedia — Samarth Ramdas</a> · <a href="https://en.wikipedia.org/wiki/Dasbodh">Dasbodh</a></td><td data-l="Holds">Biography, works list, 11-Maruti table, dispute notes; Dasbodh structure and translations</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="http://www.dasbodh.com">dasbodh.com</a></td><td data-l="Holds">Online library of the Dasbodh in various languages plus other Ramdas literature (cited by Wikipedia and sanskritdocuments.org)</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://archive.org/details/dasbodh_202007">archive.org — Dasbodh full text</a></td><td data-l="Holds">Full Devanagari text scan (djvu text layer available)</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="http://www.dasbodha.org">dasbodha.org</a></td><td data-l="Holds">Scanned <i>Shrimat Grantharaj Dasbodh</i> (Satkaryottejak Sabha, Dhule), selectable by dashak/samas, marked for parayana</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://www.santsahitya.in/sant-samarth-ramdash/dasbodh/">santsahitya.in — सार्थ दासबोध</a></td><td data-l="Holds">Dashak-wise Dasbodh with meaning, video and audio (site content copyrighted)</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://vishwakosh.marathi.gov.in/18456/">Marathi Vishwakosh — Dasbodh article</a></td><td data-l="Holds">Scholarly article: structure, textual history, recensions (Maharashtra state encyclopedia)</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://www.transliteral.org/pages/z140402041932/view">transliteral.org — आनंदवनभुवनी</a></td><td data-l="Holds">Full Devanagari text of Anandavanbhuvani + English translation</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://gurudevranade.com/wp-content/uploads/2022/01/RamadasVachanamrut-by-R-D-Ranade.pdf">R.D. Ranade — <i>Ramadasvachanamrut</i> (PDF)</a></td><td data-l="Holds">Scholarly selections from across the corpus, incl. Anandavanbhuvan</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://www.nakshatra.app/hanuman-stotra-lyrics.html">nakshatra.app — भीमरूपी स्तोत्र</a></td><td data-l="Holds">Full 17-verse Devanagari text (devotional site; text matches standard recitation)</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://searcharchives.bl.uk/catalog/040-002749054">British Library — MS EAP023/1/1/4</a></td><td data-l="Holds">Manuscript catalogue record: “Bhimarupi Stotra… Author: Ramadasa”</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="http://www.samarthramdas400.in">samarthramdas400.in</a> · <a href="http://www.samartharamdas.com">samartharamdas.com</a></td><td data-l="Holds">400th-birth-anniversary site (correspondence course, multilingual books/audio-video, Sajjangad Seva Mandal); official Shri Ramdas Swami Sansthan, Sajjangad</td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://www.marathimati.com/2008/03/manache-shlok-48.html">marathimati.com — Manache Shlok series</a></td><td data-l="Holds">Verse-by-verse Manache Shlok with Marathi arth</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="kbd-note">No single online source holds the Atmaram or the minor prakaranas; for those, the printed samagra grantha (Sajjangad / Dhule editions) is the reference text.</p>
-      </section>
-
-      <footer>
-        <p><a href="index.html">← Back to the study library</a></p>
-      </footer>
-
-    </div>
-    <script>
-      (function () {
-        var btns = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
-        var rows = Array.prototype.slice.call(document.querySelectorAll('#workstable tbody tr'));
-        var count = document.getElementById('rowcount');
-        function apply(f) {
-          var shown = 0;
-          rows.forEach(function (r) {
-            var tags = (r.getAttribute('data-a') || '').split(' ');
-            var ok = f === 'all' || tags.indexOf(f) !== -1;
-            r.style.display = ok ? '' : 'none';
-            if (ok) shown++;
-          });
-          count.textContent = shown + ' of ' + rows.length + ' entries';
-        }
-        btns.forEach(function (b) {
-          b.addEventListener('click', function () {
-            btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-            b.setAttribute('aria-pressed', 'true');
-            apply(b.getAttribute('data-f'));
-          });
-        });
-        apply('all');
-      })();
-    </script>
-  </body>
+</body>
 </html>
