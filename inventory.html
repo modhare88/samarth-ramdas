@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Ramdas Swami Works Inventory — Research &amp; Library Plan</title>
+    <title>Samarth Ramdas — Works Inventory &amp; Research</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600;700;800&family=Mukta+Mahee:wght@400;600&display=swap" rel="stylesheet" />
@@ -184,60 +184,30 @@
       <header class="hero">
         <div class="om">॥ श्रीराम समर्थ ॥</div>
         <h1>Samarth Ramdas Swami <span class="deva">· समर्थ रामदास स्वामी</span></h1>
-        <p class="sub">A source-backed inventory of his life and complete works — and the plan for an eighth verse-by-verse deep-dive study library, built on the same rebuild-kit pattern as the Bhagavad Gita, Adi Shankaracharya, Dnyaneshwari and Ashtavakra Gita libraries.</p>
+        <p class="sub">A source-backed inventory of his life and complete works.</p>
         <div class="meta">
-          <span>Research compiled <b>19 October 2026</b></span>
           <span>Corpus language: <b>Marathi</b> (no Sanskrit originals — see §3)</span>
           <span>Disputed facts are flagged <span class="tag warn">disputed</span> wherever they appear</span>
         </div>
         <div class="statgrid">
           <div class="stat"><b>7,751</b><span>ovis in the Dasbodh — 20 dashaks × 10 samasas = 200 samasas (count variants noted in §4)</span></div>
-          <div class="stat"><b>205</b><span>Manache Shlok — the most memorised work; fastest complete win in the corpus</span></div>
-          <div class="stat"><b>≈ 8,500</b><span>pages in Phase 1 (P1–P4 works + index pages); full corpus est. 11,000–13,000</span></div>
+          <div class="stat"><b>205</b><span>Manache Shlok — the most memorised work in the corpus</span></div>
           <div class="stat"><b>0</b><span>Sanskrit works verified — his entire extant corpus is Marathi (§3)</span></div>
-          <div class="stat"><b>1608–1681/82</b><span>lifespan — the death year itself is one of the open questions (§7)</span></div>
+          <div class="stat"><b>1608–1681/82</b><span>lifespan — the death year is disputed (see §1)</span></div>
         </div>
         <nav class="toc" aria-label="Contents">
-          <a href="#pattern">The library pattern</a>
           <a href="#bio">1 · Biography</a>
           <a href="#works">2 · Works inventory</a>
           <a href="#sanskrit">3 · Sanskrit works?</a>
           <a href="#dasbodh">4 · Dasbodh &amp; editions</a>
           <a href="#sources">5 · Online text sources</a>
-          <a href="#plan">6 · Build plan</a>
-          <a href="#open">7 · Open questions</a>
         </nav>
       </header>
-
-      <!-- ================= PATTERN ================= -->
-      <section id="pattern">
-        <h2>The pattern this library will follow</h2>
-        <p class="lede">Your seven existing libraries share one architecture, reviewed in Drive before this research began. The Ramdas library reuses it unchanged in shape, with three adaptations forced by the material itself.</p>
-        <div class="grid2">
-          <div class="card">
-            <h3 style="margin-top:0">The house pattern (from Drive)</h3>
-            <ul class="tight">
-              <li><b>setup/ = rebuild kit, the source of truth:</b> content JSONs → <code>build.py</code> (static site generator) → self-contained HTML pages → <code>sync_drive.py</code> (idempotent, size-diff) → Drive distribution folders + a portable site zip. Drive holds generated HTML; setup holds source.</li>
-              <li><b>Verse-page anatomy:</b> original text (Devanagari + IAST), sandhi-vigraha, EN + Marathi translations, word-by-word grammar cards with usage examples, spiritual meaning, traditional commentaries, EN / EN+मराठी / मराठी toggle, per-verse personal notes.</li>
-              <li><b>Index layers:</b> library index → work/chapter index → verse pages, with cross-link pills into sibling libraries where a verse is shared.</li>
-              <li><b>Recension honesty:</b> misattributions and textual variants are flagged on the page, never silently normalised (the Ashtavakra and Parashuram libraries both carry on-page textual notes).</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 style="margin-top:0">Three adaptations for Ramdas</h3>
-            <ul class="tight">
-              <li><b>The original is Marathi, not Sanskrit.</b> The Devanagari text is 17th-century Marathi; “sandhi-vigraha” becomes <b>pada-vigraha</b> (word-splitting of the ovi line), and the Marathi side of the page becomes a <b>modern-Marathi bhavartha</b> (plain-meaning paraphrase) beside the English translation. IAST of the Marathi text remains available from the same field.</li>
-              <li><b>Categories change:</b> <code>grantha</code> (the Dasbodh), <code>prakarana</code> (Atmaram + the minor works), <code>stotra</code>, <code>aarti</code>, <code>patra</code> (letters). Dasbodh units are <b>dashak → samas → ovi</b>; the schema’s chapter/verse fields map directly.</li>
-              <li><b>Commentaries are paraphrased, never quoted</b> — the modern English translations (Belsare, Norwell, Moe) and Marathi tikas are all in copyright (§4). The originals are public domain; the library’s translations and word-cards are written fresh for the project, as in the Shankaracharya library.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
 
       <!-- ================= BIOGRAPHY ================= -->
       <section id="bio">
         <h2><span class="no">1</span>Biography — verified chronology</h2>
-        <p class="lede">Narayan Suryaji Thosar of Jamb — the boy who ran from his own wedding, spent twelve years in tapasya at Takli, twelve more walking India, then built the Ramdasi sampradaya around Chafal and Sajjangad. Dates below follow the research report; items marked <span class="tag warn">disputed</span> are genuinely contested in the sources, not settled facts.</p>
+        <p class="lede">Narayan Suryaji Thosar of Jamb — the boy who ran from his own wedding, spent twelve years in tapasya at Takli, twelve more walking India, then built the Ramdasi sampradaya around Chafal and Sajjangad. Dates follow the sources cited below; items marked <span class="tag warn">disputed</span> are genuinely contested in the sources, not settled facts.</p>
         <div class="tl">
           <div class="tl-row"><div class="yr">1608</div><div><p><b>Born Narayan Suryaji (Suryajipant) Thosar</b> at <b>Jamb</b> (present Jalna district; then Ahmadnagar Sultanate) on <b>Ram Navami</b>, Shaka 1530 — to Suryajipant and Ranubai Thosar, a Deshastha Rigvedi Brahmin family. Elder brother Gangadhar; his father was a Surya devotee. <span class="src">Scholarly works give the birth year as “c. 1608”; Ram Navami, Shaka 1530 is the traditional date.</span></p></div></div>
           <div class="tl-row"><div class="yr">1615/16</div><div><p>Father dies when Narayan is about 7–8; the boy turns introverted.</p></div></div>
@@ -246,89 +216,66 @@
           <div class="tl-row"><div class="yr">1632–1644</div><div><p><b>Twelve-year pilgrimage across India.</b> His observations of social conditions are recorded in <i>Asmani Sultani</i> and <i>Parachakraniroopan</i> — named in secondary literature, but <span class="tag warn">no text located</span> online; their existence as separate works still needs manuscript verification.</p></div></div>
           <div class="tl-row"><div class="yr">1644</div><div><p>Returns to Maharashtra; Mahabaleshwar; installs Hanuman at <b>Shahapur</b> — the first of the famous <b>11 Marutis</b> (installed 1644–1654). Rama Navami celebrations at Masur.</p></div></div>
           <div class="tl-row"><div class="yr">1648</div><div><p>Installs the Rama idol (found in the Krishna river) at <b>Chafal</b>; founds the <b>first matha and the Ramdasi sect</b> there.</p></div></div>
-          <div class="tl-row"><div class="yr">1649</div><div><p>Traditional date of the <b>first meeting with Chhatrapati Shivaji Maharaj</b> at Shinganwadi near Chafal (anugraha, Vaishakh, Shaka 1571). <span class="tag warn">disputed</span> <span class="src">Wikipedia notes both the guru-association claims and their denial “have been debated among scholars and historians.” The depth of the guru–disciple relationship remains an open scholarly question — the library should present it as tradition, flagged.</span></p></div></div>
+          <div class="tl-row"><div class="yr">1649</div><div><p>Traditional date of the <b>first meeting with Chhatrapati Shivaji Maharaj</b> at Shinganwadi near Chafal (anugraha, Vaishakh, Shaka 1571). <span class="tag warn">disputed</span> <span class="src">Wikipedia notes both the guru-association claims and their denial “have been debated among scholars and historians.” The depth of the guru–disciple relationship remains an open scholarly question — best treated as tradition.</span></p></div></div>
           <div class="tl-row"><div class="yr">1654</div><div><p><b>Dasbodh</b> narrated at <b>Shivtharghal</b> (cave, Raigad district), dictated to his disciple <b>Kalyan Swami</b>. (Discourses were compiled across 1659–1681 per <i>Saints of Maharashtra</i>.)</p></div></div>
           <div class="tl-row"><div class="yr">1672</div><div><p>Advisory <b>letter to Shivaji</b> — “Nishchayacha Mahameru… Shrimant Yogi… Jaanata Raja” — written from Chafal.</p></div></div>
           <div class="tl-row"><div class="yr">1673–76</div><div><p>Shivaji conquers Parli fort (1673) and renames it <b>Sajjangad</b>; Ramdas settles there permanently at Shivaji’s request (1676).</p></div></div>
           <div class="tl-row"><div class="yr">1680</div><div><p>Death of Shivaji at Raigad.</p></div></div>
           <div class="tl-row"><div class="yr">1681</div><div><p>Advisory <b>letter to Sambhaji</b> on statecraft; Sambhaji later builds the samadhi temple at Sajjangad.</p></div></div>
-          <div class="tl-row"><div class="yr">1681 / 1682</div><div><p><b>Death at Sajjangad</b>: a five-day <i>prayopaveshana</i> (fast unto death), chanting the taraka mantra “Shri Ram Jai Ram Jai Jai Ram” beside the Rama–Sita–Lakshmana–Hanuman idols brought from Thanjavur; Uddhav Swami and Akka Swami present. <span class="tag warn">disputed year</span> <span class="src">Traditional tithi: Magh vadya navami, Shaka 1603 (“Das-navami”). Marathi sources render it 2 February 1681; English Wikipedia’s infobox gives 1682 — and strictly, Magha of Shaka 1603 falls in Jan–Feb 1682 CE. Unresolved; the library must flag it, exactly as the report does.</span></p></div></div>
+          <div class="tl-row"><div class="yr">1681 / 1682</div><div><p><b>Death at Sajjangad</b>: a five-day <i>prayopaveshana</i> (fast unto death), chanting the taraka mantra “Shri Ram Jai Ram Jai Jai Ram” beside the Rama–Sita–Lakshmana–Hanuman idols brought from Thanjavur; Uddhav Swami and Akka Swami present. <span class="tag warn">disputed year</span> <span class="src">Traditional tithi: Magh vadya navami, Shaka 1603 (“Das-navami”). Marathi sources render it 2 February 1681; English Wikipedia’s infobox gives 1682 — and strictly, Magha of Shaka 1603 falls in Jan–Feb 1682 CE. The year remains unresolved.</span></p></div></div>
         </div>
         <div class="card" style="margin-top:14px">
-          <h3 style="margin-top:0">Other disputed or legendary points to flag on-page</h3>
+          <h3 style="margin-top:0">Other disputed or legendary points</h3>
           <ul class="tight">
             <li><b>Mathas founded:</b> “700–1100” is the common claim; biographer <b>Narahar Phatak</b> says fewer.</li>
             <li><b>Meeting with Guru Hargobind</b> at Srinagar — attested in the Sikh <i>Panjah Sakhian</i> and the 18th-century <i>Ramdas Swamichi Bakhar</i>; presented as tradition, not settled history.</li>
             <li><b>The Shivaji–Ramdas relationship</b> (above): traditional guru–shishya account vs. minimalist historians.</li>
           </ul>
-          <p class="small" style="margin-bottom:0">Sources for this section: English Wikipedia “Samarth Ramdas” (read live, 19 Oct 2026) and its cited references; Marathi Vishwakosh; sannidhi.net and marathimati.com (indexed). Full source list in §5 and the footer.</p>
+          <p class="small" style="margin-bottom:0">Sources for this section: English Wikipedia “Samarth Ramdas” and its cited references; Marathi Vishwakosh; sannidhi.net and marathimati.com. Full source list in §5.</p>
         </div>
       </section>
 
       <!-- ================= WORKS ================= -->
       <section id="works">
         <h2><span class="no">2</span>The works — complete inventory</h2>
-        <p class="lede">Every work traditionally attributed to Ramdas, with form, verse count, authenticity and the priority the research assigns it for digitisation. His forms: <b>ovi</b> (the Dasbodh/Atmaram metre), Marathi <b>shloka</b>, <b>bhujangaprayat vritta</b>, <b>abhang</b>, <b>aarti/pada/bhupali</b> songs, and <b>patra</b> (letters). Filter the table by status:</p>
+        <p class="lede">Every work traditionally attributed to Ramdas, with form, verse count and authenticity. His forms: <b>ovi</b> (the Dasbodh/Atmaram metre), Marathi <b>shloka</b>, <b>bhujangaprayat vritta</b>, <b>abhang</b>, <b>aarti/pada/bhupali</b> songs, and <b>patra</b> (letters). Filter the table by status:</p>
         <div class="filters" role="group" aria-label="Filter works">
           <button type="button" data-f="all" aria-pressed="true">All</button>
           <button type="button" data-f="authentic" aria-pressed="false">Authentic</button>
           <button type="button" data-f="traditional" aria-pressed="false">Traditional attribution</button>
-          <button type="button" data-f="phase1" aria-pressed="false">Phase 1 (P1–P4)</button>
-          <button type="button" data-f="flagged" aria-pressed="false">Disputed / excluded</button>
+          <button type="button" data-f="flagged" aria-pressed="false">Disputed / not his</button>
           <span class="count" id="rowcount"></span>
         </div>
         <div class="tblwrap">
           <table id="workstable">
-            <thead><tr><th>Work</th><th>Form</th><th>Verses</th><th>Authenticity</th><th>Best online source</th><th>Priority</th></tr></thead>
+            <thead><tr><th>Work</th><th>Form</th><th>Verses</th><th>Authenticity</th><th>Best online source</th></tr></thead>
             <tbody>
-              <tr data-a="authentic phase1"><td class="work" data-l="Work"><b>Dasbodh</b> <span class="deva">दासबोध</span><span class="sub">“Granthraj” — the magnum opus; bhakti, jnana, vairagya, vyavahara, rajakarana</span></td><td data-l="Form">Ovi</td><td class="num" data-l="Verses">7,751 ovis<span class="sub">variants 7,750 / 7,752 / ~7,754</span></td><td data-l="Authenticity"><span class="tag good">Authentic · core</span></td><td data-l="Source"><a href="https://sanskritdocuments.org/~sanskrit/marathi/index.html">sanskritdocuments.org</a>, dasbodh.com, archive.org</td><td data-l="Priority"><b>P1</b></td></tr>
-              <tr data-a="authentic phase1"><td class="work" data-l="Work"><b>Manache Shlok</b> <span class="deva">मनाचे श्लोक</span><span class="sub">Also called <b>Manobodh</b> — the same work, not a separate one. Recorded with disciple Kalyan Swami.</span></td><td data-l="Form">Shloka, bhujangaprayat vritta</td><td class="num" data-l="Verses">205 shlokas</td><td data-l="Authenticity"><span class="tag good">Authentic · core</span></td><td data-l="Source"><a href="https://www.marathimati.com/2008/03/manache-shlok-48.html">marathimati.com series</a>, dasbodh.com</td><td data-l="Priority"><b>P2</b></td></tr>
-              <tr data-a="authentic phase1"><td class="work" data-l="Work"><b>Atmaram</b> <span class="deva">आत्माराम</span><span class="sub">Advaita-jnana prakarana — “the Dasbodh’s jnana in brief”; tika by Bhaskarbuwa Ramdasi</span></td><td data-l="Form">Ovi</td><td class="num" data-l="Verses">183 ovis<span class="sub">5 samasas</span></td><td data-l="Authenticity"><span class="tag good">Authentic</span></td><td data-l="Source">mr.wikisource <span class="sub">(re-verify — fetch was blocked during research)</span>; print samagra</td><td data-l="Priority"><b>P3</b></td></tr>
-              <tr data-a="traditional phase1"><td class="work" data-l="Work"><b>Bhimrupi Maruti Stotra</b> <span class="deva">भीमरूपी महारुद्र</span><span class="sub">Colophon reads “इति श्री रामदासकृतं… श्री मारुतीस्तोत्रम्”; a British Library manuscript (EAP023/1/1/4) catalogues it with “Author: Ramadasa”</span></td><td data-l="Form">Shloka (anushtubh-type)</td><td class="num" data-l="Verses">17<span class="sub">15 + phalashruti</span></td><td data-l="Authenticity"><span class="tag warn">Traditional · unchallenged</span><span class="sub">no critical authorship study found</span></td><td data-l="Source"><a href="https://www.nakshatra.app/hanuman-stotra-lyrics.html">nakshatra.app</a>; <a href="https://searcharchives.bl.uk/catalog/040-002749054">British Library MS</a></td><td data-l="Priority"><b>P4a</b></td></tr>
-              <tr data-a="authentic phase1"><td class="work" data-l="Work"><b>Karunashtake</b> <span class="deva">करुणाष्टके</span><span class="sub">His earliest writings per <i>Saints of Maharashtra</i>; includes “रघूनायका मागणे हेचि आतां” (bhujangaprayat) and “बुद्धि दे रघूनायका” (anushtubh)</span></td><td data-l="Form">Mixed shloka</td><td class="num" data-l="Verses">≈ 80–120<span class="sub">8 ashtakas traditional, <b>only 6 extant</b>; exact total unverified</span></td><td data-l="Authenticity"><span class="tag good">Authentic</span> <span class="tag warn">partial survival</span></td><td data-l="Source"><a href="https://mr.wikibooks.org/wiki/करुणाष्टके">mr.wikibooks</a> (text + bhavarth)</td><td data-l="Priority"><b>P4b</b></td></tr>
-              <tr data-a="authentic"><td class="work" data-l="Work"><b>Anandavanbhuvani</b> <span class="deva">आनंदवनभुवनी</span><span class="sub">Celebrates Shivaji’s rajyabhishek and Maharashtra-dharma; refrain “आनंदवनभुवना”</span></td><td data-l="Form">Anushtubh shloka</td><td class="num" data-l="Verses">59</td><td data-l="Authenticity"><span class="tag good">Authentic</span></td><td data-l="Source"><a href="https://www.transliteral.org/pages/z140402041932/view">transliteral.org</a> (text + English); Ranade’s <i>Ramadasvachanamrut</i> §116–117</td><td data-l="Priority">P5</td></tr>
-              <tr data-a="traditional"><td class="work" data-l="Work"><b>Aartis</b> <span class="deva">आरत्या</span><span class="sub">Sukhakarta Dukhaharta (Ganesh) · Satrane Uddane Hunkaar Vadani (Hanuman) · Panchanan Haivahan (Vitthal) · Lavthavati Vikrala (Shankar)</span></td><td data-l="Form">Aarti song</td><td class="num" data-l="Verses">≈ 30–40</td><td data-l="Authenticity"><span class="tag warn">Traditional</span></td><td data-l="Source">Print / ubiquitous recitation</td><td data-l="Priority">P6</td></tr>
-              <tr data-a="traditional"><td class="work" data-l="Work"><b>Letters (patras)</b> <span class="deva">पत्रे</span><span class="sub">To Shivaji (1672), to Sambhaji (1681), “Mulanna Updesh” to his nephews, letters to disciples, matha/utsav regulations</span></td><td data-l="Form">Ovi / prose</td><td class="num" data-l="Verses">≈ 50–100</td><td data-l="Authenticity"><span class="tag warn">Traditional</span></td><td data-l="Source"><a href="https://dasbodhsakholabhyasfoundation.in">Dasbodh Sakhola Abhyas Foundation</a> (two letters)</td><td data-l="Priority">P7</td></tr>
-              <tr data-a="traditional flagged"><td class="work" data-l="Work"><b>Marathi Ramayana kandas</b> <span class="deva">सुंदरकांड · युद्धकांड</span><span class="sub">A Kishkindha kanda is also claimed by one source</span></td><td data-l="Form">Ovi/shloka <span class="sub">(unverified)</span></td><td class="num" data-l="Verses">1,362?<span class="sub">Sundar+Yuddha — weak single source; corroborate from print</span></td><td data-l="Authenticity"><span class="tag warn">Attributed · counts unverified</span></td><td data-l="Source">Print only</td><td data-l="Priority">P8</td></tr>
-              <tr data-a="traditional"><td class="work" data-l="Work"><b>Minor prakaranas</b><span class="sub">Poorvarambh, Antarbhav, Chaturthman, Panchman, Manpanchak, Janaswabhav-Gosavi, Panchasamasi, Saptasamasi, Sagunadhyan, Nirgunadhyan, Junatpurush, Shadripunirupan, Panchikaranyog, Anvaya-Vyatireka, Vairagya-/Jnana-/Upadesha-shataka, Shadripu-viveka, Raja-dharma, Kshatra-dharma, 11 Laghu Kavita — plus abhangs, padas, bhupalyas, savayas in large numbers</span></td><td data-l="Form">Ovi / shloka / abhang</td><td class="num" data-l="Verses">Unverified<span class="sub">est. 2,000–4,000 across P8</span></td><td data-l="Authenticity"><span class="tag warn">Traditional</span></td><td data-l="Source">Print samagra grantha (Sajjangad / Dhule editions) — not online in one place</td><td data-l="Priority">P8</td></tr>
-              <tr data-a="flagged"><td class="work" data-l="Work"><b>Asmani Sultani · Parachakraniroopan</b><span class="sub">Travel-observation works named in Wikipedia; no text located online</span></td><td data-l="Form">—</td><td class="num" data-l="Verses">Unknown</td><td data-l="Authenticity"><span class="tag bad">Attested only · text unverified</span></td><td data-l="Source">—</td><td data-l="Priority">—</td></tr>
-              <tr data-a="flagged"><td class="work" data-l="Work"><b>“Pancharatna / Ratnapanchaka”</b></td><td data-l="Form">—</td><td class="num" data-l="Verses">—</td><td data-l="Authenticity"><span class="tag bad">Not verified — likely a confusion</span><span class="sub">search found only Shankara’s pancharatnas; exclude without manuscript evidence</span></td><td data-l="Source">—</td><td data-l="Priority">Exclude</td></tr>
-              <tr data-a="flagged"><td class="work" data-l="Work"><b>“Sukshma-…?”</b></td><td data-l="Form">—</td><td class="num" data-l="Verses">—</td><td data-l="Authenticity"><span class="tag bad">Unidentified</span><span class="sub">no matching title found</span></td><td data-l="Source">—</td><td data-l="Priority">Exclude</td></tr>
-              <tr data-a="flagged"><td class="work" data-l="Work"><b>Aparokshanubhav</b></td><td data-l="Form">—</td><td class="num" data-l="Verses">—</td><td data-l="Authenticity"><span class="tag bad">Not his</span><span class="sub">It is Shankara’s — confirmed by a Maharashtra Police Constable 2017 exam key; it belongs to the Adi Shankaracharya library, not this one</span></td><td data-l="Source">—</td><td data-l="Priority">Exclude</td></tr>
+              <tr data-a="authentic"><td class="work" data-l="Work"><b>Dasbodh</b> <span class="deva">दासबोध</span><span class="sub">“Granthraj” — the magnum opus; bhakti, jnana, vairagya, vyavahara, rajakarana</span></td><td data-l="Form">Ovi</td><td class="num" data-l="Verses">7,751 ovis<span class="sub">variants 7,750 / 7,752 / ~7,754</span></td><td data-l="Authenticity"><span class="tag good">Authentic · core</span></td><td data-l="Source"><a href="https://sanskritdocuments.org/~sanskrit/marathi/index.html">sanskritdocuments.org</a>, dasbodh.com, archive.org</td></tr>
+              <tr data-a="authentic"><td class="work" data-l="Work"><b>Manache Shlok</b> <span class="deva">मनाचे श्लोक</span><span class="sub">Also called <b>Manobodh</b> — the same work, not a separate one. Recorded with disciple Kalyan Swami.</span></td><td data-l="Form">Shloka, bhujangaprayat vritta</td><td class="num" data-l="Verses">205 shlokas</td><td data-l="Authenticity"><span class="tag good">Authentic · core</span></td><td data-l="Source"><a href="https://www.marathimati.com/2008/03/manache-shlok-48.html">marathimati.com series</a>, dasbodh.com</td></tr>
+              <tr data-a="authentic"><td class="work" data-l="Work"><b>Atmaram</b> <span class="deva">आत्माराम</span><span class="sub">Advaita-jnana prakarana — “the Dasbodh’s jnana in brief”; tika by Bhaskarbuwa Ramdasi</span></td><td data-l="Form">Ovi</td><td class="num" data-l="Verses">183 ovis<span class="sub">5 samasas</span></td><td data-l="Authenticity"><span class="tag good">Authentic</span></td><td data-l="Source">mr.wikisource; print samagra</td></tr>
+              <tr data-a="traditional"><td class="work" data-l="Work"><b>Bhimrupi Maruti Stotra</b> <span class="deva">भीमरूपी महारुद्र</span><span class="sub">Colophon reads “इति श्री रामदासकृतं… श्री मारुतीस्तोत्रम्”; a British Library manuscript (EAP023/1/1/4) catalogues it with “Author: Ramadasa”</span></td><td data-l="Form">Shloka (anushtubh-type)</td><td class="num" data-l="Verses">17<span class="sub">15 + phalashruti</span></td><td data-l="Authenticity"><span class="tag warn">Traditional · unchallenged</span><span class="sub">no critical authorship study found</span></td><td data-l="Source"><a href="https://www.nakshatra.app/hanuman-stotra-lyrics.html">nakshatra.app</a>; <a href="https://searcharchives.bl.uk/catalog/040-002749054">British Library MS</a></td></tr>
+              <tr data-a="authentic"><td class="work" data-l="Work"><b>Karunashtake</b> <span class="deva">करुणाष्टके</span><span class="sub">His earliest writings per <i>Saints of Maharashtra</i>; includes “रघूनायका मागणे हेचि आतां” (bhujangaprayat) and “बुद्धि दे रघूनायका” (anushtubh)</span></td><td data-l="Form">Mixed shloka</td><td class="num" data-l="Verses">≈ 80–120<span class="sub">8 ashtakas traditional, <b>only 6 extant</b>; exact total unverified</span></td><td data-l="Authenticity"><span class="tag good">Authentic</span> <span class="tag warn">partial survival</span></td><td data-l="Source"><a href="https://mr.wikibooks.org/wiki/करुणाष्टके">mr.wikibooks</a> (text + bhavarth)</td></tr>
+              <tr data-a="authentic"><td class="work" data-l="Work"><b>Anandavanbhuvani</b> <span class="deva">आनंदवनभुवनी</span><span class="sub">Celebrates Shivaji’s rajyabhishek and Maharashtra-dharma; refrain “आनंदवनभुवना”</span></td><td data-l="Form">Anushtubh shloka</td><td class="num" data-l="Verses">59</td><td data-l="Authenticity"><span class="tag good">Authentic</span></td><td data-l="Source"><a href="https://www.transliteral.org/pages/z140402041932/view">transliteral.org</a> (text + English); Ranade’s <i>Ramadasvachanamrut</i> §116–117</td></tr>
+              <tr data-a="traditional"><td class="work" data-l="Work"><b>Aartis</b> <span class="deva">आरत्या</span><span class="sub">Sukhakarta Dukhaharta (Ganesh) · Satrane Uddane Hunkaar Vadani (Hanuman) · Panchanan Haivahan (Vitthal) · Lavthavati Vikrala (Shankar)</span></td><td data-l="Form">Aarti song</td><td class="num" data-l="Verses">≈ 30–40</td><td data-l="Authenticity"><span class="tag warn">Traditional</span></td><td data-l="Source">Print / ubiquitous recitation</td></tr>
+              <tr data-a="traditional"><td class="work" data-l="Work"><b>Letters (patras)</b> <span class="deva">पत्रे</span><span class="sub">To Shivaji (1672), to Sambhaji (1681), “Mulanna Updesh” to his nephews, letters to disciples, matha/utsav regulations</span></td><td data-l="Form">Ovi / prose</td><td class="num" data-l="Verses">≈ 50–100</td><td data-l="Authenticity"><span class="tag warn">Traditional</span></td><td data-l="Source"><a href="https://dasbodhsakholabhyasfoundation.in">Dasbodh Sakhola Abhyas Foundation</a> (two letters)</td></tr>
+              <tr data-a="traditional flagged"><td class="work" data-l="Work"><b>Marathi Ramayana kandas</b> <span class="deva">सुंदरकांड · युद्धकांड</span><span class="sub">A Kishkindha kanda is also claimed by one source</span></td><td data-l="Form">Ovi/shloka <span class="sub">(unverified)</span></td><td class="num" data-l="Verses">1,362?<span class="sub">Sundar + Yuddha; single source, counts unconfirmed</span></td><td data-l="Authenticity"><span class="tag warn">Attributed · counts unverified</span></td><td data-l="Source">Print only</td></tr>
+              <tr data-a="traditional"><td class="work" data-l="Work"><b>Minor prakaranas</b><span class="sub">Poorvarambh, Antarbhav, Chaturthman, Panchman, Manpanchak, Janaswabhav-Gosavi, Panchasamasi, Saptasamasi, Sagunadhyan, Nirgunadhyan, Junatpurush, Shadripunirupan, Panchikaranyog, Anvaya-Vyatireka, Vairagya-/Jnana-/Upadesha-shataka, Shadripu-viveka, Raja-dharma, Kshatra-dharma, 11 Laghu Kavita — plus abhangs, padas, bhupalyas, savayas in large numbers</span></td><td data-l="Form">Ovi / shloka / abhang</td><td class="num" data-l="Verses">Unverified<span class="sub">est. 2,000–4,000</span></td><td data-l="Authenticity"><span class="tag warn">Traditional</span></td><td data-l="Source">Print samagra grantha (Sajjangad / Dhule editions) — not online in one place</td></tr>
+              <tr data-a="flagged"><td class="work" data-l="Work"><b>Asmani Sultani · Parachakraniroopan</b><span class="sub">Travel-observation works named in Wikipedia; no text located online</span></td><td data-l="Form">—</td><td class="num" data-l="Verses">Unknown</td><td data-l="Authenticity"><span class="tag bad">Attested only · text unverified</span></td><td data-l="Source">—</td></tr>
+              <tr data-a="flagged"><td class="work" data-l="Work"><b>Aparokshanubhav</b></td><td data-l="Form">—</td><td class="num" data-l="Verses">—</td><td data-l="Authenticity"><span class="tag bad">Not his</span><span class="sub">It is a work of Adi Shankaracharya, sometimes wrongly attributed to Ramdas</span></td><td data-l="Source">—</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="kbd-note">Verse counts for the minor prakaranas, the Ramayana kandas and the total abhang/pada counts could not be verified online — they must be taken from the printed samagra grantha before those works enter the pipeline (§7).</p>
-
-        <h3>The first four — why this order</h3>
-        <div class="grid2">
-          <div class="card prio"><div class="rank">P1</div><h3>Dasbodh <span class="deva">दासबोध</span></h3>
-            <p style="margin:0">The doctrinal spine — users will expect it first. Complete, stable text in a standard edition; the Vishwakosh documents its structure and textual history.</p>
-            <dl><dt>Centrality</dt><dd><span class="stars">★★★★★</span></dd><dt>Familiarity</dt><dd><span class="stars">★★★★<span class="off">★</span></span></dd><dt>Text completeness</dt><dd><span class="stars">★★★★★</span></dd><dt>Pages</dt><dd>7,751 verse pages + 221 index pages</dd></dl></div>
-          <div class="card prio"><div class="rank">P2</div><h3>Manache Shlok <span class="deva">मनाचे श्लोक</span></h3>
-            <p style="margin:0">The highest-traffic entry point — memorised across Maharashtra, daily mind-training, his most quotable verses. Fixed text of exactly 205; also the fastest work to finish, so it can prove the pipeline end-to-end.</p>
-            <dl><dt>Centrality</dt><dd><span class="stars">★★★★★</span></dd><dt>Familiarity</dt><dd><span class="stars">★★★★★</span></dd><dt>Text completeness</dt><dd><span class="stars">★★★★★</span></dd><dt>Pages</dt><dd>205 verse pages</dd></dl></div>
-          <div class="card prio"><div class="rank">P3</div><h3>Atmaram <span class="deva">आत्माराम</span></h3>
-            <p style="margin:0">The jnana depth in compact form — 183 ovis in 5 samasas, with an existing tika tradition (Bhaskarbuwa Ramdasi).</p>
-            <dl><dt>Centrality</dt><dd><span class="stars">★★★★<span class="off">★</span></span></dd><dt>Familiarity</dt><dd><span class="stars">★★★<span class="off">★★</span></span></dd><dt>Text completeness</dt><dd><span class="stars">★★★★<span class="off">★</span></span></dd><dt>Pages</dt><dd>183 verse pages</dd></dl></div>
-          <div class="card prio"><div class="rank">P4</div><h3>Bhimrupi Stotra + Karunashtake</h3>
-            <p style="margin:0">The daily-recitation pair: the 17-verse Maruti Stotra sung in akhadas and schools, and the Karunashtake — his earliest, most devotional writing, of which 6 of the traditional 8 ashtakas survive.</p>
-            <dl><dt>Centrality</dt><dd><span class="stars">★★★<span class="off">★★</span></span> – <span class="stars">★★★★<span class="off">★</span></span></dd><dt>Familiarity</dt><dd><span class="stars">★★★★★</span> / <span class="stars">★★★★<span class="off">★</span></span></dd><dt>Text completeness</dt><dd><span class="stars">★★★★★</span> / <span class="stars">★★★<span class="off">★★</span></span></dd><dt>Pages</dt><dd>17 + ≈ 100 verse pages</dd></dl></div>
-        </div>
+        <p class="kbd-note">Verse counts for the minor prakaranas, the Ramayana kandas and the total abhang/pada counts are not available from online sources; the printed samagra grantha (Sajjangad / Dhule editions) is the reference.</p>
       </section>
 
       <!-- ================= SANSKRIT ================= -->
       <section id="sanskrit">
         <h2><span class="no">3</span>Did Ramdas compose in Sanskrit? — No verified work</h2>
-        <p class="lede">This was investigated carefully, because every previous library in the series is Sanskrit-first. The answer shapes the whole design of this one.</p>
+        <p class="lede">Ramdas composed in Marathi. A careful check of scholarly, encyclopaedic and manuscript-catalogue sources found no Sanskrit work by him.</p>
         <div class="grid3">
           <div class="card"><h3 style="margin-top:0">Certain</h3><p style="margin:0">Ramdas’s <b>entire extant, attributed corpus is in Marathi</b>. No Sanskrit composition by him is attested in any reputable source found — scholarly, encyclopaedic or manuscript-catalogue.</p></div>
-          <div class="card"><h3 style="margin-top:0">Traditional</h3><p style="margin:0">Nothing in Sanskrit is traditionally attributed to him either. (The famous Sanskrit Hanuman verse <i>“manojavam maruta-tulya-vegam”</i> belongs to the <b>Ram Raksha Stotra</b> — it is also sung as a dhyana verse with Tulsidas’s Hanuman Chalisa — and is <b>not</b> Ramdas’s; a confusion worth pre-empting on the library’s pages.)</p></div>
+          <div class="card"><h3 style="margin-top:0">Traditional</h3><p style="margin:0">Nothing in Sanskrit is traditionally attributed to him either. (The famous Sanskrit Hanuman verse <i>“manojavam maruta-tulya-vegam”</i> belongs to the <b>Ram Raksha Stotra</b> — it is also sung as a dhyana verse with Tulsidas’s Hanuman Chalisa — and is <b>not</b> Ramdas’s; a common confusion.)</p></div>
           <div class="card"><h3 style="margin-top:0">What does exist</h3><ul class="tight" style="margin:0; padding-left:18px"><li>He is said to have had <b>mastery</b> over Marathi, Sanskrit, Hindi and Urdu — knowledge, not composition.</li><li>A <b>Sanskrit translation of the Dasbodh</b> exists (later hand; translator unidentified).</li><li>A modern blog’s Sanskrit rendering of Manache Shlok (“मनोबोधः”) is <b>not</b> by Ramdas.</li></ul></div>
-        </div>
-        <div class="callout" style="margin-top:14px">
-          <h3>Implication for the library</h3>
-          <p style="margin:0">There is <b>no “Sanskrit originals” track</b> to plan for Ramdas. The source text is the Marathi original; Devanagari + IAST present <i>that</i> text. A Sanskrit-translation track (e.g. Manache Shlok rendered into Sanskrit, as modern authors have done) would be new derivative content created by the project — it must be labelled as such if ever added, never presented as source text.</p>
         </div>
       </section>
 
@@ -340,7 +287,7 @@
             <h3 style="margin-top:0">Structure</h3>
             <ul class="tight">
               <li><b>20 dashaks × 10 samasas = 200 samasas</b> — every dashak has exactly 10 samasas (Marathi Vishwakosh; mr.wikipedia; Belsare preface). Samasa lengths vary, ~30–40 ovis on average.</li>
-              <li><b>7,751 ovis</b> in the standard count. Variants in the sources: 7,750 (mr.wiki), 7,752 (Deming, <i>Ramdas and the Ramdasis</i>, 1931; <i>Saints of Maharashtra</i>), ~7,754 (popular). The library should print the count of the edition it follows and note the variants.</li>
+              <li><b>7,751 ovis</b> in the standard count. Variants in the sources: 7,750 (mr.wiki), 7,752 (Deming, <i>Ramdas and the Ramdasis</i>, 1931; <i>Saints of Maharashtra</i>), ~7,754 (popular). The count depends on the edition followed.</li>
               <li><b>Two recensions:</b> the old <b>21-samas “Juna Dasbodh”</b> and the current 200-samas text. Juna Dasbodh has its own editions (Tendulkar, Karandikar, Joshi, R.S. &amp; Suniti Sahasrabuddhe).</li>
             </ul>
           </div>
@@ -354,99 +301,38 @@
             </ul>
           </div>
         </div>
-        <div class="callout badbox" style="margin-top:14px">
-          <h3>Copyright line for this library</h3>
-          <p style="margin:0"><b>Public domain:</b> the 17th-century Marathi originals themselves, and scans of old print editions on archive.org. <b>Assume copyrighted:</b> every modern translation and tika named above, and santsahitya.in’s content (CC-licensed audio, e.g. Meena Tapaswi’s, excepted). So the library’s architecture stays as in your other libraries: <b>public-domain originals + translations, word-splits and grammar written fresh for the project; commentaries summarised and paraphrased, not reproduced.</b></p>
-        </div>
       </section>
 
       <!-- ================= SOURCES ================= -->
       <section id="sources">
         <h2><span class="no">5</span>Online text sources</h2>
-        <p class="lede">Where reliable full texts live today. “Verified live” means the page was opened and read during this research (19 Oct 2026); “indexed” means it is attested via search results and citing sources but was not opened live this session — re-verify those before building ingest around them.</p>
+        <p class="lede">Where reliable full texts and references can be found today.</p>
         <div class="tblwrap">
           <table>
-            <thead><tr><th>Resource</th><th>What it holds</th><th>Status</th></tr></thead>
+            <thead><tr><th>Resource</th><th>What it holds</th></tr></thead>
             <tbody>
-              <tr><td class="work" data-l="Resource"><a href="https://sanskritdocuments.org/~sanskrit/marathi/index.html">sanskritdocuments.org — Marathi index</a></td><td data-l="Holds">Complete Dasbodh in Unicode Devanagari, dashak-wise (ITX/PS/PDF); audio (Meena Tapaswi, CC; Dilip Apte / Gitapress); links onward</td><td data-l="Status"><span class="tag good">Verified live</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://mr.wikibooks.org/wiki/करुणाष्टके">mr.wikibooks — करुणाष्टके</a></td><td data-l="Holds">Karunashtake text with verse-by-verse Marathi bhavarth</td><td data-l="Status"><span class="tag good">Verified live</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://en.wikipedia.org/wiki/Samarth_Ramdas">en.wikipedia — Samarth Ramdas</a> · <a href="https://en.wikipedia.org/wiki/Dasbodh">Dasbodh</a></td><td data-l="Holds">Biography, works list, 11-Maruti table, dispute notes; Dasbodh structure and translations</td><td data-l="Status"><span class="tag good">Verified live</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="http://www.dasbodh.com">dasbodh.com</a></td><td data-l="Holds">Online library of the Dasbodh in various languages plus other Ramdas literature (cited by Wikipedia and sanskritdocuments.org)</td><td data-l="Status"><span class="tag warn">Indexed</span> <span class="sub">live tab-open failed during research — re-verify</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://archive.org/details/dasbodh_202007">archive.org — Dasbodh full text</a></td><td data-l="Holds">Full Devanagari text scan (djvu text layer available)</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="http://www.dasbodha.org">dasbodha.org</a></td><td data-l="Holds">Scanned <i>Shrimat Grantharaj Dasbodh</i> (Satkaryottejak Sabha, Dhule), selectable by dashak/samas, marked for parayana</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://www.santsahitya.in/sant-samarth-ramdash/dasbodh/">santsahitya.in — सार्थ दासबोध</a></td><td data-l="Holds">Dashak-wise Dasbodh with meaning, video and audio (site content copyrighted)</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://vishwakosh.marathi.gov.in/18456/">Marathi Vishwakosh — Dasbodh article</a></td><td data-l="Holds">Scholarly article: structure, textual history, recensions (Maharashtra state encyclopedia)</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://www.transliteral.org/pages/z140402041932/view">transliteral.org — आनंदवनभुवनी</a></td><td data-l="Holds">Full Devanagari text of Anandavanbhuvani + English translation</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://gurudevranade.com/wp-content/uploads/2022/01/RamadasVachanamrut-by-R-D-Ranade.pdf">R.D. Ranade — <i>Ramadasvachanamrut</i> (PDF)</a></td><td data-l="Holds">Scholarly selections from across the corpus, incl. Anandavanbhuvan</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://www.nakshatra.app/hanuman-stotra-lyrics.html">nakshatra.app — भीमरूपी स्तोत्र</a></td><td data-l="Holds">Full 17-verse Devanagari text (devotional site; text matches standard recitation)</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://searcharchives.bl.uk/catalog/040-002749054">British Library — MS EAP023/1/1/4</a></td><td data-l="Holds">Manuscript catalogue record: “Bhimarupi Stotra… Author: Ramadasa”</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="http://www.samarthramdas400.in">samarthramdas400.in</a> · <a href="http://www.samartharamdas.com">samartharamdas.com</a></td><td data-l="Holds">400th-birth-anniversary site (correspondence course, multilingual books/audio-video, Sajjangad Seva Mandal); official Shri Ramdas Swami Sansthan, Sajjangad</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
-              <tr><td class="work" data-l="Resource"><a href="https://www.marathimati.com/2008/03/manache-shlok-48.html">marathimati.com — Manache Shlok series</a></td><td data-l="Holds">Verse-by-verse Manache Shlok with Marathi arth</td><td data-l="Status"><span class="tag warn">Indexed</span></td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://sanskritdocuments.org/~sanskrit/marathi/index.html">sanskritdocuments.org — Marathi index</a></td><td data-l="Holds">Complete Dasbodh in Unicode Devanagari, dashak-wise (ITX/PS/PDF); audio (Meena Tapaswi, CC; Dilip Apte / Gitapress); links onward</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://mr.wikibooks.org/wiki/करुणाष्टके">mr.wikibooks — करुणाष्टके</a></td><td data-l="Holds">Karunashtake text with verse-by-verse Marathi bhavarth</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://en.wikipedia.org/wiki/Samarth_Ramdas">en.wikipedia — Samarth Ramdas</a> · <a href="https://en.wikipedia.org/wiki/Dasbodh">Dasbodh</a></td><td data-l="Holds">Biography, works list, 11-Maruti table, dispute notes; Dasbodh structure and translations</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="http://www.dasbodh.com">dasbodh.com</a></td><td data-l="Holds">Online library of the Dasbodh in various languages plus other Ramdas literature (cited by Wikipedia and sanskritdocuments.org)</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://archive.org/details/dasbodh_202007">archive.org — Dasbodh full text</a></td><td data-l="Holds">Full Devanagari text scan (djvu text layer available)</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="http://www.dasbodha.org">dasbodha.org</a></td><td data-l="Holds">Scanned <i>Shrimat Grantharaj Dasbodh</i> (Satkaryottejak Sabha, Dhule), selectable by dashak/samas, marked for parayana</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://www.santsahitya.in/sant-samarth-ramdash/dasbodh/">santsahitya.in — सार्थ दासबोध</a></td><td data-l="Holds">Dashak-wise Dasbodh with meaning, video and audio (site content copyrighted)</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://vishwakosh.marathi.gov.in/18456/">Marathi Vishwakosh — Dasbodh article</a></td><td data-l="Holds">Scholarly article: structure, textual history, recensions (Maharashtra state encyclopedia)</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://www.transliteral.org/pages/z140402041932/view">transliteral.org — आनंदवनभुवनी</a></td><td data-l="Holds">Full Devanagari text of Anandavanbhuvani + English translation</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://gurudevranade.com/wp-content/uploads/2022/01/RamadasVachanamrut-by-R-D-Ranade.pdf">R.D. Ranade — <i>Ramadasvachanamrut</i> (PDF)</a></td><td data-l="Holds">Scholarly selections from across the corpus, incl. Anandavanbhuvan</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://www.nakshatra.app/hanuman-stotra-lyrics.html">nakshatra.app — भीमरूपी स्तोत्र</a></td><td data-l="Holds">Full 17-verse Devanagari text (devotional site; text matches standard recitation)</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://searcharchives.bl.uk/catalog/040-002749054">British Library — MS EAP023/1/1/4</a></td><td data-l="Holds">Manuscript catalogue record: “Bhimarupi Stotra… Author: Ramadasa”</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="http://www.samarthramdas400.in">samarthramdas400.in</a> · <a href="http://www.samartharamdas.com">samartharamdas.com</a></td><td data-l="Holds">400th-birth-anniversary site (correspondence course, multilingual books/audio-video, Sajjangad Seva Mandal); official Shri Ramdas Swami Sansthan, Sajjangad</td></tr>
+              <tr><td class="work" data-l="Resource"><a href="https://www.marathimati.com/2008/03/manache-shlok-48.html">marathimati.com — Manache Shlok series</a></td><td data-l="Holds">Verse-by-verse Manache Shlok with Marathi arth</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="kbd-note">Gap: no single online source holds the Atmaram (mr.wikisource’s fetch was blocked during research) or the minor prakaranas — for those, the printed samagra grantha (Sajjangad / Dhule editions) remains the text to digitise from.</p>
-      </section>
-
-      <!-- ================= PLAN ================= -->
-      <section id="plan">
-        <h2><span class="no">6</span>Build plan — “Ramdas Swami” library in Drive</h2>
-        <p class="lede">Proposed layout, mirroring the Ashtavakra and Parashuram libraries: a Drive folder <b>Ramdas Swami</b> at My Drive root, a <code>setup/</code> rebuild kit, and one distribution folder per category.</p>
-        <pre class="tree">Ramdas Swami/               <span class="c"># Drive folder, My Drive root</span>
-├── setup/                    <span class="c"># rebuild kit — source of truth</span>
-│   ├── README.md
-│   ├── build.py              <span class="c"># from the Ashtavakra template</span>
-│   ├── sync_drive.py         <span class="c"># idempotent, size-diff</span>
-│   ├── drive_folders.json
-│   └── content/
-│       ├── _template.json    <span class="c"># Marathi-original schema</span>
-│       ├── grantha/          <span class="c"># dasbodh (dashak/samas/ovi)</span>
-│       ├── prakarana/        <span class="c"># atmaram, minors…</span>
-│       ├── stotra/           <span class="c"># bhimrupi, karunashtake…</span>
-│       ├── aarti/            <span class="c"># the four aartis</span>
-│       └── patra/            <span class="c"># letters</span>
-└── distribution/
-    ├── grantha/dasbodh/dashak-NN/
-    ├── prakarana/…  stotra/…  aarti/…  patra/…</pre>
-        <div class="card" style="margin-top:14px">
-          <h3 style="margin-top:0">Verse-page schema — what changes from the Gita 2.47 template</h3>
-          <ul class="tight">
-            <li><code>devanagari</code> holds the <b>Marathi original</b>; <code>iast</code> transliterates the Marathi (no separate Sanskrit text exists).</li>
-            <li><code>vigraha</code> = <b>pada-vigraha</b> of the ovi/shloka line; word cards carry Marathi grammar (नाम/सर्वनाम/क्रियापद, लिंग, विभक्ती…) with usage examples, as in the Sanskrit libraries.</li>
-            <li><code>translation</code> (EN) + <code>translation_mr</code> becomes a <b>modern-Marathi bhavartha</b> — the original is already Marathi, so this field glosses the 17th-century idiom for today’s reader.</li>
-            <li><code>metre</code> and <code>unit_label</code> are already in the template (Shankaracharya library): Dasbodh uses Dashak/Samas, Atmaram Samas, letters “Letter”.</li>
-            <li>New optional field, following the Ashtavakra convention: <code>textual_note</code> — for recension variants (Juna Dasbodh readings, Dasbodh ovi-count variants, the two lost Karunashtake ashtakas).</li>
-            <li>Commentaries led by the <b>Ramdasi tradition</b> (Bhaskarbuwa Ramdasi’s tika line; Ranade for scholarship), paraphrased EN + मराठी — never quoted from copyrighted translations.</li>
-          </ul>
-        </div>
-        <h3>Phases and size</h3>
-        <div class="tblwrap">
-          <div class="phase"><div class="ph">Phase 1</div><div><p><b>Dasbodh · Manache Shlok · Atmaram · Bhimrupi Stotra · Karunashtake</b></p><p class="small">7,751 + 205 + 183 + 17 + ≈100 verse pages, plus Dasbodh’s 221 dashak/samas index pages and ~30 other index pages. Suggested internal order: Manache Shlok first as the end-to-end pipeline pilot (205 fixed pages), then the Dasbodh in dashak waves, Atmaram, then the P4 pair.</p></div><div class="pages">≈ 8,500 pages</div></div>
-          <div class="phase"><div class="ph">Phase 2</div><div><p><b>Anandavanbhuvani · Aartis · Letters</b></p><p class="small">59 + ≈35 + ≈75 units — small, high-familiarity works; the letters anchor the raja-dharma thread that links Ramdas to Shivaji and Sambhaji.</p></div><div class="pages">≈ 170 pages</div></div>
-          <div class="phase"><div class="ph">Phase 3</div><div><p><b>Minor prakaranas · Ramayana kandas · abhangs &amp; padas</b></p><p class="small">Blocked on print sourcing: verse counts and texts must come from the samagra grantha first (§7). Includes the Juna Dasbodh recension question — separate work or variant layer — to be decided when its editions are in hand.</p></div><div class="pages">full corpus ≈ 11,000–13,000</div></div>
-        </div>
-      </section>
-
-      <!-- ================= OPEN QUESTIONS ================= -->
-      <section id="open">
-        <h2><span class="no">7</span>Open questions — flagged, not resolved</h2>
-        <div class="card">
-          <ul class="tight" style="margin:0">
-            <li><b>Death year 1681 vs 1682</b> — one traditional tithi (Magh vadya navami, Shaka 1603) rendered both ways; needs a panchanga-based tithi→CE conversion by a scholar before the biography page fixes a year.</li>
-            <li><b>Verse counts for all minor prakaranas, the Ramayana kandas, and total abhang/pada counts</b> — not available online; must be taken from the printed samagra grantha (Sajjangad or Dhule editions).</li>
-            <li><b>“Pancharatna/Ratnapanchaka” and “Sukshma-…?”</b> — no evidence found; treated as non-works unless a source is supplied.</li>
-            <li><b>Authorship of the popular सार्थ दासबोध Marathi commentary</b> — not established in this research.</li>
-            <li><b>German and Sanskrit translators of the Dasbodh</b> — their existence is noted (Wikipedia); names not found.</li>
-            <li><b>Bhimrupi Stotra authorship</b> — traditional attribution is unanimous (colophon + British Library manuscript), but no critical study was located; pages should say “traditional, unchallenged.”</li>
-            <li><b>The Shivaji–Ramdas guru relationship</b> — genuinely debated among historians; the library presents the traditional account flagged as such.</li>
-            <li><b>dasbodh.com’s current structure</b> and the mr.wikisource Atmaram text — both need a live re-check before ingest is built around them.</li>
-          </ul>
-        </div>
+        <p class="kbd-note">No single online source holds the Atmaram or the minor prakaranas; for those, the printed samagra grantha (Sajjangad / Dhule editions) is the reference text.</p>
       </section>
 
       <footer>
-        <p><b>Provenance.</b> Compiled 19 October 2026 from a dedicated research pass. Read live: English Wikipedia (“Samarth Ramdas”, “Dasbodh”), sanskritdocuments.org Marathi index, mr.wikibooks करुणाष्टके. Indexed (search-attested, not opened live): Marathi Vishwakosh, mr./hi. Wikipedia, sannidhi.net, marathimati.com, dasbodhsakholabhyasfoundation.in, historicalmaharashtra.info, transliteral.org, gurudevranade.com, nakshatra.app, British Library catalogue, santsahitya.in, archive.org, testbook.com, exoticindiaart.com, everand — full citations in the research report. Every disputed claim above carries its hedge from the source research; nothing here adds a work, count or link the research did not establish.</p>
-        <p><b>Next step when you’re ready:</b> create the Drive folder “Ramdas Swami” with the setup/ kit (README, build.py adapted from the Ashtavakra template, sync_drive.py, drive_folders.json, content/_template.json), then begin Phase 1 with Manache Shlok as the pilot work.</p>
+        <p><a href="index.html">← Back to the study library</a></p>
       </footer>
 
     </div>
